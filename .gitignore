@@ -1,0 +1,67 @@
+# ==========================================================================
+# triptych-engine — clean-repo baseline (.gitignore)
+#
+# Policy: ignore ALL dotfiles/dotfolders (local state, tools, archives),
+# vendored copies, large media, DBs, and generated output.
+# Tracked: app/ config/ data/ db/ docs/ lib/ scripts/ skills/ test/ bin/
+#          Gemfile Rakefile *.md *.gemspec .gitignore
+# ==========================================================================
+
+# --- All dotfiles & dotfolders (incl. .env*, .archive, .windsurf, .ruby-lsp)
+.*
+!.gitignore
+
+# --- Vendored copies & media — never in the repo (vendor/MED alone is ~12 GB)
+vendor/
+media/
+*.db
+*.db-*
+*.sqlite3
+*.mp3
+*.wav
+*.flac
+*.aiff
+*.ogg
+*.m4a
+*.aac
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# --- Project workspaces / prototypes (kept locally in .archive/prj)
+/prj/
+
+# --- Generated / build artifacts
+/coverage/
+/doc/
+/pkg/
+/tmp/
+/test/reports/
+*.gem
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.itsi.pid
+
+# --- Ruby tooling (engine lockfile lives in the host app)
+/.bundle/
+/.yardoc/
+/_yardoc/
+Gemfile.lock
+.test_status
+
+# --- OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

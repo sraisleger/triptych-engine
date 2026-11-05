@@ -1,0 +1,49 @@
+<% content_for :title, "Edit: #{@scene.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Scenes", board_project_path(@project)], [@scene.name, project_scene_path(@project, @scene)], ["Edit"]) %>
+<% end %>
+
+<div style="max-width:680px;margin:0 auto;">
+  <h2 style="margin-bottom:var(--wr-space-md);">Edit Scene</h2>
+
+  <%= form_with model: @scene, url: project_scene_path(@project, @scene), local: true, method: :patch do |f| %>
+    <div class="wr-form-field">
+      <%= f.label :name, class: "wr-form-field__label" %>
+      <%= f.text_field :name, class: "wr-input", required: true %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :description, class: "wr-form-field__label" %>
+      <%= f.text_area :description, class: "wr-textarea", rows: 2 %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :setup, "Scene Setup", class: "wr-form-field__label" %>
+      <%= f.text_area :setup, class: "wr-textarea", rows: 4 %>
+    </div>
+
+    <div class="wr-form-field">
+      <label class="wr-form-field__label">Cast</label>
+      <% if @characters.any? %>
+        <div class="wr-grid wr-grid--3">
+          <% @characters.each do |character| %>
+            <label class="wr-card wr-card--clickable" style="cursor:pointer;display:flex;align-items:center;gap:var(--wr-space-sm);">
+              <%= check_box_tag "scene[character_ids][]", character.id, @scene.character_ids.include?(character.id), id: "char_#{character.id}", style: "accent-color:var(--wr-accent-stage);" %>
+              <div class="wr-avatar" style="background:<%= character_color(character) %>;width:28px;height:28px;font-size:11px;">
+                <%= character_initials(character) %>
+              </div>
+              <span class="wr-text-sm"><%= character.name %></span>
+            </label>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="wr-text-muted wr-text-sm">No characters available.</p>
+      <% end %>
+    </div>
+
+    <div class="wr-flex wr-flex--between wr-flex--center wr-mt-md">
+      <%= link_to "Cancel", project_scene_path(@project, @scene), class: "wr-btn wr-btn--ghost" %>
+      <%= f.submit "Save", class: "wr-btn wr-btn--primary" %>
+    </div>
+  <% end %>
+</div>

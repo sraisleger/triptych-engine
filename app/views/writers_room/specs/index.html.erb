@@ -1,0 +1,40 @@
+<% content_for :title, "Specs" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Specs", specs_path]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to new_spec_path, class: "wr-btn wr-btn--primary wr-btn--sm" do %>
+    <%= wr_icon("plus", size: 16) %> New Spec
+  <% end %>
+<% end %>
+
+<% if @specs.any? %>
+  <div class="wr-grid wr-grid--2">
+    <% @specs.each do |spec| %>
+      <div class="wr-card">
+        <div class="wr-card__header">
+          <h4 class="wr-card__title"><%= link_to spec.title, spec_path(spec) %></h4>
+          <%= status_chip(spec.status) %>
+        </div>
+        <div class="wr-progress wr-mb-md">
+          <div class="wr-progress__bar" style="width: <%= spec.completion_pct || 0 %>%"></div>
+        </div>
+        <div class="wr-flex wr-flex--between wr-flex--center">
+          <span class="wr-text-xs wr-text-muted">
+            <%= spec.questions_answered || 0 %>/<%= spec.questions_total || 0 %> questions answered
+          </span>
+          <% if spec.project %>
+            <span class="wr-text-xs"><%= wr_icon("folder", size: 12) %> <%= link_to spec.project.name, project_path(spec.project) %></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("file-text", size: 32) %></div>
+    <div class="wr-empty__title">No specs yet</div>
+    <div class="wr-empty__body">Drop a story spec and the Architect will read it and ask what's missing.</div>
+    <%= link_to "Start a spec", new_spec_path, class: "wr-btn wr-btn--primary" %>
+  </div>
+<% end %>

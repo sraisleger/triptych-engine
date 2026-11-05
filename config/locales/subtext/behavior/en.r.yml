@@ -1,0 +1,6 @@
+en:
+  prof_behavior:
+    r:
+      rules:
+        respect_boundaries: false
+        profanity_allowed: true

@@ -1,0 +1,104 @@
+
+# Tarot card prompts for FLUX
+# Full prompt = subject + frame + style   (style chosen by the group the card sits in)
+# Generate art WITHOUT text; add titles and numerals in your own card template.
+# Reversed cards: rotate the finished art 180 degrees at display time.
+# Suggested size: 2:3 portrait, e.g. 832x1248.
+
+styles:
+  major: "Painted in the style of a Byzantine icon: egg tempera on a burnished gold-leaf ground, flattened perspective, solemn elongated figures with bold dark outlines, a faint gold halo or mandorla behind the central subject, deep vermilion, lapis blue and malachite green, fine craquelure and worn gilding."
+  cups: "Painted in loose wet-on-wet watercolor and ink wash on cold-pressed paper, pigment bleeding softly at the edges, translucent layered washes of teal, indigo, rose madder and silver, salt blooms, delicate pen outlines, visible paper grain, dreamlike and fluid."
+  swords: "Rendered as a fine copperplate engraving and etching, dense cross-hatching and stippling, razor-sharp linework, cold steel-grey ink on bone-white paper with a single accent of vermilion red, stark high contrast, austere and precise."
+  wands: "Printed as a bold three-color linocut and risograph poster, chunky carved shapes, flat saturated ember orange, hot red and black ink on cream paper, slight misregistration, grainy ink texture, dynamic diagonal energy, no gradients."
+  pentacles: "Painted as a Dutch Golden Age oil painting, dramatic chiaroscuro, warm umber, ochre, verdigris and old gold, thick impasto highlights on metal and cloth, aged varnish with fine craquelure, rich still-life realism, quiet and weighty."
+
+frame: "Vertical tarot card composition in 2:3 portrait, a single centered scene with clearly readable traditional symbols, full-bleed artwork, no border, no frame, no text, no lettering, no numerals."
+
+cards:
+  major:
+    the_fool: "A young traveler stepping off the edge of a cliff with his face lifted to the sky, a small white dog leaping at his heels, a white rose in one hand and a bundle on a staff over his shoulder, a white sun behind him and snowy peaks in the distance."
+    the_magician: "A robed figure with one hand raised holding a wand to the sky and the other pointing to the ground, an infinity symbol above his head, a table before him holding a cup, a sword, a wand and a pentacle, red roses and white lilies around him."
+    the_high_priestess: "A veiled woman in blue robes seated between one black pillar and one white pillar, a crescent moon at her feet, a half-hidden scroll in her lap, a curtain patterned with pomegranates behind her, the sea beyond."
+    the_empress: "A crowned woman reclining on cushions in a lush wheat field, a heart-shaped shield and a scepter beside her, a crown of twelve stars, a stream and forest behind her."
+    the_emperor: "A stern bearded king on a stone throne carved with ram heads, red robes over armor, an ankh scepter in one hand and an orb in the other, barren orange mountains behind him."
+    the_hierophant: "A robed religious figure seated between two pillars, one hand raised in blessing, a triple crown and a triple-barred staff, two crossed keys at his feet, two tonsured acolytes kneeling before him."
+    the_lovers: "A man and a woman standing apart, bare in the manner of classical painting, before two trees: behind the woman a tree with a serpent coiled round it, behind the man a tree of twelve flames; above them a radiant angel with red wings over a mountain, a golden sun."
+    the_chariot: "An armored charioteer standing in a canopied chariot, a star-crowned helmet, a black sphinx and a white sphinx pulling it with no reins, a walled city and river behind."
+    strength: "A woman in white with an infinity symbol above her head gently closing the jaws of a lion, a garland of flowers around her, mountains behind."
+    the_hermit: "A hooded old man in grey standing alone on a snowy peak, holding a lantern that glows with a six-pointed star in one hand and a staff in the other."
+    wheel_of_fortune: "A great wheel in the sky inscribed with mystic symbols, a sphinx with a sword on top, a serpent descending on one side, a jackal-headed figure rising on the other, four winged creatures in the corners reading books: an angel, an eagle, a bull and a lion."
+    justice: "A crowned figure in red and green robes seated between two pillars, an upright sword in the right hand and balanced scales in the left, a veil hung behind."
+    the_hanged_man: "A man hanging upside down by one foot from a living T-shaped tree, hands behind his back, legs crossed in a figure four, a serene face with a golden halo."
+    death: "A skeleton in black armor on a white horse carrying a black flag with a white rose, a fallen king, a pleading bishop, a kneeling maiden and a small child offering flowers, a sun rising between two towers over a river."
+    temperance: "A great-winged angel pouring water between two cups, one foot on land and one in a pool, irises at the water's edge, a path leading to a glowing crown above distant mountains."
+    the_devil: "A horned, bat-winged, goat-headed figure on a black pedestal, an inverted pentagram on his brow, one hand raised and one holding a torch, a man and a woman at his feet, bare in the manner of classical painting, small horns and tails, loose chains around their necks."
+    the_tower: "A tall stone tower struck by lightning at its crown, the crown blasted off, flames bursting from its windows, two figures falling headlong from it, a black sky with falling yellow sparks."
+    the_star: "A woman kneeling at the edge of a pool, bare in the manner of classical painting, pouring water from two jars, one onto the land and one into the pool, a great eight-pointed star and seven smaller stars above her, an ibis in a tree behind."
+    the_moon: "A full moon with a solemn face between two stone towers, a dog and a wolf howling at it, a crayfish crawling out of a pool, a winding path leading toward distant mountains, drops of light falling."
+    the_sun: "A radiant sun with a calm face, a joyful child in a simple tunic riding a white horse and waving a red banner, tall sunflowers over a garden wall."
+    judgement: "An angel high in the clouds blowing a long trumpet hung with a banner, grey figures, a man, a woman and an elder, rising from open coffins on the sea with arms outstretched toward him, snowy mountains behind."
+    the_world: "A dancing figure draped in a flowing scarf inside a large laurel wreath, a wand in each hand, four winged figures in the corners: an angel, an eagle, a bull and a lion."
+
+  cups:
+    ace_of_cups: "A hand emerging from a cloud holding a golden chalice from which five streams of water pour into a lake dotted with lilies, a white dove descending toward the cup with a small cross-marked wafer."
+    two_of_cups: "A man and a woman wearing wreaths and exchanging cups, a winged lion's head above them on a staff entwined by two serpents, a small house on a hill behind."
+    three_of_cups: "Three women in wreaths raising golden cups in a toast, dancing in a harvest garden heaped with fruit and gourds."
+    four_of_cups: "A young man seated cross-armed under a tree, three cups on the ground before him, a fourth cup offered by a hand from a cloud which he ignores."
+    five_of_cups: "A cloaked figure in black with head bowed, turned away from three spilled cups, two upright cups standing behind him, a river and a bridge leading to a distant castle."
+    six_of_cups: "A sunlit village courtyard where one small figure offers a cup of white flowers to another, six cups of flowers set around them, a stone tower behind."
+    seven_of_cups: "A shadowed figure seen from behind facing seven cups floating on clouds, each holding a different vision: a head, a veiled figure, a snake, a castle, jewels, a laurel wreath and a dragon."
+    eight_of_cups: "A cloaked figure walking away at night with a staff, leaving behind eight neatly stacked cups, heading toward barren mountains under a moon that eclipses the sun, a river at his side."
+    nine_of_cups: "A satisfied bearded man seated on a bench with arms crossed, nine golden cups on a curved shelf behind him against a blue cloth."
+    ten_of_cups: "A couple with raised arms and two children dancing beneath a rainbow of ten golden cups, a cottage and green river valley behind them."
+    page_of_cups: "A young person in a flower-patterned tunic and blue hat standing by the sea, holding a cup from which a small fish pokes its head."
+    knight_of_cups: "A knight in winged helmet and armor on a white horse at a calm walk, holding a cup carefully before him, a river and rocky landscape, a tunic patterned with fish."
+    queen_of_cups: "A queen on an ornate shell-carved throne at the water's edge, gazing into a closed, ornate covered chalice held in both hands, the sea and pebbles at her feet."
+    king_of_cups: "A king on a throne set in rough sea waves, a cup in one hand and a short scepter in the other, a ship sailing on one side and a fish leaping on the other, a fish amulet at his chest."
+
+  swords:
+    ace_of_swords: "A hand from a cloud gripping an upright double-edged sword that passes through a crown wrapped in an olive and palm wreath, barren mountains below, drops of light falling."
+    two_of_swords: "A blindfolded woman in white seated on a stone bench holding two crossed swords across her chest, a calm sea and crescent moon behind her."
+    three_of_swords: "A large red heart pierced by three swords against a stormy grey sky with falling rain."
+    four_of_swords: "A knight effigy lying in rest on a stone tomb with hands joined in prayer, three swords hanging on the wall above and one beneath, a stained-glass window of a blessing figure."
+    five_of_swords: "A smirking figure holding three swords, two more swords on the ground, two defeated figures walking away toward the sea, torn clouds in a stormy sky."
+    six_of_swords: "A ferryman poling a small boat across calm water, a huddled cloaked woman and a child aboard, six upright swords standing in the bow, a far shore ahead."
+    seven_of_swords: "A figure tiptoeing away from a military camp carrying five swords in his arms and glancing back, two swords left stuck in the ground, tents in the distance."
+    eight_of_swords: "A woman bound and blindfolded standing in shallow muddy water, eight swords planted in the ground around her, a distant castle on a cliff."
+    nine_of_swords: "A figure sitting upright in bed at night with face buried in hands, nine swords hanging on the dark wall, a quilt of roses and zodiac symbols."
+    ten_of_swords: "A man lying face down on the ground with ten swords in his back, a red cloak, a black sky above, dawn breaking over calm water and distant mountains."
+    page_of_swords: "A youth standing on windswept ground holding a sword aloft with both hands, glancing over his shoulder, restless clouds and birds in the sky, hills behind."
+    knight_of_swords: "A knight in armor charging at full speed on a white horse with his sword raised, wind bending the trees and clouds, a harness decorated with butterflies and birds."
+    queen_of_swords: "A stern queen in profile on a throne carved with a cherub, one hand raised and the other holding an upright sword, a crown with butterflies, high clouds and a single bird."
+    king_of_swords: "A king on a throne carved with butterflies and crescent moons, an upright double-edged sword in his right hand, looking straight ahead, a cloudy sky and a single bird."
+
+  wands:
+    ace_of_wands: "A hand from a cloud grasping a sturdy budding wand sprouting green leaves, leaves falling, a river valley with a castle on a distant hill."
+    two_of_wands: "A cloaked man standing on a castle battlement holding a small globe in one hand and a wand in the other, a second wand fixed to the wall, looking out over the sea and valley."
+    three_of_wands: "A man in a red cloak seen from behind standing on a cliff beside three upright wands, watching ships sail on a golden sea."
+    four_of_wands: "Four tall wands holding a garland of flowers and ribbons like a canopy, two figures raising bouquets in celebration, a castle and a cheering crowd beyond."
+    five_of_wands: "Five youths in mock combat, each swinging a wooden staff, on rough ground under a bright sky."
+    six_of_wands: "A victorious rider on a decorated white horse, a laurel wreath on his head and a laurel-wrapped wand in his hand, a crowd of staff-bearing people cheering around him."
+    seven_of_wands: "A man on a hilltop defending himself against six wands thrusting up from below, one wand in his hands, mismatched shoes."
+    eight_of_wands: "Eight wands flying diagonally in parallel through a clear blue sky above a river valley, about to land. No figures."
+    nine_of_wands: "A bandaged, wary man leaning on a staff and glancing sideways, eight wands standing in a row behind him like a palisade."
+    ten_of_wands: "A man bent forward under the weight of ten bundled wands, carrying them toward a distant town at dusk."
+    page_of_wands: "A young person in a tunic embroidered with salamanders standing in a desert, studying a budding wand, pyramids in the distance."
+    knight_of_wands: "A knight in armor with a salamander-patterned surcoat on a rearing chestnut horse, a leafy wand in hand, plume streaming, galloping across a desert, pyramids behind."
+    queen_of_wands: "A queen on a throne carved with lions and sunflowers, a sunflower in one hand and a wand in the other, a black cat at her feet, desert hills behind."
+    king_of_wands: "A king on a throne carved with lions and salamanders, holding a flowering wand, a salamander at his feet, orange robes, mountains behind."
+
+  pentacles:
+    ace_of_pentacles: "A hand from a cloud holding a large gold coin engraved with a pentagram, a lush garden below with an archway of white lilies and a path leading to mountains."
+    two_of_pentacles: "A young man juggling two coins joined by an infinity-shaped ribbon, mid-dance, while tall ships ride large waves behind him."
+    three_of_pentacles: "A craftsman standing on a bench carving the arch of a cathedral while a priest and an architect consult plans, three pentacles set in the vaulted niche above."
+    four_of_pentacles: "A crowned man seated clutching a coin to his chest, another coin on his crown and one under each foot, a city behind him."
+    five_of_pentacles: "Two ragged figures, one on crutches, trudging through snow past a lit stained-glass church window showing five pentacles."
+    six_of_pentacles: "A rich merchant holding balanced scales and giving coins to two kneeling beggars, six coins hanging in the air above."
+    seven_of_pentacles: "A gardener leaning on a hoe and regarding a leafy bush that bears seven pentacles like fruit, a thoughtful pause."
+    eight_of_pentacles: "A craftsman seated at a bench carving a pentacle into a coin, six finished coins hung on the wall and one on the ground, a small town in the distance."
+    nine_of_pentacles: "A woman in a flowing robe in a lush vineyard, a hooded falcon on her gloved hand, nine coins among the vines, a snail at her foot, a stately estate behind."
+    ten_of_pentacles: "An old man seated with two dogs beneath an archway, a young couple and a child beyond, ten coins arranged in a Tree of Life pattern, an estate with a castle."
+    page_of_pentacles: "A young person standing in a green field holding up a coin and gazing at it, a plowed field and distant mountains behind."
+    knight_of_pentacles: "A knight in dark armor with oak leaves on his helm, seated on a still black draft horse and holding a coin, in a plowed field."
+    queen_of_pentacles: "A queen on a throne carved with fruit and goats, cradling a large coin in her lap, in a blooming rose garden, a rabbit at her side."
+    king_of_pentacles: "A king on a throne decorated with bulls' heads, a scepter in one hand and a coin in the other, a robe embroidered with grapevines, a castle behind him."

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="wr-theme-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title><%= content_for?(:title) ? "#{yield(:title)} | Writers Room" : "Writers Room" %></title>
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "writers_room/application", media: "all", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+
+  <%= action_cable_meta_tag if defined?(ActionCable) %>
+</head>
+<body class="wr-app">
+
+<div class="wr-shell">
+  <aside class="wr-rail">
+    <div class="wr-rail__header">
+      <%= link_to root_path, class: "wr-rail__logo" do %>
+        <span class="wr-rail__logo-mark">WR</span>
+      <% end %>
+    </div>
+
+    <nav class="wr-rail__nav" aria-label="Primary">
+      <%= link_to root_path, class: "wr-rail__link #{current_page?(root_path) ? 'wr-rail__link--active' : ''}" do %>
+        <span class="wr-rail__icon"><%= wr_icon("layout-dashboard", size: 20) %></span>
+        <span class="wr-rail__label">Desk</span>
+      <% end %>
+
+      <%= link_to specs_path, class: "wr-rail__link #{request.path.start_with?('/specs') ? 'wr-rail__link--active' : ''}" do %>
+        <span class="wr-rail__icon"><%= wr_icon("file-text", size: 20) %></span>
+        <span class="wr-rail__label">Specs</span>
+      <% end %>
+
+      <%= link_to projects_path, class: "wr-rail__link #{request.path.start_with?('/projects') ? 'wr-rail__link--active' : ''}" do %>
+        <span class="wr-rail__icon"><%= wr_icon("clapperboard", size: 20) %></span>
+        <span class="wr-rail__label">Productions</span>
+      <% end %>
+
+      <%= link_to stage_path, class: "wr-rail__link #{request.path.start_with?('/stage') ? 'wr-rail__link--active' : ''}" do %>
+        <span class="wr-rail__icon"><%= wr_icon("radio-tower", size: 20) %></span>
+        <span class="wr-rail__label">Stage</span>
+      <% end %>
+
+      <% if drama_enabled? %>
+        <%= link_to drama_root_path, class: "wr-rail__link #{request.path.start_with?('/drama') ? 'wr-rail__link--active' : ''}" do %>
+          <span class="wr-rail__icon"><%= wr_icon("shapes", size: 20) %></span>
+          <span class="wr-rail__label">Drama</span>
+        <% end %>
+      <% end %>
+    </nav>
+
+    <div class="wr-rail__footer">
+      <%= link_to main_app.root_path, class: "wr-rail__link wr-rail__link--subtle" do %>
+        <span class="wr-rail__icon"><%= wr_icon("arrow-left-from-line", size: 20) %></span>
+        <span class="wr-rail__label">Writebook</span>
+      <% end %>
+    </div>
+  </aside>
+
+  <div class="wr-main">
+    <header class="wr-topbar">
+      <div class="wr-topbar__left">
+        <%= yield :breadcrumbs %>
+      </div>
+      <div class="wr-topbar__right">
+        <%= yield :topbar_actions %>
+      </div>
+    </header>
+
+    <main class="wr-content">
+      <%= render "writers_room/shared/flash" if flash.any? %>
+      <%= yield %>
+    </main>
+  </div>
+</div>
+
+<%= yield :scripts %>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<div class="wr-event-interstitial" style="--wr-event-color: <%= narrative_event_color(event_name) %>;">
+  <div class="wr-event-interstitial__header">
+    <span><%= wr_icon(narrative_event_icon(event_name), size: 18) %></span>
+    <span class="wr-event-interstitial__name"><%= event_name.to_s.humanize %></span>
+    <% if defined?(character_name) && character_name %>
+      <span class="wr-event-interstitial__character">— <%= character_name %></span>
+    <% end %>
+  </div>
+  <% if defined?(effects) && effects %>
+    <div class="wr-event-interstitial__effects">
+      <%= format_effects(effects) %>
+    </div>
+  <% end %>
+  <% if defined?(note) && note %>
+    <p class="wr-text-sm wr-text-muted" style="margin:4px 0 0 0;font-style:italic;"><%= note %></p>
+  <% end %>
+</div>

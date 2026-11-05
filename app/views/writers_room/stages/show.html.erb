@@ -1,0 +1,94 @@
+<% content_for :title, "Stage Control Room" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Stage", stage_path]) %>
+<% end %>
+
+<div class="wr-mb-md">
+  <div class="wr-flex wr-flex--between wr-flex--center">
+    <h2 style="margin:0;">Stage Control Room</h2>
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <%= render "writers_room/shared/cost_ledger", cost: @total_cost, calls: @total_calls %>
+      <span class="wr-live-indicator">
+        <span class="wr-live-dot"></span>
+        <%= @active_scenes.size %> live
+      </span>
+    </div>
+  </div>
+</div>
+
+<%-# Active Sessions %>
+<section class="wr-mb-md">
+  <h3 class="wr-section-title">Active Sessions</h3>
+  <% if @active_scenes.any? %>
+    <div class="wr-grid wr-grid--3">
+      <% @active_scenes.each do |scene| %>
+        <div class="wr-card">
+          <div class="wr-card__header">
+            <h4 class="wr-card__title"><%= link_to scene.name, stage_session_path(scene_id: scene.id) %></h4>
+            <%= status_chip(scene.status) %>
+          </div>
+          <div class="wr-scene-card__meta">
+            <span><%= wr_icon("folder", size: 12) %> <%= link_to scene.project.name, project_path(scene.project) %></span>
+            <span><%= wr_icon("users", size: 12) %> <%= scene.characters.size %></span>
+          </div>
+          <%= render "writers_room/shared/phase_clock", scene: scene %>
+          <div class="wr-flex wr-flex--center wr-gap-sm wr-mt-md">
+            <% scene.characters.first(5).each do |character| %>
+              <div class="wr-avatar" style="background:<%= character_color(character) %>;width:24px;height:24px;font-size:9px;" title="<%= character.name %>">
+                <%= character_initials(character) %>
+              </div>
+            <% end %>
+          </div>
+          <%= link_to "Join", stage_session_path(scene_id: scene.id), class: "wr-btn wr-btn--primary wr-btn--sm wr-mt-md" %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="wr-empty">
+      <div class="wr-empty__icon"><%= wr_icon("radio-tower", size: 32) %></div>
+      <div class="wr-empty__title">No active sessions</div>
+      <div class="wr-empty__body">Running scenes will appear here for live monitoring.</div>
+    </div>
+  <% end %>
+</section>
+
+<%-# Queue %>
+<% if @queued_scenes.any? %>
+  <section class="wr-mb-md">
+    <h3 class="wr-section-title">Queue</h3>
+    <div class="wr-grid wr-grid--4">
+      <% @queued_scenes.each do |scene| %>
+        <div class="wr-card">
+          <div class="wr-card__header">
+            <h4 class="wr-card__title"><%= link_to scene.name, project_scene_path(scene.project, scene) %></h4>
+            <%= status_chip(scene.status) %>
+          </div>
+          <p class="wr-text-xs wr-text-muted" style="margin:0;"><%= scene.project.name %></p>
+          <%= button_to "Run", stage_start_path(scene_id: scene.id), method: :post, class: "wr-btn wr-btn--primary wr-btn--sm wr-mt-md" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<%-# Recent Completions %>
+<% if @recent_done.any? %>
+  <section>
+    <h3 class="wr-section-title">Recent Completions</h3>
+    <div class="wr-grid wr-grid--4">
+      <% @recent_done.each do |scene| %>
+        <div class="wr-card">
+          <div class="wr-card__header">
+            <h4 class="wr-card__title"><%= link_to scene.name, project_scene_path(scene.project, scene) %></h4>
+            <%= wr_icon("book-check", size: 14) if scene.respond_to?(:generated?) && scene.generated? %>
+          </div>
+          <div class="wr-scene-card__meta">
+            <%= render "writers_room/shared/cost_ledger", cost: scene.respond_to?(:cost) ? scene.cost : nil %>
+            <span class="wr-text-xs wr-text-muted"><%= scene.updated_at.strftime('%b %d, %H:%M') %></span>
+          </div>
+          <%= link_to "Review", project_scene_reviews_path(scene.project, scene), class: "wr-btn wr-btn--sm wr-mt-md" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

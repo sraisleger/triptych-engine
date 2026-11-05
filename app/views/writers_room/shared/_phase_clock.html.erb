@@ -1,0 +1,9 @@
+<div class="wr-phase-clock" data-controller="wr-phase-clock"
+     data-wr-phase-clock-current-value="<%= scene.respond_to?(:current_phase) ? scene.current_phase : 'opening' %>">
+  <% %w[opening rising middle climax resolution].each do |phase| %>
+    <div class="wr-phase-clock__segment" data-wr-phase-clock-target="segment" data-phase="<%= phase %>"></div>
+  <% end %>
+  <span class="wr-phase-clock__label" data-wr-phase-clock-target="label">
+    <%= phase_label(scene.respond_to?(:current_phase) ? scene.current_phase : 'opening') %>
+  </span>
+</div>

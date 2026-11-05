@@ -1,0 +1,6 @@
+en:
+  prof_behavior:
+    pg13:
+      rules:
+        profanity_allowed: false
+        suggestive_themes: true

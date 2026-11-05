@@ -1,0 +1,8 @@
+en:
+  prof_behavior:
+    workspaces:
+      laboratory:
+        physics:
+          gravity: 0.0
+        rules:
+          collaboration_required: true

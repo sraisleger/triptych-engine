@@ -1,0 +1,23 @@
+<div class="wr-scene-card">
+  <div class="wr-scene-card__header">
+    <h4 class="wr-scene-card__title">
+      <%= link_to scene.name, project_scene_path(project, scene) %>
+    </h4>
+    <%= status_chip(scene.status) %>
+  </div>
+  <% if scene.description.present? %>
+    <p class="wr-text-sm wr-text-muted" style="margin:0;">
+      <%= truncate(scene.description, length: 80) %>
+    </p>
+  <% end %>
+  <div class="wr-scene-card__meta">
+    <% if scene.respond_to?(:current_phase) %>
+      <span><%= wr_icon("clock", size: 12) %> <%= phase_label(scene.current_phase) %></span>
+    <% end %>
+    <span><%= wr_icon("users", size: 12) %> <%= scene.characters.size %></span>
+    <span class="wr-cost-ledger__value"><%= format_cost(scene.respond_to?(:cost) ? scene.cost : nil) %></span>
+    <% if scene.respond_to?(:generated?) && scene.generated? %>
+      <span title="Published"><%= wr_icon("book-check", size: 12) %></span>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<% content_for :title, "Activity: #{@project.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Activity"]) %>
+<% end %>
+
+<%= wr_project_tabs(@project, current: :activity) %>
+
+<div class="wr-card">
+  <h3 class="wr-section-title">Scene Activity Feed</h3>
+  <% if @scenes.any? %>
+    <div style="max-height:600px;overflow-y:auto;">
+      <% @scenes.each do |scene| %>
+        <div class="wr-flex wr-flex--between wr-flex--center" style="padding:var(--wr-space-sm) 0;border-bottom:1px solid var(--wr-border);">
+          <div class="wr-flex wr-flex--center wr-gap-sm">
+            <%= status_chip(scene.status) %>
+            <%= link_to scene.name, project_scene_path(@project, scene), class: "wr-text-sm" %>
+          </div>
+          <div class="wr-flex wr-flex--center wr-gap-sm">
+            <%= render "writers_room/shared/cost_ledger", cost: scene.respond_to?(:cost) ? scene.cost : nil %>
+            <span class="wr-text-xs wr-text-muted"><%= scene.updated_at.strftime('%b %d, %H:%M') %></span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="wr-empty">
+      <div class="wr-empty__title">No activity yet</div>
+      <div class="wr-empty__body">Run scenes to see activity here.</div>
+    </div>
+  <% end %>
+</div>

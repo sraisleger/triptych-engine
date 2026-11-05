@@ -1,0 +1,24 @@
+<div class="wr-character-card">
+  <div class="wr-character-card__header">
+    <div class="wr-avatar" style="background: <%= character_color(character) %>;">
+      <%= character_initials(character) %>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <h4 class="wr-character-card__name"><%= link_to character.name, project_character_path(project, character) %></h4>
+      <div class="wr-character-card__meta">
+        <% if character.archetype.present? %>
+          <%= archetype_badge(character) %>
+        <% end %>
+        <%= model_chip(character) %>
+      </div>
+    </div>
+  </div>
+  <% if defined?(show_vitals) && show_vitals && character.respond_to?(:character_profile) && character.character_profile %>
+    <%= vitals_strip(character.character_profile) %>
+  <% end %>
+  <% if character.description.present? %>
+    <p class="wr-text-sm wr-text-muted" style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+      <%= character.description %>
+    </p>
+  <% end %>
+</div>

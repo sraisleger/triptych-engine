@@ -1,0 +1,38 @@
+<% content_for :title, "Productions" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to "New Production", new_project_path, class: "wr-btn wr-btn--primary wr-btn--sm" %>
+<% end %>
+
+<% if @projects.any? %>
+  <div class="wr-grid wr-grid--2">
+    <% @projects.each do |project| %>
+      <div class="wr-card">
+        <div class="wr-card__header">
+          <h4 class="wr-card__title"><%= link_to project.name, project_path(project) %></h4>
+          <%= status_chip(project.status || 'active') %>
+        </div>
+        <% if project.description.present? %>
+          <p class="wr-text-sm wr-text-muted wr-mb-md" style="margin:0;"><%= truncate(project.description, length: 100) %></p>
+        <% end %>
+        <div class="wr-scene-card__meta">
+          <span><%= wr_icon("users", size: 12) %> <%= project.characters.size %> cast</span>
+          <span><%= wr_icon("camera", size: 12) %> <%= project.scenes.size %> scenes</span>
+          <%= render "writers_room/shared/cost_ledger", cost: project.respond_to?(:total_cost) ? project.total_cost : nil %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("clapperboard", size: 32) %></div>
+    <div class="wr-empty__title">No productions yet</div>
+    <div class="wr-empty__body">Start from a spec or create a blank production.</div>
+    <div class="wr-flex wr-gap-sm" style="justify-content:center;">
+      <%= link_to "Start with a spec", new_spec_path, class: "wr-btn wr-btn--primary" %>
+      <%= link_to "Blank production", new_project_path, class: "wr-btn" %>
+    </div>
+  </div>
+<% end %>

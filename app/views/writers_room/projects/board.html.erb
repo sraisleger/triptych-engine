@@ -1,0 +1,33 @@
+<% content_for :title, "Scenes: #{@project.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Scenes"]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to "New Scene", new_project_scene_path(@project), class: "wr-btn wr-btn--primary wr-btn--sm" %>
+<% end %>
+
+<%= wr_project_tabs(@project, current: :board) %>
+
+<% if @scenes.any? %>
+  <div class="wr-kanban">
+    <% Scene.statuses.keys.each do |status| %>
+      <% scenes = @scenes_by_status[status] || [] %>
+      <div class="wr-kanban__column">
+        <div class="wr-kanban__header">
+          <span class="wr-kanban__title"><%= status.humanize %></span>
+          <span class="wr-kanban__count"><%= scenes.size %></span>
+        </div>
+        <% scenes.each do |scene| %>
+          <%= render "writers_room/shared/scene_card", project: @project, scene: scene %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("camera", size: 32) %></div>
+    <div class="wr-empty__title">No scenes yet</div>
+    <div class="wr-empty__body">Create a scene to start writing.</div>
+    <%= link_to "New Scene", new_project_scene_path(@project), class: "wr-btn wr-btn--primary" %>
+  </div>
+<% end %>

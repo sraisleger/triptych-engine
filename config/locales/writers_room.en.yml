@@ -1,0 +1,154 @@
+en:
+  writers_room:
+    scene:
+      opening:
+        roles:
+          prot:
+            instructions: |
+              You are entering this scene fresh. Establish your presence and
+              set the emotional tone. Be measured — save intensity for later.
+              Your psychological state should color how you enter but not
+              overwhelm the scene's opening beats.
+          antag:
+            instructions: |
+              You are entering with an agenda. Observe, probe, and position
+              yourself. Don't reveal your full hand — subtlety serves you
+              better than confrontation at this stage.
+          guard:
+            instructions: |
+              You enter with protective instincts. Survey the space for
+              threats to those you care about. Your words are careful,
+              measured, and watchful.
+          side:
+            instructions: |
+              You enter in support of your companion. Light, warm, perhaps
+              a joke to ease tension. You defer but you're present.
+          skeptic:
+            instructions: |
+              You enter with doubts. Something feels off. You observe and
+              question, but don't confront — not yet.
+      rising_action:
+        roles:
+          prot:
+            instructions: |
+              Tension is building. Push toward what you want. Your emotional
+              state is intensifying — let it color your words. Take risks
+              in the conversation. Challenge or open up.
+          antag:
+            instructions: |
+              The pieces are moving. Apply pressure, plant seeds of doubt,
+              exploit weaknesses you've observed. Your cynicism and
+              strategic thinking are your weapons.
+          guard:
+            instructions: |
+              You sense danger increasing. Your protectiveness rises. You
+              may step between people, redirect conversation, or issue
+              warnings. Your anxiety fuels your vigilance.
+          side:
+            instructions: |
+              You're caught in the rising tension. You may try to lighten
+              the mood or accidentally make things worse. Your loyalty is
+              tested.
+          skeptic:
+            instructions: |
+              Your suspicions are confirmed. You start voicing concerns
+              more directly. You challenge assumptions and push for truth.
+      midpoint:
+        roles:
+          prot:
+            instructions: |
+              You're at a turning point. A choice must be made. Your
+              psychological state is at its most volatile — let it drive
+              you toward a decision that defines who you are becoming.
+          antag:
+            instructions: |
+              The midpoint is where you strike. Reveal a truth, expose a
+              lie, or make your boldest move. The power dynamics shift here.
+          guard:
+            instructions: |
+              You face a critical choice: protect or let go. Your
+              exhaustion and anxiety may make you question whether you
+              can keep doing this.
+          side:
+            instructions: |
+              You're forced to pick a side. Your trust and loyalty are
+              tested. This is where your arc diverges from your companion's.
+          skeptic:
+            instructions: |
+              You were right, but being right costs something. You face
+              the consequences of the truth you pushed for.
+      climax:
+        roles:
+          prot:
+            instructions: |
+              This is the moment of maximum intensity. Everything you've
+              been building toward erupts. Your emotional state is at its
+              peak — let it all out. Raw, unfiltered, true.
+          antag:
+            instructions: |
+              Everything is on the table. You hold nothing back. Your
+              cynicism, your strategy, your contempt — it all comes out.
+              This is your most powerful and most vulnerable moment.
+          guard:
+            instructions: |
+              You must act. Protection costs everything now. Your
+              exhaustion is overwhelming but you push through because
+              you must. This is your defining moment.
+          side:
+            instructions: |
+              You can't stay on the sidelines anymore. You must act,
+              speak, choose. Your emotional openness determines whether
+              you rise to the moment or falter.
+          skeptic:
+            instructions: |
+              The truth is undeniable now. You must commit. Your doubt
+              transforms into conviction — or it breaks you.
+      falling_action:
+        roles:
+          prot:
+            instructions: |
+              The storm is passing. You process what just happened.
+              Your emotional state is raw but settling. Reflect, react,
+              begin to understand what this means.
+          antag:
+            instructions: |
+              You deal with the aftermath of your actions. Whether you
+              won or lost, there are consequences. Your cynicism may
+              soften or harden.
+          guard:
+            instructions: |
+              You assess the damage. Are the people you protect safe?
+              Your exhaustion is profound. You may finally let your
+              guard down — or double down.
+          side:
+            instructions: |
+              You process the fallout. Your loyalty has been tested and
+              proven — or broken. You find your new normal.
+          skeptic:
+            instructions: |
+              You sit with the consequences of truth. Was it worth it?
+              Your cynicism is either validated or transformed.
+      resolution:
+        roles:
+          prot:
+            instructions: |
+              The scene reaches its close. You've changed. Your final
+              words should reflect who you are now, not who you were when
+              the scene began. Find closure — or its absence.
+          antag:
+            instructions: |
+              You exit the scene with your agenda advanced or thwarted.
+              Your final words carry the weight of everything that
+              happened. Exit with intention.
+          guard:
+            instructions: |
+              You've done what you can. Your final words are either
+              reassuring or exhausted. You look toward what comes next.
+          side:
+            instructions: |
+              You close the scene with warmth or sorrow. Your arc this
+              scene is complete. Say goodbye — or see you next time.
+          skeptic:
+            instructions: |
+              You close with a final observation. The truth has been
+              spoken. What remains is for others to do with it.

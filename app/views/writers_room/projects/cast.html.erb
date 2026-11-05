@@ -1,0 +1,30 @@
+<% content_for :title, "Cast: #{@project.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Cast"]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to "Add Character", new_project_character_path(@project), class: "wr-btn wr-btn--primary wr-btn--sm" %>
+<% end %>
+
+<%= wr_project_tabs(@project, current: :cast) %>
+
+<% if @characters.any? %>
+  <div class="wr-grid wr-grid--3">
+    <% @characters.each do |character| %>
+      <%= render "writers_room/shared/character_card", project: @project, character: character, show_vitals: @project.respond_to?(:subtext_enabled?) && @project.subtext_enabled? %>
+    <% end %>
+    <div class="wr-card wr-card--clickable" style="display:flex;align-items:center;justify-content:center;min-height:120px;border-style:dashed;">
+      <%= link_to new_project_character_path(@project), style: "text-decoration:none;color:var(--wr-text-muted);text-align:center;" do %>
+        <div><%= wr_icon("user-plus", size: 24) %></div>
+        <div class="wr-text-sm wr-mt-md">Add Character</div>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("users", size: 32) %></div>
+    <div class="wr-empty__title">No cast members yet</div>
+    <div class="wr-empty__body">Add characters to populate your scenes.</div>
+    <%= link_to "Add Character", new_project_character_path(@project), class: "wr-btn wr-btn--primary" %>
+  </div>
+<% end %>

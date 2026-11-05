@@ -1,0 +1,90 @@
+<% content_for :title, @spec.title %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Specs", specs_path], [@spec.title, spec_path(@spec)]) %>
+<% end %>
+
+<div style="display:grid;grid-template-columns:45% 55%;gap:var(--wr-space-md);height:calc(100vh - 48px - 48px - var(--wr-space-lg) * 2);">
+
+  <%-# Left: Spec Content %>
+  <div class="wr-card" style="overflow-y:auto;display:flex;flex-direction:column;">
+    <div class="wr-card__header">
+      <h3 class="wr-card__title"><%= @spec.title %></h3>
+      <%= status_chip(@spec.status) %>
+    </div>
+    <div class="wr-card__body" style="flex:1;overflow-y:auto;padding-right:var(--wr-space-sm);">
+      <% if @spec.parsed_sections&.any? %>
+        <% @spec.parsed_sections.each do |section| %>
+          <div id="section-<%= section['title'].parameterize %>" style="margin-bottom:var(--wr-space-md);">
+            <h4 style="font-size:14px;color:var(--wr-text-secondary);margin-bottom:var(--wr-space-xs);">
+              <%= section['title'] %>
+            </h4>
+            <div class="wr-text-sm" style="white-space:pre-wrap;"><%= section['content'] %></div>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="wr-text-sm" style="white-space:pre-wrap;"><%= @spec.raw_content %></div>
+      <% end %>
+    </div>
+  </div>
+
+  <%-# Right: Architect Chat %>
+  <div style="display:flex;flex-direction:column;gap:var(--wr-space-md);">
+    <div class="wr-card" style="flex:1;overflow-y:auto;" data-controller="wr-spec-chat" data-wr-spec-chat-spec-id-value="<%= @spec.id %>">
+      <div class="wr-card__header">
+        <h3 class="wr-card__title"><%= wr_icon("messages-square", size: 16) %> Architect Consultation</h3>
+      </div>
+      <div id="chat-thread" data-wr-spec-chat-target="thread" style="flex:1;overflow-y:auto;">
+        <% if @spec.conversation_history&.any? %>
+          <% @spec.conversation_history.each do |msg| %>
+            <div class="wr-chat-bubble wr-chat-bubble--<%= msg['role'] == 'user' ? 'user' : 'assistant' %>">
+              <div class="wr-chat-bubble__role"><%= msg['role'] == 'user' ? 'You' : 'Architect' %></div>
+              <div><%= clean_tags(msg['content']) %></div>
+            </div>
+          <% end %>
+        <% elsif @spec.status == 'analyzing' %>
+          <div class="wr-typing">
+            <span>The Architect is reading your spec</span>
+            <span class="wr-typing__dots">
+              <span class="wr-typing__dot"></span>
+              <span class="wr-typing__dot"></span>
+              <span class="wr-typing__dot"></span>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <%-# Input Row %>
+    <div class="wr-card" style="flex-shrink:0;">
+      <%= form_with url: chat_spec_path(@spec), local: false, data: { wr_spec_chat_target: "form" } do |f| %>
+        <div class="wr-flex wr-gap-sm">
+          <%= f.text_field :message, class: "wr-input", placeholder: "Answer the Architect's question...", data: { wr_spec_chat_target: "input" } %>
+          <%= f.submit "Send", class: "wr-btn wr-btn--primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <%-# Progress Rail %>
+    <div class="wr-card" style="flex-shrink:0;">
+      <div class="wr-flex wr-flex--between wr-flex--center wr-mb-md">
+        <span class="wr-text-sm">
+          <%= @spec.questions_answered || 0 %>/<%= @spec.questions_total || 0 %> questions answered
+        </span>
+        <span class="wr-text-sm wr-text-muted"><%= @spec.completion_pct || 0 %>%</span>
+      </div>
+      <div class="wr-progress wr-mb-md">
+        <div class="wr-progress__bar" style="width: <%= @spec.completion_pct || 0 %>%"></div>
+      </div>
+      <div class="wr-flex wr-flex--between wr-flex--center">
+        <% if @spec.status == 'completed' && @project %>
+          <%= link_to "View Production →", project_path(@project), class: "wr-btn wr-btn--primary" %>
+        <% elsif @spec.status.in?(%w[chatting analyzing]) && @spec.respond_to?(:ready_to_generate?) && @spec.ready_to_generate? %>
+          <%= button_to "Generate Production →", generate_spec_path(@spec), method: :post, class: "wr-btn wr-btn--primary", data: { turbo_confirm: "Generate the production from this spec?" } %>
+        <% else %>
+          <span class="wr-text-xs wr-text-muted">Answer more questions to unlock generation (60% needed)</span>
+          <button class="wr-btn" disabled>Generate</button>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

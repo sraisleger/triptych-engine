@@ -1,0 +1,92 @@
+<% content_for :title, @scene.name %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@scene.name, project_scene_path(@project, @scene)]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to edit_project_scene_path(@project, @scene), class: "wr-btn wr-btn--ghost wr-btn--sm" do %>
+    <%= wr_icon("pencil", size: 16) %>
+  <% end %>
+  <%= button_to "Delete", project_scene_path(@project, @scene), method: :delete, class: "wr-btn wr-btn--danger wr-btn--sm", data: { turbo_confirm: "Delete this scene?" } %>
+<% end %>
+
+<div class="wr-mb-md">
+  <div class="wr-flex wr-flex--between wr-flex--center wr-mb-md">
+    <h2 style="margin:0;"><%= @scene.name %></h2>
+    <%= status_chip(@scene.status) %>
+  </div>
+
+  <% if @scene.respond_to?(:current_phase) %>
+    <%= render "writers_room/shared/phase_clock", scene: @scene %>
+  <% end %>
+
+  <div class="wr-flex wr-flex--center wr-gap-md wr-mt-md">
+    <%= render "writers_room/shared/cost_ledger", cost: @scene.respond_to?(:cost) ? @scene.cost : nil, calls: @scene.respond_to?(:llm_call_count) ? @scene.llm_call_count : nil %>
+    <% if @scene.respond_to?(:duration) && @scene.duration %>
+      <span class="wr-text-xs wr-text-muted"><%= wr_icon("clock", size: 12) %> <%= @scene.duration %>s</span>
+    <% end %>
+  </div>
+</div>
+
+<%-# Primary Action by Status %>
+<div class="wr-card wr-mb-md">
+  <% case @scene.status when 'draft' %>
+    <%= button_to "Run Scene", run_project_scene_path(@project, @scene), method: :post, class: "wr-btn wr-btn--primary" %>
+  <% when 'running', 'paused' %>
+    <%= link_to "Enter Stage", project_scene_stage_path(@project, @scene), class: "wr-btn wr-btn--primary" %>
+  <% when 'completed' %>
+    <div class="wr-flex wr-gap-sm">
+      <%= link_to "Review Take", project_scene_reviews_path(@project, @scene), class: "wr-btn wr-btn--primary" %>
+      <%= link_to "Replay Emotions", project_scene_replay_path(@project, @scene), class: "wr-btn" %>
+      <%= link_to "Export", project_scene_export_path(@project, @scene), class: "wr-btn" %>
+    </div>
+  <% when 'failed' %>
+    <p class="wr-text-sm" style="color:var(--wr-accent-danger);"><%= wr_icon("alert-triangle", size: 16) %> Scene failed during execution.</p>
+    <%= button_to "Retry", run_project_scene_path(@project, @scene), method: :post, class: "wr-btn wr-btn--primary" %>
+  <% end %>
+</div>
+
+<%-# Setup %>
+<% if @scene.setup.present? %>
+  <div class="wr-card wr-mb-md">
+    <h3 class="wr-section-title">Setup</h3>
+    <p class="wr-text-sm" style="margin:0;white-space:pre-wrap;"><%= @scene.setup %></p>
+  </div>
+<% end %>
+
+<%-# Cast %>
+<% if @scene.characters.any? %>
+  <div class="wr-mb-md">
+    <h3 class="wr-section-title">Cast</h3>
+    <div class="wr-grid wr-grid--4">
+      <% @scene.characters.each do |character| %>
+        <%= render "writers_room/shared/character_card", project: @project, character: character, show_vitals: @project.respond_to?(:subtext_enabled?) && @project.subtext_enabled? %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<%-# Transcript (completed scenes) %>
+<% if @scene.status == 'completed' && @scene.respond_to?(:transcript) && @scene.transcript.present? %>
+  <div class="wr-card">
+    <h3 class="wr-section-title">Transcript</h3>
+    <div class="wr-transcript">
+      <% if @scene.transcript.is_a?(Array) %>
+        <% @scene.transcript.each do |line| %>
+          <div class="wr-transcript__line">
+            <% if line['type'] == 'direction' || line['role'] == 'direction' %>
+              <p class="wr-transcript__direction"><%= line['content'] || line['text'] %></p>
+            <% else %>
+              <span class="wr-transcript__turn">#<%= line['turn'] || '?' %></span>
+              <div class="wr-transcript__speaker" style="color:<%= character_color(@scene.characters.find { |c| c.name == (line['speaker'] || line['character_name']) } || @scene.characters.first) rescue 'var(--wr-text-primary)' %>;">
+                <%= line['speaker'] || line['character_name'] || 'Unknown' %>
+              </div>
+              <div class="wr-transcript__dialog"><%= line['content'] || line['text'] || line['dialog'] %></div>
+            <% end %>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="wr-text-sm" style="white-space:pre-wrap;"><%= @scene.transcript %></div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

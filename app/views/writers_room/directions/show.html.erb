@@ -1,0 +1,106 @@
+<% content_for :title, "Direction: #{@character.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@character.name, project_character_path(@project, @character)], ["Direction"]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= button_to "Reset All", project_character_direction_path(@project, @character), method: :delete, class: "wr-btn wr-btn--danger wr-btn--sm", data: { turbo_confirm: "Reset all controls to defaults?" } %>
+<% end %>
+
+<%= wr_character_tabs(@project, @character, current: :direction) %>
+
+<div style="display:grid;grid-template-columns:1fr 280px;gap:var(--wr-space-md);">
+
+  <div>
+    <%-# Preset Shelf %>
+    <div class="wr-mb-md">
+      <h3 class="wr-section-title">Presets</h3>
+      <div class="wr-flex wr-gap-sm" style="flex-wrap:wrap;">
+        <% @presets.each do |name, controls| %>
+          <div class="wr-preset-card <%= @current_preset == name.to_s ? 'wr-preset-card--active' : '' %>"
+               style="<%= @current_preset == name.to_s ? 'border-color:var(--wr-accent-stage);' : '' %>">
+            <%= button_to name.to_s.humanize, project_character_direction_path(@project, @character), method: :patch, params: { preset: name }, class: "wr-btn wr-btn--ghost wr-btn--sm", style: "width:100%;text-align:left;" %>
+            <div class="wr-preset-card__values">
+              <% controls.first(3).each do |k, v| %>
+                <%= k %>: <%= v %>
+              <% end.join(' · ') %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <%-# Active Controls Summary %>
+    <div class="wr-flex wr-flex--center wr-gap-sm wr-mb-md">
+      <span class="wr-status-chip wr-status-chip--active">Active controls: <%= @current_controls.size %></span>
+      <% if @current_preset %>
+        <span class="wr-status-chip wr-status-chip--analyzing">Preset: <%= @current_preset.humanize %></span>
+      <% end %>
+    </div>
+
+    <%-# Control Groups %>
+    <%= form_with url: project_character_direction_path(@project, @character), local: true, method: :patch, data: { controller: "wr-directable" } do %>
+      <input type="hidden" name="controls[_dummy]" value="" />
+
+      <% @controls.group_by { |c| c[:group] }.each do |group, controls| %>
+        <div class="wr-collapsible wr-mb-md" data-controller="wr-collapsible">
+          <button type="button" class="wr-collapsible__trigger" data-action="click->wr-collapsible#toggle">
+            <span><%= group.to_s.humanize %></span>
+            <span class="wr-collapsible__chevron"><%= wr_icon("chevron-right", size: 16) %></span>
+          </button>
+          <div class="wr-collapsible__content">
+            <% controls.each do |control| %>
+              <% name = control[:name] %>
+              <% current_val = @current_controls[name.to_s] %>
+              <% range = control[:range] || { min: 0, max: 10 } %>
+              <% min = range[:min] || range['min'] || 0 %>
+              <% max = range[:max] || range['max'] || 10 %>
+              <% step = control[:type] == 'bipolar' ? 0.1 : 1 %>
+
+              <div class="wr-slider-row">
+                <div>
+                  <div class="wr-slider-row__label"><%= control[:label] || name.to_s.humanize %></div>
+                  <div class="wr-text-xs wr-text-muted"><%= control[:description] %></div>
+                </div>
+                <input type="range"
+                       class="wr-slider-row__slider"
+                       name="controls[<%= name %>]"
+                       min="<%= min %>"
+                       max="<%= max %>"
+                       step="<%= step %>"
+                       value="<%= current_val || (control[:type] == 'bipolar' ? 0 : min) %>"
+                       data-wr-directable-target="slider"
+                       data-control-name="<%= name %>"
+                       data-control-type="<%= control[:type] %>"
+                       data-anchors='<%= (control[:anchors] || {}).to_json %>'
+                       action="input->wr-directable#updateAnchor" />
+                <div class="wr-slider-row__anchor" data-wr-directable-target="anchor" data-control-name="<%= name %>">
+                  <% if current_val %>
+                    <%= current_val %>
+                  <% else %>
+                    <span class="wr-text-muted">unset</span>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="wr-flex wr-flex--between wr-flex--center wr-mt-md">
+        <%= link_to "Cancel", project_character_path(@project, @character), class: "wr-btn wr-btn--ghost" %>
+        <%= submit_tag "Save Controls", class: "wr-btn wr-btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+
+  <%-# Live Prompt Preview %>
+  <div>
+    <div class="wr-card" style="position:sticky;top:var(--wr-space-md);">
+      <h3 class="wr-section-title">Prompt Preview</h3>
+      <div class="wr-text-xs wr-text-muted wr-mb-md">Effective system prompt after Directable controls</div>
+      <pre class="wr-font-mono wr-text-xs" style="white-space:pre-wrap;background:var(--wr-surface-0);padding:var(--wr-space-sm);border-radius:var(--wr-radius-md);margin:0;max-height:500px;overflow-y:auto;" data-wr-directable-target="preview">
+<%= @character.respond_to?(:default_system_prompt) ? @character.default_system_prompt rescue 'Unable to render' : 'Preview unavailable' %>
+      </pre>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+en:
+  prof_behavior:
+    base:
+      rules:
+        respect_boundaries: true
+      physics:
+        gravity: 9.81

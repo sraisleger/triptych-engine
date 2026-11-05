@@ -1,0 +1,82 @@
+<% content_for :title, "Export: #{@scene.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@scene.name, project_scene_path(@project, @scene)], ["Export"]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to "Back to Scene", project_scene_path(@project, @scene), class: "wr-btn wr-btn--ghost wr-btn--sm" %>
+<% end %>
+
+<div class="wr-grid wr-grid--2">
+  <%-# Download Transcript %>
+  <div class="wr-card">
+    <h3 class="wr-section-title"><%= wr_icon("download", size: 16) %> Download Transcript</h3>
+    <p class="wr-text-sm wr-text-muted wr-mb-md">Export this scene's transcript in various formats.</p>
+
+    <div class="wr-flex wr-gap-sm wr-mb-md">
+      <%= button_to "Markdown", project_scene_export_path(@project, @scene), method: :post, params: { format: 'markdown' }, class: "wr-btn" %>
+      <%= button_to "Plain Text", project_scene_export_path(@project, @scene), method: :post, params: { format: 'plain' }, class: "wr-btn" %>
+      <%= button_to "HTML", project_scene_export_path(@project, @scene), method: :post, params: { format: 'html' }, class: "wr-btn" %>
+      <%= button_to "JSON", project_scene_export_path(@project, @scene), method: :post, params: { format: 'json' }, class: "wr-btn" %>
+    </div>
+  </div>
+
+  <%-# Publish to Blish %>
+  <div class="wr-card">
+    <h3 class="wr-section-title"><%= wr_icon("external-link", size: 16) %> Publish to Writebook</h3>
+
+    <% if @scene.respond_to?(:generated?) && @scene.generated? %>
+      <p class="wr-text-sm" style="color:var(--wr-accent-success);">
+        <%= wr_icon("book-check", size: 16) %> Already published
+      </p>
+    <% end %>
+
+    <%= form_with url: project_scene_export_path(@project, @scene), local: true, method: :post do |f| %>
+      <%= f.hidden_field :publish_to_blish, value: '1' %>
+
+      <div class="wr-form-field">
+        <%= f.label :book_slug, "Book Slug", class: "wr-form-field__label" %>
+        <%= f.text_field :book_slug, class: "wr-input", value: @project.name.parameterize %>
+      </div>
+
+      <div class="wr-form-field">
+        <%= f.label :page_title, "Page Title", class: "wr-form-field__label" %>
+        <%= f.text_field :page_title, class: "wr-input", value: @scene.name %>
+      </div>
+
+      <%= f.submit "Publish", class: "wr-btn wr-btn--primary" %>
+    <% end %>
+  </div>
+
+  <%-# Publication Log %>
+  <% if @publications&.any? %>
+    <div class="wr-card" style="grid-column:1 / -1;">
+      <h3 class="wr-section-title">Publication Log</h3>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--wr-border);text-align:left;">
+            <th style="padding:var(--wr-space-sm);font-size:12px;text-transform:uppercase;color:var(--wr-text-muted);">Page Title</th>
+            <th style="padding:var(--wr-space-sm);font-size:12px;text-transform:uppercase;color:var(--wr-text-muted);">Book</th>
+            <th style="padding:var(--wr-space-sm);font-size:12px;text-transform:uppercase;color:var(--wr-text-muted);">Published</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @publications.each do |pub| %>
+            <tr style="border-bottom:1px solid var(--wr-border);">
+              <td style="padding:var(--wr-space-sm);" class="wr-text-sm"><%= pub.respond_to?(:page_title) ? pub.page_title : '—' rescue '—' %></td>
+              <td style="padding:var(--wr-space-sm);" class="wr-text-sm"><%= pub.respond_to?(:book_slug) ? pub.book_slug : '—' rescue '—' %></td>
+              <td style="padding:var(--wr-space-sm);" class="wr-text-xs wr-text-muted"><%= pub.created_at.strftime('%b %d, %Y %H:%M') rescue '—' %></td>
+              <td style="padding:var(--wr-space-sm);">
+                <% if pub.respond_to?(:external_url) && pub.external_url %>
+                  <%= link_to pub.external_url, target: "_blank", class: "wr-btn wr-btn--ghost wr-btn--sm" do %>
+                    <%= wr_icon("external-link", size: 14) %>
+                  <% end %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,156 @@
+<% content_for :title, "Desk" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to new_spec_path, class: "wr-btn wr-btn--primary wr-btn--sm" do %>
+    <%= wr_icon("plus", size: 16) %> New Spec
+  <% end %>
+<% end %>
+
+<% if @active_scenes.any? %>
+  <section class="wr-mb-md">
+    <h3 class="wr-section-title">Now Playing</h3>
+    <div class="wr-grid wr-grid--3">
+      <% @active_scenes.each do |scene| %>
+        <div class="wr-card">
+          <div class="wr-card__header">
+            <h4 class="wr-card__title"><%= link_to scene.name, project_scene_stage_path(scene.project, scene) %></h4>
+            <%= status_chip(scene.status) %>
+          </div>
+          <div class="wr-scene-card__meta">
+            <span><%= wr_icon("folder", size: 12) %> <%= link_to scene.project.name, project_path(scene.project) %></span>
+            <span><%= wr_icon("users", size: 12) %> <%= scene.characters.size %></span>
+          </div>
+          <%= render "writers_room/shared/phase_clock", scene: scene %>
+          <div class="wr-flex wr-flex--between wr-flex--center wr-mt-md">
+            <span class="wr-text-xs wr-text-muted"><%= scene.respond_to?(:turn_count) ? scene.turn_count : 0 %> turns</span>
+            <%= link_to "Enter Stage", project_scene_stage_path(scene.project, scene), class: "wr-btn wr-btn--primary wr-btn--sm" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<section class="wr-mb-md">
+  <h3 class="wr-section-title">Needs Attention</h3>
+
+  <% if @active_specs.any? %>
+    <div class="wr-grid wr-grid--2 wr-mb-md">
+      <% @active_specs.each do |spec| %>
+        <div class="wr-card">
+          <div class="wr-card__header">
+            <h4 class="wr-card__title"><%= link_to spec.title, spec_path(spec) %></h4>
+            <%= status_chip(spec.status) %>
+          </div>
+          <div class="wr-progress">
+            <div class="wr-progress__bar" style="width: <%= spec.completion_pct || 0 %>%"></div>
+          </div>
+          <div class="wr-flex wr-flex--between wr-flex--center wr-mt-md">
+            <span class="wr-text-xs wr-text-muted"><%= spec.completion_pct || 0 %>% complete</span>
+            <% if spec.respond_to?(:ready_to_generate?) && spec.ready_to_generate? %>
+              <span class="wr-status-chip wr-status-chip--generating">Ready to Generate</span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @failed_scenes.any? %>
+    <div class="wr-grid wr-grid--3 wr-mb-md">
+      <% @failed_scenes.each do |scene| %>
+        <div class="wr-card" style="border-color: rgba(217,83,79,0.3);">
+          <div class="wr-card__header">
+            <h4 class="wr-card__title"><%= link_to scene.name, project_scene_path(scene.project, scene) %></h4>
+            <%= status_chip(scene.status) %>
+          </div>
+          <p class="wr-text-sm wr-text-muted" style="margin:0;">
+            <%= wr_icon("alert-triangle", size: 14) %> Failed during execution
+          </p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @unreviewed.any? %>
+    <div class="wr-grid wr-grid--3">
+      <% @unreviewed.each do |scene| %>
+        <div class="wr-card" style="border-color: rgba(92,184,92,0.2);">
+          <div class="wr-card__header">
+            <h4 class="wr-card__title"><%= link_to scene.name, project_scene_path(scene.project, scene) %></h4>
+            <%= wr_icon("book-check", size: 16) %>
+          </div>
+          <p class="wr-text-sm wr-text-muted" style="margin:0;">New take ready for review</p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @active_specs.empty? && @failed_scenes.empty? && @unreviewed.empty? %>
+    <div class="wr-empty">
+      <div class="wr-empty__icon"><%= wr_icon("check-circle", size: 32) %></div>
+      <div class="wr-empty__title">All clear</div>
+      <div class="wr-empty__body">Nothing needs your attention right now.</div>
+    </div>
+  <% end %>
+</section>
+
+<section>
+  <h3 class="wr-section-title">Recent Activity</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--wr-space-md);">
+    <div>
+      <h4 class="wr-section-title">Productions</h4>
+      <% if @recent_projects.any? %>
+        <div class="wr-grid wr-grid--2">
+          <% @recent_projects.each do |project| %>
+            <div class="wr-card">
+              <div class="wr-card__header">
+                <h4 class="wr-card__title"><%= link_to project.name, project_path(project) %></h4>
+                <%= status_chip(project.status || 'active') %>
+              </div>
+              <div class="wr-scene-card__meta">
+                <span><%= wr_icon("users", size: 12) %> <%= project.characters.size %> cast</span>
+                <span><%= wr_icon("camera", size: 12) %> <%= project.scenes.size %> scenes</span>
+                <%= render "writers_room/shared/cost_ledger", cost: project.respond_to?(:total_cost) ? project.total_cost : nil %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="wr-empty">
+          <div class="wr-empty__icon"><%= wr_icon("clapperboard", size: 28) %></div>
+          <div class="wr-empty__title">No productions yet</div>
+          <%= link_to "Start with a spec", new_spec_path, class: "wr-btn wr-btn--primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div>
+      <h4 class="wr-section-title">Event Ticker</h4>
+      <% if @recent_events.any? %>
+        <div class="wr-card" style="max-height:400px;overflow-y:auto;">
+          <% @recent_events.each do |event| %>
+            <div class="wr-flex wr-flex--center wr-gap-sm wr-mb-md" style="padding-bottom:var(--wr-space-sm);border-bottom:1px solid var(--wr-border);">
+              <span><%= wr_icon(narrative_event_icon(event[:event_type] || event[:type]), size: 14) %></span>
+              <div style="flex:1;">
+                <span style="font-weight:600;"><%= event[:character_name] || event[:character] || 'Unknown' %></span>
+                <span class="wr-text-muted"> hit </span>
+                <span style="color:<%= narrative_event_color(event[:event_type] || event[:type]) %>;font-weight:600;">
+                  <%= (event[:event_type] || event[:type]).to_s.humanize.downcase %>
+                </span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="wr-empty">
+          <div class="wr-empty__icon"><%= wr_icon("sparkles", size: 28) %></div>
+          <div class="wr-empty__title">No events yet</div>
+          <div class="wr-empty__body">Run a scene with Subtext enabled to see narrative events.</div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

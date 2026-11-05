@@ -1,0 +1,22 @@
+import { application } from "controllers/application"
+import SpreadController from "triptych/controllers/spread_controller"
+import TransportController from "triptych/controllers/transport_controller"
+import SlotController from "triptych/controllers/slot_controller"
+import BeaconController from "triptych/controllers/beacon_controller"
+import MixerController from "triptych/controllers/mixer_controller"
+import ModeController from "triptych/controllers/mode_controller"
+import RibbonController from "triptych/controllers/ribbon_controller"
+import TimelineController from "triptych/controllers/timeline_controller"
+import StageController from "triptych/controllers/stage_controller"
+import StyleStudioController from "triptych/controllers/style_studio_controller"
+
+application.register("triptych--spread", SpreadController)
+application.register("triptych--transport", TransportController)
+application.register("triptych--slot", SlotController)
+application.register("triptych--beacon", BeaconController)
+application.register("triptych--mixer", MixerController)
+application.register("triptych--mode", ModeController)
+application.register("triptych--ribbon", RibbonController)
+application.register("triptych--timeline", TimelineController)
+application.register("triptych--stage", StageController)
+application.register("triptych--style-studio", StyleStudioController)

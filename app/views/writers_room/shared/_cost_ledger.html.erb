@@ -1,0 +1,7 @@
+<div class="wr-cost-ledger">
+  <span><%= wr_icon("coins", size: 14) %></span>
+  <span class="wr-cost-ledger__value"><%= format_cost(cost) %></span>
+  <% if defined?(calls) && calls && calls > 0 %>
+    <span>· <%= calls %> calls</span>
+  <% end %>
+</div>

@@ -1,0 +1,150 @@
+/*
+  Triptych — The Night Cyclorama
+  Design system tokens: phase light states, theater-light palette, stencil + mono typography.
+  See DESIGN.md for the full world contract.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ── Cyc ground ── */
+  --cyc-black: #04040a;
+  --cyc-black-2: #060714;
+
+  /* ── Signal colors ── */
+  --cobalt-deep: #101a3c;
+  --cobalt: #2a3a6f;
+  --cobalt-light: #3d5290;
+  --rose-deep: #33204a;
+  --rose: #5b2c46;
+  --rose-light: #e08aa5;
+  --amber: #ffb45e;
+  --amber-dim: #8a6233;
+  --cyc-white: #e8f4ff;
+  --cyc-white-dim: rgba(232, 244, 255, 0.12);
+
+  /* ── Phase gradients (bottom → top, dark → light) ── */
+  --cyc-night:    linear-gradient(to top, #04040a 0%, #060714 100%);
+  --cyc-first:    linear-gradient(to top, #060714 0%, #101a3c 100%);
+  --cyc-dawn:     linear-gradient(to top, #101a3c 0%, #33204a 50%, #5b2c46 100%);
+  --cyc-day:      linear-gradient(to top, #5b2c46 0%, #e08aa5 50%, #e8e4d8 100%);
+  --cyc-blackout: linear-gradient(to top, #04040a 0%, #04040a 100%);
+
+  /* ── Typography ── */
+  --font-display: 'Saira Stencil One', Impact, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ── Type scale ── */
+  --text-display: clamp(1.75rem, 5vw, 2.125rem);
+  --text-cue: 0.75rem;
+  --text-data: 0.6875rem;
+  --text-micro: 0.625rem;
+
+  /* ── Spacing ── */
+  --cyc-space-xs: 4px;
+  --cyc-space-sm: 8px;
+  --cyc-space-md: 16px;
+  --cyc-space-lg: 24px;
+  --cyc-space-xl: 40px;
+
+  /* ── Transitions ── */
+  --cyc-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --cyc-duration: 600ms;
+  --cyc-duration-fast: 200ms;
+}
+
+body.triptych {
+  margin: 0;
+  background: var(--cyc-night);
+  color: var(--cyc-white);
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ── Phase light state classes (on body or .stage) ── */
+.triptych.phase-opening    { background: var(--cyc-night); }
+.triptych.phase-rising     { background: var(--cyc-first); }
+.triptych.phase-midpoint   { background: var(--cyc-dawn); }
+.triptych.phase-climax     { background: var(--cyc-day); color: #1a1a2e; }
+.triptych.phase-resolution { background: var(--cyc-blackout); }
+
+/* ── Spread cards — light-lettered onto the cyclorama, not boxed ── */
+.triptych-card-plate {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: var(--cyc-space-lg);
+  transition: opacity var(--cyc-duration-fast) var(--cyc-ease);
+  position: relative;
+}
+
+.triptych-card-plate:hover {
+  opacity: 0.85;
+}
+
+.triptych-card-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(42, 58, 111, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+/* Reversed cards — inverted numeral */
+.triptych-reversed .triptych-numeral {
+  transform: rotate(180deg);
+}
+
+/* ── Facedown cards — dim circles on the cyc, not rectangles ── */
+.triptych-facedown {
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 120px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(16, 26, 60, 0.6), rgba(4, 4, 10, 0.3));
+  cursor: pointer;
+  transition: background var(--cyc-duration-fast) var(--cyc-ease);
+  position: relative;
+}
+
+.triptych-facedown:hover {
+  background: radial-gradient(circle at center, rgba(42, 58, 111, 0.8), rgba(4, 4, 10, 0.4));
+}
+
+.triptych-facedown.selected {
+  background: radial-gradient(circle at center, rgba(255, 180, 94, 0.3), rgba(16, 26, 60, 0.5));
+}
+
+.triptych-facedown.dimmed {
+  opacity: 0.2;
+}
+
+/* ── Phase labels — text + color, never color alone ── */
+.triptych-phase-opening    { --phase-color: #2a3a6f; --phase-name: "NIGHT"; }
+.triptych-phase-rising     { --phase-color: #3d5290; --phase-name: "FIRST LIGHT"; }
+.triptych-phase-midpoint   { --phase-color: #e08aa5; --phase-name: "ROSE DAWN"; }
+.triptych-phase-climax     { --phase-color: #e8f4ff; --phase-name: "WHITE DAY"; }
+.triptych-phase-resolution { --phase-color: #52525b; --phase-name: "BLACKOUT"; }
+
+/* ── Utility classes for Tailwind-mixed components ── */
+.text-cobalt-light { color: var(--cobalt-light) !important; }
+.text-rose-light { color: var(--rose-light) !important; }
+.text-cyc-white { color: var(--cyc-white) !important; }
+
+/* ── Motion — freeze the cyc under reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .triptych-facedown,
+  .triptych-card-plate {
+    transition: none;
+  }
+  body.triptych,
+  .triptych {
+    transition: none !important;
+    animation: none !important;
+  }
+}

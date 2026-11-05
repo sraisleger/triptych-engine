@@ -1,0 +1,77 @@
+<% content_for :title, "Replay: #{@scene.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@scene.name, project_scene_path(@project, @scene)], ["Replay"]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to "Back to Scene", project_scene_path(@project, @scene), class: "wr-btn wr-btn--ghost wr-btn--sm" %>
+<% end %>
+
+<div class="wr-stage" data-controller="wr-replay"
+     data-wr-replay-events-value='<%= raw @events.map { |e| {
+       turn: e.respond_to?(:turn_number) ? e.turn_number : e[:turn],
+       type: e.respond_to?(:event_type) ? e.event_type : e[:type],
+       character: e.respond_to?(:character_name) ? e.character_name : e[:character],
+       effects: e.respond_to?(:effects) ? e.effects : e[:effects],
+       timestamp: e.respond_to?(:created_at) ? e.created_at.iso8601 : nil
+     } }.to_json %>'>
+
+  <div class="wr-stage__header">
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <h3 style="margin:0;font-size:16px;"><%= @scene.name %></h3>
+      <span class="wr-status-chip wr-status-chip--completed">Replay</span>
+    </div>
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <span class="wr-text-xs wr-text-muted" data-wr-replay-target="turnLabel">Turn 0 / 0</span>
+    </div>
+  </div>
+
+  <div class="wr-stage__feed" data-wr-replay-target="feed">
+    <% if @events.any? %>
+      <p class="wr-text-muted wr-text-sm">Scrub the timeline below to replay the scene's emotional history.</p>
+    <% else %>
+      <div class="wr-empty">
+        <div class="wr-empty__icon"><%= wr_icon("rewind", size: 32) %></div>
+        <div class="wr-empty__title">No events to replay</div>
+        <div class="wr-empty__body">This scene has no recorded Subtext events.</div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="wr-stage__cast-rail" data-wr-replay-target="castRail">
+    <% @scene.characters.each do |character| %>
+      <div class="wr-cast-card" data-wr-replay-target="castCard" data-character-id="<%= character.id %>">
+        <div class="wr-cast-card__header">
+          <div class="wr-avatar" style="background:<%= character_color(character) %>;">
+            <%= character_initials(character) %>
+          </div>
+          <div class="wr-cast-card__name"><%= character.name %></div>
+        </div>
+        <% if character.respond_to?(:character_profile) && character.character_profile %>
+          <%= vitals_strip(character.character_profile) %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="wr-stage__controls" style="flex-direction:column;align-items:stretch;gap:var(--wr-space-sm);">
+    <% if @events.any? %>
+      <div style="position:relative;height:60px;background:var(--wr-surface-2);border-radius:var(--wr-radius-md);overflow:hidden;">
+        <div data-wr-replay-target="timeline"
+             style="position:absolute;top:0;left:0;right:0;bottom:0;cursor:pointer;"
+             action="click->wr-replay#scrub">
+        </div>
+        <div data-wr-replay-target="eventMarkers" style="position:absolute;top:0;left:0;right:0;bottom:0;">
+          <% @events.each_with_index do |event, i| %>
+            <% turn = event.respond_to?(:turn_number) ? event.turn_number : 0 %>
+            <% max_turn = @events.map { |e| e.respond_to?(:turn_number) ? e.turn_number : 0 }.max || 1 %>
+            <div style="position:absolute;top:4px;left:<%= (turn.to_f / max_turn * 100) %>%;width:2px;height:52px;background:<%= narrative_event_color(event.respond_to?(:event_type) ? event.event_type : :event) %>;"></div>
+          <% end %>
+        </div>
+      </div>
+      <div class="wr-flex wr-flex--center wr-flex--between">
+        <button class="wr-btn wr-btn--sm" data-action="click->wr-replay#play">Play</button>
+        <span class="wr-text-xs wr-text-muted" data-wr-replay-target="eventCount"><%= @events.size %> events</span>
+      </div>
+    <% end %>
+  </div>
+</div>

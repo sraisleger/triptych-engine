@@ -1,0 +1,35 @@
+<% content_for :title, "Structure: #{@project.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Structure"]) %>
+<% end %>
+
+<%= wr_project_tabs(@project, current: :structure) %>
+
+<% if @storyform %>
+  <div class="wr-card">
+    <div class="wr-card__header">
+      <h3 class="wr-card__title"><%= wr_icon("shapes", size: 16) %> <%= @storyform.name %></h3>
+      <% if drama_enabled? %>
+        <%= link_to "Open in Drama", drama_storyform_path(@storyform), class: "wr-btn wr-btn--sm" rescue "" %>
+      <% end %>
+    </div>
+    <div class="wr-card__body">
+      <p class="wr-text-sm"><%= @storyform.description || '—' %></p>
+      <p class="wr-text-sm">Summary: <%= @storyform.respond_to?(:summary) ? @storyform.summary : '—' %></p>
+      <p class="wr-text-sm">Status: <%= @storyform.status.humanize %></p>
+    </div>
+  </div>
+<% elsif drama_enabled? %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("shapes", size: 32) %></div>
+    <div class="wr-empty__title">No storyform linked</div>
+    <div class="wr-empty__body">Give this story structural bones with Dramatica.</div>
+    <%= link_to "Create Storyform", drama_root_path, class: "wr-btn wr-btn--primary" rescue "" %>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("shapes", size: 32) %></div>
+    <div class="wr-empty__title">Dramatica not available</div>
+    <div class="wr-empty__body">The Dramatica module is not enabled for this installation.</div>
+  </div>
+<% end %>

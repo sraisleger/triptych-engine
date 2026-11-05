@@ -1,0 +1,28 @@
+<% content_for :title, "New Spec" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Specs", specs_path], ["New"]) %>
+<% end %>
+
+<div style="max-width:680px;margin:0 auto;">
+  <h2 style="margin-bottom:var(--wr-space-sm);">Drop a Story Spec</h2>
+  <p class="wr-text-muted wr-mb-md">The Architect will read it and ask what's missing.</p>
+
+  <%= form_with url: specs_path, local: true, multipart: true, data: { controller: "wr-dropzone" } do |f| %>
+    <div class="wr-dropzone wr-mb-md" data-wr-dropzone-target="zone">
+      <div class="wr-dropzone__icon"><%= wr_icon("upload-cloud", size: 32) %></div>
+      <div class="wr-dropzone__title">Drop a .md or .txt file</div>
+      <div class="wr-dropzone__hint">or click to browse</div>
+      <%= f.file_field :spec_file, style: "display:none;", data: { wr_dropzone_target: "input" } %>
+    </div>
+
+    <div class="wr-form-field">
+      <label class="wr-form-field__label">Or paste spec content</label>
+      <%= f.text_area :spec_content, class: "wr-textarea", placeholder: "Paste your story spec here...", style: "min-height:200px;" %>
+    </div>
+
+    <div class="wr-flex wr-flex--between wr-flex--center">
+      <p class="wr-text-xs wr-text-muted">A project will be created automatically from the spec title.</p>
+      <%= f.submit "Upload & Consult", class: "wr-btn wr-btn--primary" %>
+    </div>
+  <% end %>
+</div>

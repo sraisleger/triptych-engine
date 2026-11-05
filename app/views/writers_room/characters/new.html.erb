@@ -1,0 +1,40 @@
+<% content_for :title, "New Character" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Cast", cast_project_path(@project)], ["New"]) %>
+<% end %>
+
+<div style="max-width:680px;margin:0 auto;">
+  <h2 style="margin-bottom:var(--wr-space-md);">New Character</h2>
+
+  <%= form_with model: @character, url: project_characters_path(@project), local: true do |f| %>
+    <div class="wr-form-field">
+      <%= f.label :name, class: "wr-form-field__label" %>
+      <%= f.text_field :name, class: "wr-input", required: true, autofocus: true %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :archetype, class: "wr-form-field__label" %>
+      <%= f.select :archetype, %w[protagonist antagonist mentor ally skeptic sidekick guardian contagonist reason emotion], { include_blank: "Select archetype..." }, class: "wr-select" %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :description, class: "wr-form-field__label" %>
+      <%= f.text_area :description, class: "wr-textarea", rows: 4, placeholder: "Who is this character? What do they want?" %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :voice_style, "Voice Style", class: "wr-form-field__label" %>
+      <%= f.text_field :voice_style, class: "wr-input", placeholder: "e.g. terse, poetic, sarcastic..." %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :system_prompt, "System Prompt (optional)", class: "wr-form-field__label" %>
+      <%= f.text_area :system_prompt, class: "wr-textarea", rows: 6, placeholder: "Custom system prompt for this character..." %>
+    </div>
+
+    <div class="wr-flex wr-flex--between wr-flex--center wr-mt-md">
+      <%= link_to "Cancel", cast_project_path(@project), class: "wr-btn wr-btn--ghost" %>
+      <%= f.submit "Create Character", class: "wr-btn wr-btn--primary" %>
+    </div>
+  <% end %>
+</div>

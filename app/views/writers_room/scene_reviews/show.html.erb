@@ -1,0 +1,92 @@
+<% content_for :title, "Review: #{@scene.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@scene.name, project_scene_path(@project, @scene)], ["Reviews", project_scene_reviews_path(@project, @scene)], [@review.created_at.strftime('%b %d')]) %>
+<% end %>
+
+<div class="wr-mb-md">
+  <div class="wr-flex wr-flex--between wr-flex--center">
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <h2 style="margin:0;">Editorial Review</h2>
+      <span class="wr-status-chip wr-status-chip--<%= @review.mode == 'edit' ? 'completed' : 'active' %>"><%= @review.mode %></span>
+      <span class="wr-model-chip"><%= @review.respond_to?(:model_used) ? @review.model_used : '—' %></span>
+    </div>
+    <%= link_to "All Reviews", project_scene_reviews_path(@project, @scene), class: "wr-btn wr-btn--ghost wr-btn--sm" %>
+  </div>
+  <p class="wr-text-xs wr-text-muted wr-mt-md"><%= @review.created_at.strftime('%B %d, %Y at %H:%M') %></p>
+</div>
+
+<% if @review.respond_to?(:result) && @review.result.present? %>
+  <% result = @review.result %>
+  <% result = result.is_a?(String) ? JSON.parse(result) rescue { 'raw' => result } : result %>
+
+  <div class="wr-grid wr-grid--2">
+    <% if result['overall_quality'] || result[:overall_quality] %>
+      <div class="wr-card">
+        <h3 class="wr-section-title">Overall Assessment</h3>
+        <p class="wr-text-sm" style="margin:0;"><%= result['overall_quality'] || result[:overall_quality] %></p>
+      </div>
+    <% end %>
+
+    <% if result['voice_consistency'] || result[:voice_consistency] %>
+      <div class="wr-card">
+        <h3 class="wr-section-title">Character Voice Consistency</h3>
+        <% Array(result['voice_consistency'] || result[:voice_consistency]).each do |note| %>
+          <div class="wr-flex wr-flex--center wr-gap-sm wr-mb-md">
+            <% status = note.is_a?(Hash) ? (note['status'] || note[:status]) : 'info' %>
+            <span class="wr-status-chip wr-status-chip--<%= status == 'pass' ? 'completed' : status == 'warn' ? 'paused' : 'failed' %>"><%= status %></span>
+            <span class="wr-text-sm"><%= note.is_a?(Hash) ? (note['character'] || note['note'] || note[:character]) : note %></span>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if result['pacing'] || result[:pacing] %>
+      <div class="wr-card">
+        <h3 class="wr-section-title">Pacing & Flow</h3>
+        <p class="wr-text-sm" style="margin:0;"><%= result['pacing'] || result[:pacing] %></p>
+      </div>
+    <% end %>
+
+    <% if result['revisions'] || result[:revisions] %>
+      <div class="wr-card" style="grid-column:1 / -1;">
+        <h3 class="wr-section-title">Revision Suggestions</h3>
+        <% Array(result['revisions'] || result[:revisions]).each do |rev| %>
+          <div class="wr-mb-md" style="padding:var(--wr-space-sm);background:var(--wr-surface-0);border-radius:var(--wr-radius-md);">
+            <% if rev.is_a?(Hash) %>
+              <% if rev['before'] || rev[:before] %>
+                <div class="wr-text-sm wr-text-muted" style="text-decoration:line-through;"><%= rev['before'] || rev[:before] %></div>
+              <% end %>
+              <% if rev['after'] || rev[:after] %>
+                <div class="wr-text-sm"><%= rev['after'] || rev[:after] %></div>
+              <% end %>
+              <% if rev['reason'] || rev[:reason] %>
+                <p class="wr-text-xs wr-text-muted wr-mt-md" style="margin:0;"><em><%= rev['reason'] || rev[:reason] %></em></p>
+              <% end %>
+            <% else %>
+              <p class="wr-text-sm" style="margin:0;"><%= rev %></p>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if result['editorial_notes'] || result[:editorial_notes] %>
+      <div class="wr-card" style="grid-column:1 / -1;">
+        <h3 class="wr-section-title">Editorial Notes</h3>
+        <p class="wr-text-sm" style="margin:0;white-space:pre-wrap;"><%= result['editorial_notes'] || result[:editorial_notes] %></p>
+      </div>
+    <% end %>
+
+    <% if result['raw'] %>
+      <div class="wr-card" style="grid-column:1 / -1;">
+        <h3 class="wr-section-title">Raw Output</h3>
+        <pre class="wr-font-mono wr-text-xs" style="white-space:pre-wrap;margin:0;"><%= result['raw'] %></pre>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__title">No result data</div>
+    <div class="wr-empty__body">This review has no structured output.</div>
+  </div>
+<% end %>

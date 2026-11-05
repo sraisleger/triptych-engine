@@ -1,0 +1,52 @@
+<% content_for :title, "Edit: #{@character.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Cast", cast_project_path(@project)], [@character.name, project_character_path(@project, @character)], ["Edit"]) %>
+<% end %>
+
+<div style="max-width:680px;margin:0 auto;">
+  <h2 style="margin-bottom:var(--wr-space-md);">Edit Character</h2>
+
+  <%= form_with model: @character, url: project_character_path(@project, @character), local: true, method: :patch do |f| %>
+    <div class="wr-form-field">
+      <%= f.label :name, class: "wr-form-field__label" %>
+      <%= f.text_field :name, class: "wr-input", required: true %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :archetype, class: "wr-form-field__label" %>
+      <%= f.select :archetype, %w[protagonist antagonist mentor ally skeptic sidekick guardian contagonist reason emotion], { include_blank: "Select archetype..." }, class: "wr-select" %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :description, class: "wr-form-field__label" %>
+      <%= f.text_area :description, class: "wr-textarea", rows: 4 %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :voice_style, "Voice Style", class: "wr-form-field__label" %>
+      <%= f.text_field :voice_style, class: "wr-input" %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :system_prompt, "System Prompt", class: "wr-form-field__label" %>
+      <%= f.text_area :system_prompt, class: "wr-textarea", rows: 6 %>
+    </div>
+
+    <div class="wr-form-field">
+      <label class="wr-form-field__label">Model Override</label>
+      <%= select_tag :character_model, options_for_select([
+        ["Default (archetype-based)", ""],
+        ["Claude Haiku", "claude-3-5-haiku"],
+        ["Claude Sonnet", "claude-3-5-sonnet"],
+        ["Claude Opus", "claude-3-opus"],
+        ["GPT-4o", "gpt-4o"],
+        ["GPT-4o mini", "gpt-4o-mini"]
+      ], @character.llm_config&.dig('model')), class: "wr-select" %>
+    </div>
+
+    <div class="wr-flex wr-flex--between wr-flex--center wr-mt-md">
+      <%= link_to "Cancel", project_character_path(@project, @character), class: "wr-btn wr-btn--ghost" %>
+      <%= f.submit "Save", class: "wr-btn wr-btn--primary" %>
+    </div>
+  <% end %>
+</div>

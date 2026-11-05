@@ -1,0 +1,32 @@
+<% content_for :title, "New Production" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], ["New"]) %>
+<% end %>
+
+<div style="max-width:560px;margin:0 auto;">
+  <h2 style="margin-bottom:var(--wr-space-md);">New Production</h2>
+
+  <%= form_with model: @project, url: projects_path, local: true do |f| %>
+    <div class="wr-form-field">
+      <%= f.label :name, class: "wr-form-field__label" %>
+      <%= f.text_field :name, class: "wr-input", required: true, autofocus: true %>
+    </div>
+
+    <div class="wr-form-field">
+      <%= f.label :description, class: "wr-form-field__label" %>
+      <%= f.text_area :description, class: "wr-textarea", rows: 4 %>
+    </div>
+
+    <% if @storyforms&.any? %>
+      <div class="wr-form-field">
+        <%= f.label :storyform_id, "Storyform (optional)", class: "wr-form-field__label" %>
+        <%= f.select :storyform_id, @storyforms.map { |s| [s.title, s.id] }, { include_blank: "None" }, class: "wr-select" %>
+      </div>
+    <% end %>
+
+    <div class="wr-flex wr-flex--between wr-flex--center wr-mt-md">
+      <%= link_to "Cancel", projects_path, class: "wr-btn wr-btn--ghost" %>
+      <%= f.submit "Create", class: "wr-btn wr-btn--primary" %>
+    </div>
+  <% end %>
+</div>

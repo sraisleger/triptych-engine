@@ -1,0 +1,82 @@
+<% content_for :title, @project.name %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <div class="wr-subtext-toggle <%= @project.respond_to?(:subtext_enabled?) && @project.subtext_enabled? ? 'wr-subtext-toggle--on' : '' %>"
+       data-controller="wr-subtext-toggle"
+       data-wr-subtext-toggle-project-id-value="<%= @project.id %>"
+       data-wr-subtext-toggle-enabled-value="<%= @project.respond_to?(:subtext_enabled?) ? @project.subtext_enabled? : false %>">
+    <span class="wr-subtext-toggle__indicator"></span>
+    <span>Living Cast: <%= @project.respond_to?(:subtext_enabled?) && @project.subtext_enabled? ? 'ON' : 'OFF' %></span>
+  </div>
+  <%= link_to edit_project_path(@project), class: "wr-btn wr-btn--ghost wr-btn--sm" do %>
+    <%= wr_icon("settings", size: 16) %>
+  <% end %>
+<% end %>
+
+<div class="wr-mb-md">
+  <div class="wr-flex wr-flex--between wr-flex--center wr-mb-md">
+    <h2 style="margin:0;"><%= @project.name %></h2>
+    <%= render "writers_room/shared/cost_ledger", cost: @project.respond_to?(:total_cost) ? @project.total_cost : nil, calls: @project.respond_to?(:total_llm_calls) ? @project.total_llm_calls : nil %>
+  </div>
+  <% if @project.description.present? %>
+    <p class="wr-text-muted" style="margin:0 0 var(--wr-space-md) 0;"><%= @project.description %></p>
+  <% end %>
+</div>
+
+<%= wr_project_tabs(@project, current: :overview) %>
+
+<%-# Overview Tab Content %>
+<div class="wr-grid wr-grid--2">
+  <div class="wr-card">
+    <h3 class="wr-section-title">Recent Scenes</h3>
+    <% if @scenes.any? %>
+      <% @scenes.first(5).each do |scene| %>
+        <%= render "writers_room/shared/scene_card", project: @project, scene: scene %>
+      <% end %>
+      <%= link_to "View all scenes →", board_project_path(@project), class: "wr-text-sm wr-mt-md" %>
+    <% else %>
+      <p class="wr-text-muted wr-text-sm">No scenes yet. <%= link_to "Create one", new_project_scene_path(@project) %>.</p>
+    <% end %>
+  </div>
+
+  <div class="wr-card">
+    <h3 class="wr-section-title">Cast Preview</h3>
+    <% if @characters.any? %>
+      <div class="wr-grid wr-grid--4">
+        <% @characters.first(8).each do |character| %>
+          <%= render "writers_room/shared/character_card", project: @project, character: character, show_vitals: @project.respond_to?(:subtext_enabled?) && @project.subtext_enabled? %>
+        <% end %>
+      </div>
+      <%= link_to "View full cast →", cast_project_path(@project), class: "wr-text-sm wr-mt-md" %>
+    <% else %>
+      <p class="wr-text-muted wr-text-sm">No characters yet. <%= link_to "Add one", new_project_character_path(@project) %>.</p>
+    <% end %>
+  </div>
+
+  <% if @story_spec %>
+    <div class="wr-card">
+      <h3 class="wr-section-title">Spec Lineage</h3>
+      <p class="wr-text-sm"><%= wr_icon("file-text", size: 14) %> Generated from <%= link_to @story_spec.title, spec_path(@story_spec) %></p>
+    </div>
+  <% end %>
+
+  <% if @storyform %>
+    <div class="wr-card">
+      <h3 class="wr-section-title">Storyform</h3>
+      <p class="wr-text-sm"><%= wr_icon("shapes", size: 14) %>
+        <% if drama_enabled? %>
+          <%= link_to @storyform.name, drama_storyform_path(@storyform) rescue link_to(@storyform.name, structure_project_path(@project)) %>
+        <% else %>
+          <%= link_to @storyform.name, structure_project_path(@project) %>
+        <% end %>
+      </p>
+    </div>
+  <% elsif drama_enabled? %>
+    <div class="wr-card">
+      <h3 class="wr-section-title">Storyform</h3>
+      <p class="wr-text-muted wr-text-sm">No storyform linked. <%= link_to "Give this story structural bones →", drama_wizard_path rescue "#" %></p>
+    </div>
+  <% end %>
+</div>

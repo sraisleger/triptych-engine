@@ -1,0 +1,184 @@
+<% content_for :title, "Psyche: #{@character.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@character.name, project_character_path(@project, @character)], ["Psyche"]) %>
+<% end %>
+
+<%= wr_character_tabs(@project, @character, current: :psyche) %>
+
+<% if @profile %>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--wr-space-md);">
+
+    <%-# Vitals Panel %>
+    <div class="wr-card">
+      <h3 class="wr-section-title"><%= wr_icon("brain", size: 16) %> Vitals</h3>
+      <div class="wr-flex wr-flex--center wr-gap-sm wr-mb-md">
+        <div class="wr-avatar" style="background:<%= character_color(@character) %>;">
+          <%= character_initials(@character) %>
+        </div>
+        <div>
+          <div style="font-weight:600;"><%= @character.name %></div>
+          <div class="wr-text-xs wr-text-muted">
+            Updated: <%= @profile.respond_to?(:updated_at) ? @profile.updated_at.strftime('%b %d, %H:%M') : '—' %>
+          </div>
+        </div>
+      </div>
+      <% if @profile.respond_to?(:psychological_state) && @profile.psychological_state %>
+        <div style="display:grid;gap:var(--wr-space-sm);">
+          <% WritersRoom::CharacterHelper::PSYCHE_METRICS.each do |metric| %>
+            <% value = metric_value(@profile, metric) %>
+            <div>
+              <div class="wr-flex wr-flex--between wr-flex--center">
+                <span class="wr-text-sm"><%= wr_icon(metric_icon(metric), size: 14) %> <%= metric.humanize %></span>
+                <span class="wr-font-mono wr-text-sm" style="color:<%= metric_color(metric) %>;"><%= value.round(1) %></span>
+              </div>
+              <div style="height:4px;background:var(--wr-surface-3);border-radius:2px;margin-top:var(--wr-space-xs);">
+                <div style="height:100%;width:<%= (value / 10.0 * 100).round %>%;background:<%= metric_color(metric) %>;border-radius:2px;"></div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="wr-text-muted wr-text-sm">No psychological state data yet.</p>
+      <% end %>
+    </div>
+
+    <%-# Arc Panel %>
+    <div class="wr-card">
+      <h3 class="wr-section-title"><%= wr_icon("trending-up", size: 16) %> Character Arc</h3>
+      <% if @profile.respond_to?(:arc_type) && @profile.arc_type %>
+        <p class="wr-text-sm wr-mb-md"><strong>Arc:</strong> <%= @profile.arc_type.humanize %></p>
+        <% if @profile.respond_to?(:arc_progress) %>
+          <div class="wr-mb-md">
+            <div class="wr-flex wr-flex--between wr-flex--center wr-mb-md">
+              <span class="wr-text-sm">Progress</span>
+              <span class="wr-font-mono wr-text-sm"><%= (@profile.arc_progress * 100).round %>%</span>
+            </div>
+            <div class="wr-progress">
+              <div class="wr-progress__bar" style="width:<%= (@profile.arc_progress * 100).round %>%;"></div>
+            </div>
+          </div>
+        <% end %>
+        <% if @profile.respond_to?(:arc_milestones) && @profile.arc_milestones.present? %>
+          <h4 class="wr-section-title">Milestones</h4>
+          <% @profile.arc_milestones.each do |milestone| %>
+            <div class="wr-flex wr-flex--center wr-gap-sm wr-mb-md">
+              <%= wr_icon("flag", size: 14) %>
+              <span class="wr-text-sm"><%= milestone.is_a?(Hash) ? milestone['description'] || milestone['name'] : milestone %></span>
+            </div>
+          <% end %>
+        <% end %>
+      <% else %>
+        <p class="wr-text-muted wr-text-sm">No arc data yet. Arc develops as scenes are run.</p>
+      <% end %>
+    </div>
+
+    <%-# Constitution Panel %>
+    <div class="wr-card">
+      <h3 class="wr-section-title"><%= wr_icon("scale", size: 16) %> Constitution</h3>
+      <% if @profile.respond_to?(:constitution) && @profile.constitution.present? %>
+        <% constitution = @profile.constitution %>
+        <% if constitution['core_values'] %>
+          <h4 class="wr-text-sm wr-text-muted">Core Values</h4>
+          <ul style="margin:0 0 var(--wr-space-md) 0;padding-left:var(--wr-space-lg);">
+            <% Array(constitution['core_values']).each do |v| %>
+              <li class="wr-text-sm"><%= v %></li>
+            <% end %>
+          </ul>
+        <% end %>
+        <% if constitution['beliefs'] %>
+          <h4 class="wr-text-sm wr-text-muted">Beliefs</h4>
+          <ul style="margin:0 0 var(--wr-space-md) 0;padding-left:var(--wr-space-lg);">
+            <% Array(constitution['beliefs']).each do |b| %>
+              <li class="wr-text-sm"><%= b %></li>
+            <% end %>
+          </ul>
+        <% end %>
+        <% if constitution['boundaries'] %>
+          <h4 class="wr-text-sm wr-text-muted">Boundaries</h4>
+          <ul style="margin:0 0 var(--wr-space-md) 0;padding-left:var(--wr-space-lg);">
+            <% Array(constitution['boundaries']).each do |b| %>
+              <li class="wr-text-sm"><%= b %></li>
+            <% end %>
+          </ul>
+        <% end %>
+      <% else %>
+        <p class="wr-text-muted wr-text-sm">No constitution data yet.</p>
+      <% end %>
+    </div>
+
+    <%-# Memory Panel %>
+    <div class="wr-card">
+      <h3 class="wr-section-title"><%= wr_icon("book-open", size: 16) %> Memories</h3>
+      <% if @profile.respond_to?(:activity_feed) && @profile.activity_feed.present? %>
+        <div style="max-height:300px;overflow-y:auto;">
+          <% @profile.activity_feed.reverse_each do |memory| %>
+            <div class="wr-mb-md" style="padding-bottom:var(--wr-space-sm);border-bottom:1px solid var(--wr-border);">
+              <div class="wr-flex wr-flex--center wr-gap-sm">
+                <% if memory.is_a?(Hash) && memory['memorable'] %>
+                  <%= wr_icon("bookmark", size: 14) %>
+                <% end %>
+                <span class="wr-text-sm"><%= memory.is_a?(Hash) ? memory['description'] || memory['content'] : memory %></span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="wr-text-muted wr-text-sm">No memories recorded yet.</p>
+      <% end %>
+
+      <% if @profile.respond_to?(:subtext) && @profile.subtext.present? %>
+        <hr class="wr-divider" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--wr-space-md);">
+          <div>
+            <h4 class="wr-text-sm wr-text-muted"><%= wr_icon("eye-off", size: 14) %> Fears</h4>
+            <ul style="margin:0;padding-left:var(--wr-space-lg);">
+              <% Array(@profile.subtext['fears']).each do |f| %>
+                <li class="wr-text-sm"><%= f %></li>
+              <% end %>
+            </ul>
+          </div>
+          <div>
+            <h4 class="wr-text-sm wr-text-muted"><%= wr_icon("sun", size: 14) %> Desires</h4>
+            <ul style="margin:0;padding-left:var(--wr-space-lg);">
+              <% Array(@profile.subtext['desires']).each do |d| %>
+                <li class="wr-text-sm"><%= d %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <%-# Evolution Panel %>
+    <div class="wr-card" style="grid-column:1 / -1;">
+      <h3 class="wr-section-title"><%= wr_icon("git-branch", size: 16) %> Evolution History</h3>
+      <% if @profile.respond_to?(:evolution_history) && @profile.evolution_history.present? %>
+        <div style="max-height:300px;overflow-y:auto;">
+          <% @profile.evolution_history.reverse_each do |entry| %>
+            <div class="wr-flex wr-flex--center wr-gap-sm wr-mb-md" style="padding-bottom:var(--wr-space-sm);border-bottom:1px solid var(--wr-border);">
+              <span class="wr-font-mono wr-text-xs wr-text-muted"><%= entry['timestamp'] || entry['at'] || '—' %></span>
+              <span class="wr-text-sm">
+                <% if entry['changes'] %>
+                  <% entry['changes'].each do |metric, delta| %>
+                    <span class="wr-effect <%= delta.to_f >= 0 ? 'wr-effect--up' : 'wr-effect--down' %>"><%= metric %> <%= delta.to_f >= 0 ? '+' : '' %><%= delta %></span>
+                  <% end.join(' ') %>
+                <% end %>
+              </span>
+              <% if entry['scene'] %>
+                <span class="wr-text-xs wr-text-muted">— <%= entry['scene'] %></span>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="wr-text-muted wr-text-sm">No evolution history yet. Characters evolve as they participate in scenes.</p>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("brain", size: 32) %></div>
+    <div class="wr-empty__title">No psyche data yet</div>
+    <div class="wr-empty__body">Run scenes with this character to develop their psychological profile.</div>
+  </div>
+<% end %>

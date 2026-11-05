@@ -1,0 +1,111 @@
+<% content_for :title, "Stage: #{@scene.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@scene.name, project_scene_path(@project, @scene)], ["Stage"]) %>
+<% end %>
+
+<div class="wr-stage" data-controller="wr-stage"
+     data-wr-stage-scene-id-value="<%= @scene.id %>"
+     data-wr-stage-project-id-value="<%= @project.id %>">
+
+  <%-# Header %>
+  <div class="wr-stage__header">
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <h3 style="margin:0;font-size:16px;"><%= @scene.name %></h3>
+      <%= status_chip(@scene.status) %>
+    </div>
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <%= render "writers_room/shared/phase_clock", scene: @scene %>
+      <span class="wr-text-xs wr-text-muted" data-wr-stage-target="turnCount">Turn 0</span>
+    </div>
+  </div>
+
+  <%-# Transcript Feed %>
+  <div class="wr-stage__feed" data-wr-stage-target="feed">
+    <% if @scene.status == 'completed' && @scene.respond_to?(:transcript) && @scene.transcript.present? %>
+      <% if @scene.transcript.is_a?(Array) %>
+        <% @scene.transcript.each do |line| %>
+          <div class="wr-transcript__line">
+            <% if line['type'] == 'direction' || line['role'] == 'direction' %>
+              <p class="wr-transcript__direction"><%= line['content'] || line['text'] %></p>
+            <% else %>
+              <span class="wr-transcript__turn">#<%= line['turn'] || '?' %></span>
+              <div class="wr-transcript__speaker"><%= line['speaker'] || line['character_name'] || 'Unknown' %></div>
+              <div class="wr-transcript__dialog"><%= line['content'] || line['text'] || line['dialog'] %></div>
+            <% end %>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="wr-text-sm" style="white-space:pre-wrap;"><%= @scene.transcript %></div>
+      <% end %>
+    <% elsif @scene.status == 'draft' %>
+      <div class="wr-empty">
+        <div class="wr-empty__icon"><%= wr_icon("play-circle", size: 32) %></div>
+        <div class="wr-empty__title">Scene ready</div>
+        <div class="wr-empty__body">Press Run to start the live execution.</div>
+      </div>
+    <% elsif @scene.status == 'failed' %>
+      <div class="wr-empty">
+        <div class="wr-empty__icon"><%= wr_icon("alert-triangle", size: 32) %></div>
+        <div class="wr-empty__title">Scene failed</div>
+        <div class="wr-empty__body">An error occurred during execution.</div>
+      </div>
+    <% else %>
+      <div class="wr-typing" data-wr-stage-target="typingIndicator" style="display:none;">
+        <span class="wr-typing__dots">
+          <span class="wr-typing__dot"></span>
+          <span class="wr-typing__dot"></span>
+          <span class="wr-typing__dot"></span>
+        </span>
+        <span data-wr-stage-target="typingName">Someone is thinking…</span>
+      </div>
+    <% end %>
+  </div>
+
+  <%-# Cast Rail %>
+  <div class="wr-stage__cast-rail" data-wr-stage-target="castRail">
+    <% @scene.characters.each do |character| %>
+      <div class="wr-cast-card" data-wr-stage-target="castCard" data-character-id="<%= character.id %>">
+        <div class="wr-cast-card__header">
+          <div class="wr-avatar" style="background:<%= character_color(character) %>;">
+            <%= character_initials(character) %>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div class="wr-cast-card__name"><%= character.name %></div>
+            <div class="wr-cast-card__turns">
+              <% if character.archetype.present? %><%= archetype_badge(character) %><% end %>
+              <%= model_chip(character) %>
+            </div>
+          </div>
+        </div>
+        <% if character.respond_to?(:character_profile) && character.character_profile %>
+          <%= vitals_strip(character.character_profile) %>
+        <% end %>
+        <div class="wr-text-xs wr-text-muted wr-mt-md" data-wr-stage-target="castTurns" data-character-id="<%= character.id %>">
+          0 turns
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <%-# Control Bar %>
+  <div class="wr-stage__controls">
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <% if @scene.status == 'draft' %>
+        <%= button_to "Run", run_project_scene_path(@project, @scene), method: :post, class: "wr-btn wr-btn--primary" %>
+      <% elsif @scene.status == 'running' %>
+        <%= button_to "Pause", "#", method: :post, class: "wr-btn", data: { action: "click->wr-stage#pause" } %>
+        <%= button_to "Stop", "#", method: :post, class: "wr-btn wr-btn--danger", data: { action: "click->wr-stage#stop", turbo_confirm: "End the take? Transcript so far will be kept." } %>
+      <% elsif @scene.status == 'paused' %>
+        <%= button_to "Resume", "#", method: :post, class: "wr-btn wr-btn--primary", data: { action: "click->wr-stage#resume" } %>
+        <%= button_to "Stop", "#", method: :post, class: "wr-btn wr-btn--danger", data: { action: "click->wr-stage#stop", turbo_confirm: "End the take?" } %>
+      <% elsif @scene.status == 'completed' %>
+        <%= link_to "Review Take", project_scene_reviews_path(@project, @scene), class: "wr-btn wr-btn--primary" %>
+        <%= link_to "Replay", project_scene_replay_path(@project, @scene), class: "wr-btn" %>
+      <% end %>
+    </div>
+    <div class="wr-flex wr-flex--center wr-gap-sm">
+      <%= render "writers_room/shared/cost_ledger", cost: @scene.respond_to?(:cost) ? @scene.cost : nil %>
+      <span class="wr-text-xs wr-text-muted" data-wr-stage-target="elapsed">00:00</span>
+    </div>
+  </div>
+</div>

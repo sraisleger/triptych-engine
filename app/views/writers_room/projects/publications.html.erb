@@ -1,0 +1,45 @@
+<% content_for :title, "Publications: #{@project.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], ["Publications"]) %>
+<% end %>
+
+<%= wr_project_tabs(@project, current: :publications) %>
+
+<% if @publications&.any? %>
+  <div class="wr-card">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--wr-border);text-align:left;">
+          <th style="padding:var(--wr-space-sm);font-size:12px;text-transform:uppercase;color:var(--wr-text-muted);">Page Title</th>
+          <th style="padding:var(--wr-space-sm);font-size:12px;text-transform:uppercase;color:var(--wr-text-muted);">Book</th>
+          <th style="padding:var(--wr-space-sm);font-size:12px;text-transform:uppercase;color:var(--wr-text-muted);">Published</th>
+          <th style="padding:var(--wr-space-sm);font-size:12px;text-transform:uppercase;color:var(--wr-text-muted);">Scene</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @publications.each do |pub| %>
+          <tr style="border-bottom:1px solid var(--wr-border);">
+            <td style="padding:var(--wr-space-sm);"><%= pub.respond_to?(:page_title) ? pub.page_title : pub.title rescue '—' %></td>
+            <td style="padding:var(--wr-space-sm);"><%= pub.respond_to?(:book_slug) ? pub.book_slug : '—' rescue '—' %></td>
+            <td style="padding:var(--wr-space-sm);" class="wr-text-sm wr-text-muted"><%= pub.created_at.strftime('%b %d, %Y') rescue '—' %></td>
+            <td style="padding:var(--wr-space-sm);" class="wr-text-sm"><%= pub.respond_to?(:source_id) ? pub.source_id : '—' %></td>
+            <td style="padding:var(--wr-space-sm);">
+              <% if pub.respond_to?(:external_url) && pub.external_url %>
+                <%= link_to pub.external_url, target: "_blank", class: "wr-btn wr-btn--ghost wr-btn--sm" do %>
+                  <%= wr_icon("external-link", size: 14) %>
+                <% end %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("book", size: 32) %></div>
+    <div class="wr-empty__title">No publications yet</div>
+    <div class="wr-empty__body">Completed scenes can be published to Writebook via Blish.</div>
+  </div>
+<% end %>

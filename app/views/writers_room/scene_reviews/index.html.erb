@@ -1,0 +1,47 @@
+<% content_for :title, "Reviews: #{@scene.name}" %>
+<% content_for :breadcrumbs do %>
+  <%= wr_breadcrumbs(["Desk", root_path], ["Productions", projects_path], [@project.name, project_path(@project)], [@scene.name, project_scene_path(@project, @scene)], ["Reviews"]) %>
+<% end %>
+<% content_for :topbar_actions do %>
+  <%= link_to "Back to Scene", project_scene_path(@project, @scene), class: "wr-btn wr-btn--ghost wr-btn--sm" %>
+<% end %>
+
+<div class="wr-mb-md">
+  <div class="wr-flex wr-flex--between wr-flex--center">
+    <h2 style="margin:0;">Editorial Review</h2>
+    <div class="wr-flex wr-gap-sm">
+      <%= button_to "Review Only", project_scene_reviews_path(@project, @scene), method: :post, params: { mode: 'review' }, class: "wr-btn", data: { turbo_confirm: "Run editorial review?" } %>
+      <%= button_to "Edit & Revise", project_scene_reviews_path(@project, @scene), method: :post, params: { mode: 'edit' }, class: "wr-btn wr-btn--primary", data: { turbo_confirm: "Run editor with revisions?" } %>
+    </div>
+  </div>
+</div>
+
+<% if @reviews&.any? %>
+  <div class="wr-grid wr-grid--1">
+    <% @reviews.each do |review| %>
+      <div class="wr-card">
+        <div class="wr-card__header">
+          <h4 class="wr-card__title">
+            <%= link_to review.created_at.strftime('%b %d, %H:%M'), project_scene_review_path(@project, @scene, review) %>
+          </h4>
+          <div class="wr-flex wr-flex--center wr-gap-sm">
+            <span class="wr-status-chip wr-status-chip--<%= review.mode == 'edit' ? 'completed' : 'active' %>"><%= review.mode %></span>
+            <span class="wr-model-chip"><%= review.respond_to?(:model_used) ? review.model_used : '—' %></span>
+          </div>
+        </div>
+        <% if review.respond_to?(:result) && review.result.present? %>
+          <p class="wr-text-sm wr-text-muted" style="margin:0;">
+            <% summary = review.result.is_a?(Hash) ? review.result['summary'] || review.result[:summary] : review.result.to_s.truncate(120) %>
+            <%= summary %>
+          </p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="wr-empty">
+    <div class="wr-empty__icon"><%= wr_icon("edit", size: 32) %></div>
+    <div class="wr-empty__title">No reviews yet</div>
+    <div class="wr-empty__body">Run an editorial review to get feedback on this scene's transcript.</div>
+  </div>
+<% end %>
