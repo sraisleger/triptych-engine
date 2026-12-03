@@ -509,7 +509,10 @@ module WritersRoom
           idx = index_by_date(dt) % DATASET.size
           dataset_hash(idx)
         end
+        alias novelty_for_date score_for_date
       end
+
+      TimewaveData = WaveformData unless const_defined?(:TimewaveData)
     end
   end
 end

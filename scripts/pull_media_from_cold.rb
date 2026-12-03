@@ -40,18 +40,18 @@ def self.description
   "Move feed/catalog matches into their canonical MED paths, then copy " \
     "remaining catalog media from the cold drive while free space stays " \
     ">= 3 GiB. Ready-take masters first. Read-only with --report. " \
-    "WARNING: real run writes into /home/scott/projects/2026/PRJ/HQ/STUDIO/MED/catalog/media."
+    "WARNING: real run writes into DEST_ROOT below (default: engine media/cold_pull — MED tree may be absent)."
 end
 
 REPORT = ARGV.include?("--report")
 ROOT = File.expand_path("..", __dir__)
-MED_DB = "/home/scott/projects/2026/PRJ/HQ/STUDIO/MED/catalog.db"
+MED_DB = ENV.fetch("TRIPTYCH_LEGACY_MED_DB_PATH", "/home/scott/projects/2026/PRJ/HQ/DOMAIN/VAMP/engines/triptych-engine/media/med_catalog_reference.db")
 TRI_DB = File.join(ROOT, "storage", "db", "primary", "development.sqlite3")
 FEED_DIR = File.join(ROOT, "feed", "catalog")
 LOG_PATH = File.join(ROOT, "log", "cold_pull.log")
 LEFTOVER_PATH = File.join(ROOT, "log", "cold_pull_feed_leftovers.txt")
 DRIVE_ROOT = "/media/scott/arcane"
-DEST_ROOT = "/home/scott/projects/2026/PRJ/HQ/STUDIO/MED/catalog/media"
+DEST_ROOT = ENV.fetch("TRIPTYCH_PULL_DEST_ROOT", "/home/scott/projects/2026/PRJ/HQ/DOMAIN/VAMP/engines/triptych-engine/media/cold_pull")
 FREE_FLOOR = 3 * 1024**3
 COPY_TIMEOUT = 300
 

@@ -1,7 +1,9 @@
 module Subtext
 	module Dimensions
+
 		# CuffsDimension integrates with the Cuffs library (rule system).
 		# Maintains constraint adherence state and calculates penalties for violations.
+	
 		class CuffsDimension < Subtext::BaseDimension
 			def initialize(profile, config = {})
 				super

@@ -34,6 +34,10 @@ media/
 *.tgz
 *.7z
 *.rar
+*.reapeaks
+*.rpp
+*.rpp-bak
+*.peaks
 
 # --- Project workspaces / prototypes (kept locally in .archive/prj)
 /prj/

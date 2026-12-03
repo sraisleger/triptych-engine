@@ -134,7 +134,7 @@ module Triptych
       private
 
       def default_spread_engine
-        WritersRoom::Engines::Tarot::SpreadEngine.new
+        Triptych::Narrative::Engines::Tarot::SpreadEngine.new
       end
 
       def estimate_session_duration(spread_result)

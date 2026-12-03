@@ -1,0 +1,74 @@
+domain: lyrics
+controls:
+  - control: MetaphorDensity
+    description: How heavily lines rely on figurative/symbolic imagery vs literal statement
+    type: dial
+    scale: "0..10"
+    default: 5
+    tags: [lyrics, imagery, style]
+    range:
+      0: Plainspoken literal statement; zero figurative ornament
+      3: Grounded everyday observation with occasional concrete comparison
+      6: Confident recurring imagery and sensory metaphor anchored in real scenes
+      10: Pure surrealist symbolism; every line transfigures into myth or dream
+    examples:
+      2: "I waited by the station until the last train left."
+      7: "Rust ate the timetable while the platform swallowed winter."
+
+  - control: MeterStrictness
+    description: How tightly lines lock to consistent syllable count and rhythmic stress grid
+    type: dial
+    scale: "0..10"
+    default: 7
+    tags: [lyrics, prosody, rhythm]
+    range:
+      0: Free-verse prose cadence; line lengths vary wildly for spoken breath
+      5: Conversational pocket; matching bar feel with natural pickup syllables
+      8: Tightly matched syllable counts and stressed downbeats across parallel stanzas
+      10: Hymn/rap-grade scansion precision; exact stress-for-stress symmetry
+
+  - control: RhymeObliqueness
+    description: Preference for slant, assonant, and internal rhymes over predictable perfect end-rhymes
+    type: dial
+    scale: "0..10"
+    default: 5
+    tags: [lyrics, rhyme, craft]
+    range:
+      0: Classic ringing perfect end-rhymes (AABB / ABAB) on strong beats
+      4: Balanced mix of clean anchor rhymes and subtle slant pairs
+      7: Vowel-matched assonance, consonance, and cross-bar internal echoes
+      10: Unrhymed or ghost-echo endings; avoid obvious end-rhymes completely
+
+  - control: Perspective
+    description: Vocal point-of-view and relational address
+    type: categorical
+    categories: [first_person_intimate, second_person_direct, third_person_cinematic, choral_collective]
+    default: first_person_intimate
+    tags: [lyrics, voice, narrative]
+    range:
+      first_person_intimate: Close 'I' confessional interiority
+      second_person_direct: Immediate 'you' address—accusation, letter, or devotion
+      third_person_cinematic: Camera-eye character portrait ('she/he/they')
+      choral_collective: Communal 'we' voice or mythic chorus
+
+  - control: Vernacular
+    description: Register from raw colloquial speech (-1.0) to elevated/literary diction (+1.0)
+    type: bipolar
+    scale: "-1.0..1.0"
+    default: 0.0
+    tags: [lyrics, diction, voice]
+    range:
+      -1.0: Clipped street idiom, contractions, spoken fragments
+      0.0: Timeless contemporary songwriter English
+      1.0: Formal, archaic, liturgical, or high-literary register
+
+  - control: EmotionalTemperature
+    description: Vocal affect from cool restraint (-1.0) to feverish urgency (+1.0)
+    type: bipolar
+    scale: "-1.0..1.0"
+    default: 0.0
+    tags: [lyrics, emotion, tone]
+    range:
+      -1.0: Deadpan, detached, understated—emotion implied by what is left unsaid
+      0.0: Present, candid emotional clarity
+      1.0: Raw catharsis, breathless urgency, high dramatic stakes

@@ -42,10 +42,10 @@ end
 APPLY  = ARGV.include?("--apply")
 ROOT   = File.expand_path("..", __dir__)
 TRI_DB = File.join(ROOT, "storage", "db", "primary", "development.sqlite3")
-MED_DB = ENV.fetch("TRIPTYCH_MED_DB_PATH", "/home/scott/projects/2026/PRJ/HQ/STUDIO/MED/catalog.db")
+MED_DB = ENV.fetch("TRIPTYCH_LEGACY_MED_DB_PATH", "/home/scott/projects/2026/PRJ/HQ/DOMAIN/VAMP/engines/triptych-engine/media/med_catalog_reference.db")
 
 abort "triptych db not found at #{TRI_DB}" unless File.exist?(TRI_DB)
-abort "MED catalog not found at #{MED_DB} (set TRIPTYCH_MED_DB_PATH to override)" unless File.exist?(MED_DB)
+abort "MED catalog not found at #{MED_DB} (set TRIPTYCH_LEGACY_MED_DB_PATH to override)" unless File.exist?(MED_DB)
 
 tri = SQLite3::Database.new(TRI_DB)
 med = SQLite3::Database.new(MED_DB)

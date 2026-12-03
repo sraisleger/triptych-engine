@@ -60,6 +60,7 @@ module Triptych
             a(href: "/trip/albums") { "Albums" }
             a(href: "/trip/readings") { "Readings" }
             a(href: "/trip/ops/takes") { "Takes" }
+            a(href: "/trip/lab") { "Lab" }
           end
         end
       end

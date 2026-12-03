@@ -117,7 +117,7 @@ module Triptych
           return
         end
 
-        parent_take = Triptych::Take.find_by(suno_id: parent_med_id)
+        parent_take = find_parent_take(parent_med_id)
         unless parent_take
           @stats[:stems_parent_missing] += 1
           return
@@ -130,6 +130,15 @@ module Triptych
           take: parent_take,
           role: role
         )
+        if stem.new_record?
+          # Re-home a stem row for this same catalog file that a previous
+          # sync attached to a stale-generation take (same suno_id, old
+          # catalog generation) instead of the current parent take.
+          if (stray = Triptych::Stem.find_by(role: role, file_path: row["file_path"]))
+            stray.take = parent_take
+            stem = stray
+          end
+        end
         stem.assign_attributes(
           file_path: row["file_path"],
           bus: bus,
@@ -137,7 +146,38 @@ module Triptych
           default_gain: 1.0
         )
         stem.save! if stem.changed?
+
+        # A take with synced stems has multitrack available
+        caps = parent_take.capabilities || {}
+        unless caps["multitrack"]
+          parent_take.update(capabilities: caps.merge("multitrack" => true))
+        end
+
         @stats[:stems_synced] += 1
+      end
+
+      # stem_from_id can be a catalog entry id or a suno_id. Resolve it
+      # against the catalog being synced first so stems attach to the
+      # current generation of takes — several takes can share one suno_id
+      # across catalog generations (fresh rebuild vs. legacy rows).
+      def find_parent_take(parent_ref)
+        live_entry_id = query_live_entry_id(parent_ref)
+        if live_entry_id && (take = Triptych::Take.find_by(med_entry_id: live_entry_id))
+          return take
+        end
+
+        Triptych::Take.find_by(suno_id: parent_ref) ||
+          Triptych::Take.find_by(med_entry_id: parent_ref)
+      end
+
+      def query_live_entry_id(ref)
+        db = SQLite3::Database.new(@db_path, readonly: true)
+        db.get_first_value(
+          "SELECT id FROM entries WHERE (id = ? OR suno_id = ?) LIMIT 1",
+          ref, ref
+        )
+      ensure
+        db&.close
       end
 
       def find_or_create_work(row, lineage)
@@ -170,6 +210,9 @@ module Triptych
       end
 
       def derive_song_name(row)
+        metadata = parse_json(row["metadata"])
+        return metadata["song"] if metadata["song"].present?
+
         path = row["file_path"].to_s
         basename = File.basename(path, ".*")
 

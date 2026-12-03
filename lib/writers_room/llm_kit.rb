@@ -142,8 +142,14 @@ module LLMKit
 			return resolve_llm(:default, options)
 		end
 
-		# Last resort: return configured default from RubyLLM
-		RubyLLM.configuration.default_model
+		# Last resort: SavvyOpenrouter default (VAMP) or RubyLLM default
+		if defined?(::SavvyOpenrouter) && ::SavvyOpenrouter.respond_to?(:configuration)
+			so_model = ::SavvyOpenrouter.configuration&.default_model
+			return so_model if so_model && !so_model.to_s.empty?
+		end
+		return RubyLLM.configuration.default_model if defined?(::RubyLLM) && ::RubyLLM.respond_to?(:configuration)
+
+		"nvidia/nemotron-3.5-super-vl:free"
 	end
 
 	# Get all configured models as a hash

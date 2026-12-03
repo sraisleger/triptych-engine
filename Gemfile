@@ -11,6 +11,7 @@ LIBS_BASE = "/home/scott/projects/2026/LIBS"
 # gem "chi",            path: "#{LIBS_BASE}/CHI"
 gem "vent",           path: "#{LIBS_BASE}/VENT"
 gem "guise",          path: "#{LIBS_BASE}/GUISE"
+gem "leashed",        path: "#{LIBS_BASE}/LEASHED"
 gem "reg",            path: "#{LIBS_BASE}/REG"
 gem "rez",            path: "#{LIBS_BASE}/REZ"
 

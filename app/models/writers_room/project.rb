@@ -1,6 +1,6 @@
 module WritersRoom
 	class Project < ApplicationRecord
-		belongs_to :account
+		belongs_to :account, optional: true
 		belongs_to :storyform, optional: true
 		has_many :characters, dependent: :destroy
 		has_many :scenes, dependent: :destroy

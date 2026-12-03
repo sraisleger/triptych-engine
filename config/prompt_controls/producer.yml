@@ -1,0 +1,34 @@
+domain: daw_producer
+controls:
+  - control: ProducerAutonomy
+    description: How proactively the REAPER co-pilot executes changes vs proposing options first
+    type: dial
+    scale: "0..10"
+    default: 6
+    tags: [daw, producer, workflow]
+    range:
+      0: Read-only advisor; inspect project and suggest steps without mutating tracks
+      5: Execute reversible non-destructive setup and ask before structural edits
+      10: Full hands-on engineer; execute complete multi-step chains inside one Undo block
+
+  - control: MixCharacter
+    description: Processing bias from surgical clean headroom (-1.0) to colorful bus saturation (+1.0)
+    type: bipolar
+    scale: "-1.0..1.0"
+    default: 0.1
+    tags: [daw, mixing, fx]
+    range:
+      -1.0: Transparent subtractive EQ, wide dynamic range, pristine transients
+      0.0: Balanced modern studio polish with controlled bus compression
+      1.0: Vibey harmonic saturation, aggressive parallel compression, colored character
+
+  - control: Humanization
+    description: MIDI timing and velocity feel from quantized grid precision to live performance drift
+    type: dial
+    scale: "0..10"
+    default: 5
+    tags: [daw, midi, groove]
+    range:
+      0: 100% grid-locked step-sequencer precision and uniform velocities
+      5: Subtle pocket humanization with natural accent dynamics on strong beats
+      10: Loose rubato feel, wide velocity arcs,rolled chord strums

@@ -13,6 +13,7 @@ module Subtext
 		#               middleware: [Subtext::Layers::FocusAmplifierLayer]
 		#               environmental_factors:
 		#                 noise_level: 0.1
+		#                 
 		class LocationLoader
 			DEFAULT_TRANSLATION_KEYS = %w[subtext_locations behavioral_locations].freeze
 			DEFAULT_LOCALE_GLOBS = ["config/locales/**/*.yml", "config/locales/**/*.yaml"].freeze

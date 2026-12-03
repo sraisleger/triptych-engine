@@ -7,6 +7,7 @@ module Triptych
 end
 
 loader = Zeitwerk::Loader.new
+loader.inflector.inflect("llm" => "LLM")
 loader.push_dir("#{__dir__}/triptych", namespace: Triptych)
 loader.setup
 

@@ -4,14 +4,14 @@ name: med-absorption
 title: MED Absorption & Integration Tracker
 description: Partition of vendored MED (Studio Media Server) into Triptych-specific vs VAMP-general capability, with transition phases and decision points
 date: 2026-11-05
-status: spec-finalized-pending-decision
+status: in-progress-p0-p1-done
 tags: [triptych, med, media, ingest, migration, vamp]
 related: [WORK.md, SUMMARY.md]
 ---
 
 # MED Absorption & Integration Tracker
 
-Source analyzed: `vendor/MED/` (local copy, gitignored — **not in the repo**, ~12 GB incl. 11 GB of media + 530 MB venv + 45 MB proxy workspace). This document is the plan; it supersedes `WORK.md` §4 for detail.
+Source analyzed: `vendor/MED/` — **now at VAMP root** (moved 2026-11-16 from `HQ/STUDIO/MED` + an engine-adjacent vendor copy; local, gitignored — **not in the repo**, ~12 GB incl. 11 GB of media + 530 MB venv + 45 MB proxy workspace). Engine config reaches it via `Triptych::Configuration::VENDOR_MED_ROOT`. This document is the plan; it supersedes `WORK.md` §4 for detail.
 
 ## Table of Contents
 
@@ -113,18 +113,18 @@ All through **`catalog.db` + the file tree**, never through MED's HTTP API:
 
 Each phase is independently shippable; do not start P1 until after the new repo's initial commit lands.
 
-- **P0 — Freeze the contract (do first).** Confirm nothing outside MED writes to `catalog.db`; Triptych continues read-only consumption via `Triptych.config.med_db_path`. Stop running the MED process. ✱ No code changes — just verify the sync task still works against the static DB.
-- **P1 — Absorb ingest (Triptych).** Port `classifier.rb` + `feed_processor.rb` → `Triptych::Ingest` (drop dir → classify → `store_hot` → catalog.db insert; stash on unclassified). Add rake task `triptych:media:feed` (or `triptych:media:ingest`). Keep `catalog.db` + `catalog/media/` where they are — `master_path`s stay valid. *Est. ~1–2 days.*
-- **P2 — Absorb analysis (Triptych).** Port the Ruby drivers of `beat_analyzer/` to engine scripts/jobs; Python sidecar stays Python (shell out). Order: `analyze`/`full_pipeline` → `backfill_time_sig` → `dedup` → `generate_tracksheets`. Wire its outputs into the fields the resolver/segmenter already read. *Est. ~1–2 days.*
-- **P3 — Absorb Suno import (Triptych).** Port `suno_importer.rb` → `Triptych::Ingest::SunoImporter` (+ rake task `triptych:media:import_suno`). *Est. ~0.5–1 day.*
+- **P0 — Freeze the contract. ✅ DONE 2026-11-06.** `vendor/MED/catalog.db` copied → `media/catalog.db` (engine-local, gitignored); rows wiped, schema kept (incl. `time_signature` migration). `Triptych.config.med_db_path` now defaults to it; live MED path preserved as `legacy_med_db_path` for selective backfill. Vendor is copy-only going forward — **no file moves out of `vendor/MED/`** (per user 2026-11-06); ports are rewrites under the engine.
+- **P1 — Absorb ingest (Triptych). ✅ DONE (reshaped) 2026-11-06.** User replaced the feed-drop model with a curated `data/CATALOG/` tree (see §9). Ported as `Triptych::Ingest` under `app/services/triptych/ingest/`: `CatalogDb` (schema port), `Prober` (ffprobe+sha256 from classifier), `SunoIndex` (replaces `SunoImporter` — lookup-only title matching, no bulk clip import), `CatalogIngest` (folder-semantics walker). Runner: `scripts/ingest_catalog.rb` (flags: `--reset --no-suno --db --catalog --suno`). Feed-watcher dir model deferred — CATALOG is the intake; add a drop dir only if needed later.
+- **P2 — Absorb analysis (Triptych).** Port the Ruby drivers of `beat_analyzer/` to engine scripts/jobs; Python sidecar stays Python (shell out). Order: `analyze`/`full_pipeline` → `backfill_time_sig` → `dedup` → `generate_tracksheets`. Wire its outputs into the fields the resolver/segmenter already read. **`analyze` done 2026-11-07:** `scripts/analyze_catalog.rb` ran 51/51 eligible files, 0 errors — 28/28 songs + 25/25 Vocal·Backing·Drums stems now `bpm_source='librosa'`. Resolver gate cleared. Remaining drivers (`backfill_time_sig`/`dedup`/`generate_tracksheets`) still to port.
+- **P3 — Absorb Suno import (Triptych). ✅ DONE (reshaped) 2026-11-06.** Implemented as `SunoIndex` inside the ingest (title-normalized match → `suno_id` + `suno_*` metadata on entries + `suno.stem_match` for stem clips). All 18 songs matched (1 exact, 17 multi-candidate → best-by-plays); 15 stem clips linked. Original `suno_importer.rb` bulk-import dropped deliberately — importing 3,233 metadata-only clips would pollute the fresh catalog.
 - **P4 — VAMP media layer (VAMP host — outline now, spec later).** When VAMP is in context: tiered-storage module (generalize `TYPE_DIRS` → kinds per ASSET_HUB doc), `catalog://`/etc. URI resolver as a `rez` handler, catalog REST surface if a second consumer appears, real waveform/peaks. *Outline-only until then.*
 - **P5 — Retire MED.** Delete the vendor copy's runtime role; archive source to `.archive/` or keep the gitignored `vendor/MED` as reference. `catalog.db` stays owned by Triptych.
 
 ## 7. Open questions
 
-1. Does anything besides MED's process still **write** to `catalog.db` (scripts, other apps)? (Verify in P0.)
+1. ~~Does anything besides MED's process still **write** to `catalog.db`?~~ **Resolved 2026-11-06:** moot — Triptych now owns its own `media/catalog.db`; the live MED db is legacy-only (`legacy_med_db_path`).
 2. `beat_analyzer/detect_sections.py` vs the engine's own segmenter — overlap or complement? (Triptych has a v2 segmenter already; likely the analyzer feeds *into* it rather than replacing it.)
-3. Is `pull_media_from_cold.rb`/`relink_master_paths.rb` (engine scripts with `/home/scott` paths) still current against the cold-tier layout?
+3. ~~Is `pull_media_from_cold.rb`/`relink_master_paths.rb` (engine scripts with `/home/scott` paths) still current against the cold-tier layout?~~ **Partially resolved 2026-11-16:** both repointed `HQ/STUDIO/MED` → VAMP `vendor/MED` (`MED_DB` env override: `TRIPTYCH_LEGACY_MED_DB_PATH`). Cold-tier `DRIVE_ROOT=/media/scott/arcane` unchanged — correctness vs. the live drive layout still untested.
 4. `proxy/react_listener_profiler` vs VAMP's own profiler systems — keep or archive? (Needs VAMP in context.)
 5. `checkout`/`release` semantics — does anything today actually check files out, or is the flag dormant?
 
@@ -133,7 +133,21 @@ Each phase is independently shippable; do not start P1 until after the new repo'
 - **D-MED-1:** catalog.db ownership — Triptych owns it outright (recommended) vs VAMP-level shared index Triptych reads. *Default: Triptych.*
 - **D-MED-2:** tiered storage — port to VAMP now vs defer until disk pressure returns (the original motivation was the root FS at 100%). *Default: defer.*
 - **D-MED-3:** `listener-profiler` React app — keep for VAMP profilers vs archive. *Default: archive pending evaluation.*
-- **D-MED-4:** media drop dir location for the new ingest — `vendor/MED/catalog/media/` (status quo) vs engine-local `media/` folder (as previously recommended in SUMMARY/WORK). *Default: status quo, engine `media/` as the new-material landing zone.*
+- **D-MED-4:** ~~media drop dir~~ → resolved by D-MED-5/6: engine-local `media/` holds catalog.db + analysis outputs; `data/CATALOG/` is the intake tree.
+- **D-MED-5 — DECIDED 2026-11-06 (user):** **rebuild the catalog fresh** from `data/CATALOG/` rather than carrying the old ~1k-entry catalog forward. Old catalog stays in live MED; backfill top picks selectively later once genre/version gaps are visible (the ~10% worth keeping).
+- **D-MED-6 — DECIDED 2026-11-06 (user):** new CATALOG conventions (replaces MED SONGS/STEMS/SPLITS guessing): `ALBUMS/<album>/<song>/` = release masters (album dirs w/o files = planned tracklists), `ALTS/<song>/` = all other versions, `STEMS/<song>/<N Role>.wav` = stems incl. former "splits". Revert is one find/replace away if it ever fights us.
+- **D-MED-7 — DECIDED 2026-11-06 (user):** `vendor/MED/` is **copy-only** — ports are rewrites into the engine; nothing moves out of vendor except the one-time `catalog.db` handover. *Location updates 2026-11-16:* vendor copy → VAMP-root `vendor/MED/`; then runtime pieces **extracted into the engine** — `beat_analyzer/` (sidecar code) + `media/med_catalog_reference.db` (frozen legacy catalog). `vendor/MED` no longer a runtime dependency; media tree cleared for cold storage.
+
+## 9. New catalog state (2026-11-06)
+
+`media/catalog.db` built from `data/CATALOG/`:
+
+- **118 entries:** 17 release masters (MEANTIME — the only album w/ files; other 3 albums are empty placeholders), 11 alts (`variant_of` → release; Outlandish has no release yet), 90 stems (`stem_of` → parent song, MED group names in `lineage.stem_type_group_name`).
+- **Dedup:** 2 identical-file pairs merged (`metadata.duplicate_filenames`).
+- **Suno:** all 18 songs matched; 15 stems matched to Suno stem clips. Confidence: `exact`/`multi`/`fuzzy` in `match_confidence`.
+- **Caveats:** Contrition's stems are **mp3** (the rest are wav — worth a re-export). ~~`bpm`/`time_signature`/`transient_map_path` empty until P2~~ → **populated 2026-11-07** (51/51 eligible rows, see §6 P2).
+- **MedSync adapted:** `metadata.song` → work archetype (folder names, no filename parsing), stem parent lookup **live catalog first** (`stem_from_id` → entry id or suno_id → current-gen take), then `suno_id || med_entry_id` fallback; stray stems re-homed by `file_path`. `capabilities.multitrack` set on stem sync. Old-MED row shapes still handled (cover_of/mashup_of, cohort dirs).
+- **Suno dashboard (2026-11-07):** `Triptych::Suno::Library` (export query service: liked/unlocked filters, song-version grouping, playlists, genre coverage, snapshot+diff change tracking — snapshots at `media/suno_snapshots/`) + `Triptych::Suno::Report` + `SunoController` (`GET /trip/suno`, `/suno/playlists`, JSON `/suno/clips|songs|genres|clips/:id|diff`, `POST /suno/snapshot`). Liked-filter is the quality gate: **193 liked songs / 348 clips; 24 unlocked, 18 in catalog, 9 stemmed, 169 awaiting unlock.** Playlists: only 2 visible (clip-embedded metadata — no names; a dedicated playlists export would be needed for full tracking).
 
 ---
-*Drafted by Cascade 2026-11-05 from `vendor/MED` inspection. Awaiting new-repo commit → start P0.*
+*Drafted 2026-11-05 from `vendor/MED` inspection. Updated 2026-11-06: P0/P1/P3 done, new catalog live. Updated 2026-11-16: P2 `analyze` done; MedSync ran in VAMP (28 takes/90 stems, stem-parentage fix); MED extracted into engine (`beat_analyzer/` + `media/med_catalog_reference.db`) — vendor copy severable. Next: backfill heuristic, remaining P2 drivers, section detection.*

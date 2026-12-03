@@ -1,0 +1,146 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--cyc-black);
+  color: var(--cyc-white);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phase containers */
+.stage.phase-opening    { background: var(--cyc-night); }
+.stage.phase-rising     { background: var(--cyc-first); }
+.stage.phase-midpoint   { background: var(--cyc-dawn); }
+.stage.phase-climax     { background: var(--cyc-day); color: #120b24; }
+.stage.phase-resolution { background: var(--cyc-blackout); }
+
+.now-phase { color: var(--phase-color, var(--cyc-white-dim)); }
+.now-phase::before { content: "✦ " var(--phase-name, "") " "; }
+.phase-opening       { --phase-color: #6339b0; --phase-name: "RAINY VIGIL"; }
+.phase-rising_action { --phase-color: #d47ab8; --phase-name: "SECOND LINE"; }
+.phase-midpoint      { --phase-color: #ffd15c; --phase-name: "HYPNOSIS"; }
+.phase-climax        { --phase-color: #3b2070; --phase-name: "SALVATION"; }
+.phase-resolution    { --phase-color: #7a2e7a; --phase-name: "NEBULA DRIFT"; }
+
+/* Typography */
+.np-title, .stage-brand, .studio-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--text-display);
+  line-height: 1.08;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.np-title.switching { opacity: 0.3; filter: blur(2px); transition: all var(--cyc-duration-fast) var(--cyc-ease); }
+.panel-now.updating { opacity: 0.7; }
+
+/* Nav & Transport */
+.topbar, .stage-topnav {
+  border-bottom: 1px solid var(--cyc-white-dim);
+  background: rgba(9, 6, 18, 0.82);
+  backdrop-filter: blur(6px);
+}
+.topbar a.active, .stage-topnav a.active { color: var(--amber); text-shadow: 0 0 8px rgba(255, 209, 92, 0.5); }
+
+.btn-play, .mode-btn, .style-btn, .cut-chip {
+  background: rgba(30, 18, 59, 0.45);
+  color: var(--cyc-white);
+  border: 1px solid var(--cobalt-light);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-cue);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: var(--cyc-space-xs) var(--cyc-space-md);
+  cursor: pointer;
+  transition: all var(--cyc-duration-fast) var(--cyc-ease);
+}
+.btn-play:hover, .mode-btn:hover, .style-btn:hover, .cut-chip:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: 0 0 12px rgba(255, 209, 92, 0.25);
+}
+.btn-play.playing, .mode-btn.active, .style-btn.active,
+.slot-audition.active, .sc-audition.active, .ss-mute.active, .ss-solo.active {
+  background: rgba(255, 209, 92, 0.16);
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: 0 0 14px rgba(255, 209, 92, 0.35);
+}
+.style-btn.loading { opacity: 0.5; }
+.style-btn.error { border-color: #ff5c8a; color: #ff5c8a; }
+
+/* Progress & Cue Rail */
+.progress-bar { height: 2px; background: var(--cyc-white-dim); }
+.progress-fill { background: linear-gradient(90deg, var(--rose-light), var(--amber)); height: 100%; }
+.timeline-track { border-top: 1px solid var(--cyc-white-dim); border-bottom: 1px solid var(--cyc-white-dim); }
+.tl-segment { border-right: 1px solid var(--cyc-white-dim); }
+.tl-segment.active { background: rgba(212, 122, 184, 0.22); color: var(--amber); }
+.tl-segment.armed .tl-armed {
+  background: var(--amber);
+  box-shadow: 0 0 12px var(--amber);
+  animation: pendulum-glow 2s ease-in-out infinite alternate;
+}
+
+/* Deal Houselights & Tarot Spread Cards */
+.deal-slot {
+  border-radius: 50%;
+  border: 1px solid var(--rose-light);
+  background: radial-gradient(circle, rgba(212, 122, 184, 0.32) 0%, rgba(9, 6, 18, 0.92) 72%);
+}
+.deal-slot.empty { border-style: dashed; opacity: 0.35; background: transparent; }
+.deal-slot.keyboard-selected, .deal-slot:hover {
+  border-color: var(--amber);
+  box-shadow: 0 0 18px rgba(255, 209, 92, 0.45);
+}
+.deal-slot.role-deepen { box-shadow: 0 0 14px var(--cobalt-light); }
+.deal-slot.role-shift  { box-shadow: 0 0 14px var(--rose-light); }
+.deal-slot.role-change { box-shadow: 0 0 16px var(--amber); }
+.deal-slot.role-wild   { box-shadow: 0 0 18px var(--cyc-white); }
+
+.triptych-facedown, .card-plate, .variant-plate {
+  background: linear-gradient(160deg, #1e123b 0%, #090612 100%);
+  border: 1px solid rgba(255, 209, 92, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+  transition: transform var(--cyc-duration-fast) var(--cyc-ease), box-shadow var(--cyc-duration-fast) var(--cyc-ease);
+}
+.triptych-facedown.selected, .variant-plate.active {
+  border-color: var(--amber);
+  box-shadow: 0 0 22px rgba(255, 209, 92, 0.45);
+  transform: translateY(-5px);
+}
+.triptych-facedown.dimmed { opacity: 0.35; }
+.triptych-facedown.rev, .card-plate.reversed { transform: rotate(180deg); }
+
+/* Seams, Tables & Chips */
+.seam-card { border-left: 3px solid var(--rose-light); padding-left: var(--cyc-space-sm); }
+.grade-excellent { border-left-color: #ffd15c; color: #ffd15c; }
+.grade-good      { border-left-color: #d47ab8; color: #d47ab8; }
+.grade-usable    { border-left-color: #6339b0; color: #8c63d9; }
+.grade-risky     { border-left-color: #ff5c8a; color: #ff5c8a; }
+
+.kind-intro, .kind-verse, .kind-chorus, .kind-bridge, .kind-instrumental, .kind-outro {
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--cyc-white-dim);
+}
+.takes-table { width: 100%; border-collapse: collapse; font-size: var(--text-data); }
+.takes-table th, .takes-table td { border-bottom: 1px solid var(--cyc-white-dim); padding: var(--cyc-space-xs) var(--cyc-space-sm); text-align: left; }
+
+@keyframes pendulum-glow {
+  from { opacity: 0.45; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

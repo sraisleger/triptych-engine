@@ -1,0 +1,34 @@
+domain: visual_art
+controls:
+  - control: LineworkWeight
+    description: Ink and contour prominence from painterly lineless wash to bold woodcut line
+    type: dial
+    scale: "0..10"
+    default: 6
+    tags: [visual, tarot, illustration]
+    range:
+      0: Soft atmospheric chiaroscuro with dissolved edges and zero outlines
+      5: Balanced fine-nib ink contours supporting tonal rendering
+      10: Heavy woodblock/engraved black linework carrying all form
+
+  - control: PaletteTemperature
+    description: Color cast from nocturnal indigo/silver (-1.0) to ember/gold warmth (+1.0)
+    type: bipolar
+    scale: "-1.0..1.0"
+    default: -0.2
+    tags: [visual, color, tarot]
+    range:
+      -1.0: Deep obsidian, slate indigo, moonlight cyan, and cold silver
+      0.0: Balanced twilight mineral palette with selective warm focal accents
+      1.0: Ochre, tarnished gold, vermilion ember, and candlelit umber
+
+  - control: SymbolismLiteralness
+    description: How explicitly esoteric/tarot emblems appear vs oblique modern composition
+    type: dial
+    scale: "0..10"
+    default: 5
+    tags: [visual, tarot, symbolism]
+    range:
+      0: Pure architectural/cinematic scene; suit meaning hidden in mood alone
+      5: Subtle embedded suit motifs within a coherent narrative tableau
+      10: Canonical emblematic heraldry and overt esoteric iconography

@@ -1,6 +1,6 @@
 module WritersRoom
 	class Storyform < ApplicationRecord
-		belongs_to :account
+		belongs_to :account, optional: true
 		has_many :projects, dependent: :nullify
 
 		validates :name, presence: true

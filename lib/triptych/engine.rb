@@ -99,8 +99,68 @@ module Triptych
 
       get "auditions/:seam_id", to: "auditions#show", as: :audition
 
+      # Parallel playlist arranger — full-track multiplex playlists built
+      # by drag-and-drop from the AudioProfiler-profiled candidate pool.
+      get    "playlists",                to: "playlists#index",        as: :playlists
+      post   "playlists/lanes",          to: "playlists#create_lane",  as: :playlist_lanes
+      patch  "playlists/lanes/:id",      to: "playlists#update_lane",  as: :playlist_lane
+      delete "playlists/lanes/:id",      to: "playlists#destroy_lane"
+      post   "playlists/items",          to: "playlists#create_item",  as: :playlist_items
+      patch  "playlists/items/:id/move", to: "playlists#move_item",    as: :move_playlist_item
+      delete "playlists/items/:id",      to: "playlists#destroy_item", as: :playlist_item
+
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings
+      get "lab",     to: "lab#index",     as: :lab
+
+      # Prompt Composition Studio
+      get  "prompts",          to: "prompts#index",          as: :prompts
+      post "prompts/compile",  to: "prompts#compile",        as: :compile_prompts
+      post "prompts/presets",  to: "prompts#create_preset",  as: :prompt_presets
+      post "prompts/examples", to: "prompts#record_example", as: :prompt_examples
+
+      # Hierarchical Lyric Studio (canonical / alt / ext / draft per Work)
+      resources :works, only: [] do
+        resources :lyrics, controller: "lyrics", only: %i[index create]
+      end
+
+      resources :lyrics, only: %i[index show create update destroy] do
+        member do
+          post :promote
+          post :fork_alt
+          post :fork_ext
+          post :analyze
+          post :revise
+          get  :cascade
+        end
+      end
+
+      # Side-by-Side Agentic Production Co-Pilot Studio (TAP-024)
+      get  "production",                     to: "production#index",          as: :production
+      post "production/sessions",            to: "production#create_session", as: :production_sessions
+      get  "production/:id",                 to: "production#show",           as: :production_session
+      post "production/:id/sync",            to: "production#sync_reaper"
+      post "production/:id/turns",           to: "production#create_turn"
+      get  "production/:id/turns/:turn_id",  to: "production#show_turn"
+      post "production/:id/capture_preset",  to: "production#capture_preset"
+      post "production/:id/apply_preset",    to: "production#apply_preset"
+      post "production/:id/scaffold",        to: "production#scaffold_take"
+      post "production/:id/midi",            to: "production#generate_midi"
+      post "production/:id/undo",            to: "production#undo_reaper"
+      post "production/:id/distill_workflow", to: "production#distill_workflow"
+      post "production/workflows/:wf_id/canary",  to: "production#run_canary"
+      post "production/workflows/:wf_id/approve", to: "production#approve_canary"
+      post "production/workflows/:wf_id/batch",   to: "production#run_batch"
+
+      # Suno library: liked-song checklist dashboard + JSON query surface
+      get "suno",            to: "suno#index",     as: :suno
+      get "suno/playlists",  to: "suno#playlists", as: :suno_playlists
+      get "suno/clips",      to: "suno#clips"
+      get "suno/clips/:id",  to: "suno#clip"
+      get "suno/songs",      to: "suno#songs"
+      get "suno/genres",     to: "suno#genres"
+      get "suno/diff",       to: "suno#diff"
+      post "suno/snapshot",  to: "suno#snapshot"
 
       resources :albums, only: %i[index show create new edit update] do
         member do
@@ -109,6 +169,69 @@ module Triptych
           post :start
           patch :switch_variant
           patch :archive
+        end
+      end
+
+      # Reintegrated WritersRoom narrative surfaces under /trip/narrative
+      scope "/narrative", module: "writers_room", as: "narrative" do
+        root to: "dashboard#index"
+
+        resources :specs, only: %i[index new create show destroy] do
+          member do
+            post :chat
+            post :generate
+          end
+        end
+
+        resources :projects do
+          member do
+            get :cast
+            get :board
+            get :structure
+            get :publications
+            get :activity
+          end
+
+          resources :scenes do
+            member { post :run }
+            resource  :stage,   only: [:show], controller: "scene_stages"
+            resource  :replay,  only: [:show], controller: "scene_replays"
+            resources :reviews, only: %i[index create show], controller: "scene_reviews"
+            resource  :export,  only: %i[show create], controller: "scene_exports"
+          end
+
+          resources :characters do
+            resource :direction, only: %i[show update destroy], controller: "directions"
+            resource :psyche,    only: [:show], controller: "psyches"
+          end
+        end
+
+        resource :stage, only: [:show], controller: "stages" do
+          get  "sessions/:scene_id",       action: :session, as: :session
+          post "sessions/:scene_id/start", action: :start,   as: :start_session
+          post "sessions/:scene_id/stop",  action: :stop,    as: :stop_session
+        end
+
+        namespace :drama do
+          root to: "storyforms#index"
+          resources :storyforms do
+            member do
+              get :summary
+              post :generate
+              post :illustrate
+            end
+            collection do
+              get :wizard
+              post :create_from_wizard
+            end
+          end
+          resources :elements, only: %i[index show]
+          resources :characters, only: %i[index show new create]
+          namespace :integration do
+            post :tarot
+            post :i_ching
+            post :translate
+          end
         end
       end
     end

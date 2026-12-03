@@ -61,8 +61,11 @@ module LLMKit
 			coding: [:qwen3_coder_free, :laguna_coder_free, :deepseek_coder],
 
 			# Multi-model groups for specific use cases
-			agentic: [:owl_alpha, :gpt_oss_120b, :gpt_oss_20b],
-			creative_writing: [:nemotron_super_free, :sonnet, :haiku],
+			agentic: [:nemotron_35_free, :owl_alpha, :gpt_oss_120b, :gpt_oss_20b],
+			creative_writing: [:nemotron_35_free, :nemotron_super_free, :sonnet, :haiku],
+			lyrics: [:nemotron_35_free, :nemotron_super_free, :sonnet],
+			prompts: [:nemotron_35_free, :nemotron_super_free, :haiku],
+			assistant: [:nemotron_35_free, :gpt_oss_120b, :sonnet],
 			data_analysis: [:deepseek_r1, :sonnet, :gpt_oss_120b],
 			speed: [:deepseek_v4_flash, :gemini_flash_25, :gpt_4o_mini]
 		}.freeze

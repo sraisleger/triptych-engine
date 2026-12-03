@@ -9,6 +9,9 @@ import RibbonController from "triptych/controllers/ribbon_controller"
 import TimelineController from "triptych/controllers/timeline_controller"
 import StageController from "triptych/controllers/stage_controller"
 import StyleStudioController from "triptych/controllers/style_studio_controller"
+import PromptStudioController from "triptych/controllers/prompt_studio_controller"
+import LyricStudioController from "triptych/controllers/lyric_studio_controller"
+import ProductionController from "triptych/controllers/production_controller"
 
 application.register("triptych--spread", SpreadController)
 application.register("triptych--transport", TransportController)
@@ -20,3 +23,6 @@ application.register("triptych--ribbon", RibbonController)
 application.register("triptych--timeline", TimelineController)
 application.register("triptych--stage", StageController)
 application.register("triptych--style-studio", StyleStudioController)
+application.register("triptych--prompt-studio", PromptStudioController)
+application.register("triptych--lyric-studio", LyricStudioController)
+application.register("triptych--production", ProductionController)

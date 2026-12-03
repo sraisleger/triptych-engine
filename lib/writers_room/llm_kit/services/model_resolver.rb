@@ -63,6 +63,7 @@ module LLMKit
       grok: "x-ai/grok-2",
 
       # NVIDIA / Nemotron
+      nemotron_35_free: "nvidia/nemotron-3.5-super-vl:free",
       nemotron_super_free: "nvidia/nemotron-3-super-120b-a12b:free",
       nemotron_vl_free: "nvidia/nemotron-nano-12b-v2-vl:free",
       nemotron_reasoning_free: "nvidia/nemotron-nano-omni-30b-a3b-reasoning:free",

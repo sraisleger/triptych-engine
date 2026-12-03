@@ -35,6 +35,7 @@ module Triptych
           h1 { "Triptych — Catalog" }
           nav do
             a(href: "/trip/catalog") { "Catalog" }
+            a(href: "/trip/suno") { "Suno" }
             a(href: "/trip/albums") { "Albums" }
             a(href: "/trip/readings") { "Readings" }
             a(href: "/trip/ops/takes") { "Takes" }

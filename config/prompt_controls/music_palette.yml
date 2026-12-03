@@ -1,0 +1,72 @@
+domain: music_gen
+controls:
+  - control: ArrangementDensity
+    description: Instrumental layering from skeletal solo/duo space to wall-of-sound orchestration
+    type: dial
+    scale: "0..10"
+    default: 5
+    tags: [music, arrangement, density]
+    range:
+      0: Bare voice and single dry instrument; wide negative space
+      4: Tight 3-4 piece rhythm section with clear frequency separation
+      7: Layered doubles, counter-melodies, percussion, and atmospheric pads
+      10: Maximalist cinematic/wall-of-sound density across the full spectrum
+
+  - control: RhythmicPocket
+    description: Micro-timing feel from behind-the-beat drag (-1.0) to forward motorik push (+1.0)
+    type: bipolar
+    scale: "-1.0..1.0"
+    default: 0.0
+    tags: [music, rhythm, groove]
+    range:
+      -1.0: Deeply laid-back snare, swung late pocket, heavy lazy drag
+      0.0: Centered studio pocket locked cleanly to kick and snare
+      1.0: Urgent on-top-of-the-beat downstrokes and relentless forward drive
+
+  - control: HarmonicTension
+    description: Chord vocabulary from pure triadic consonance to unresolved modal/extended tension
+    type: dial
+    scale: "0..10"
+    default: 4
+    tags: [music, harmony, chords]
+    range:
+      0: Simple diatonic triads and pedal tones with strong tonic resolution
+      5: Suspended chords, minor-7th/add9 color, deceptive cadences
+      8: Chromatic mediants, modal mixture, unresolved tritones and cluster voicings
+      10: Atonal/bitonal friction and sustained harmonic suspension
+
+  - control: BassRole
+    description: Functional behavior of the low-end voice
+    type: categorical
+    categories: [root_anchor, syncopated_pocket, melodic_counterpoint, sub_drone]
+    default: syncopated_pocket
+    tags: [music, bass, arrangement]
+    range:
+      root_anchor: Eighth-note or quarter-note root pulse glued to kick drum
+      syncopated_pocket: Ghost-noted rhythmic interplay around snare and kick gaps
+      melodic_counterpoint: High-register Hook/McCartney melodic bassline carrying hooks
+      sub_drone: Sustained synth sub-bass swells defining section weight
+
+  - control: GuitarAndSynthTone
+    description: Primary midrange timbral character
+    type: categorical
+    categories: [clean_glassy, warm_tape_saturation, angular_post_punk, lush_analog_pad]
+    default: warm_tape_saturation
+    tags: [music, timbre, tone]
+    range:
+      clean_glassy: Compressed clean single-coil chime and crystalline keys
+      warm_tape_saturation: Subtle tube breakup, rolled-off highs, vintage tape wobble
+      angular_post_punk: Brittle midrange bite, chorus-drenched treble, dry transient snap
+      lush_analog_pad: Wide detuned polysynth beds andfiltered arpeggiators
+
+  - control: DynamicArc
+    description: Macro loudness and energy contour across sections
+    type: categorical
+    categories: [terraced_chorus_lift, slow_burn_crescendo, intimate_flatline, explosive_drop]
+    default: terraced_chorus_lift
+    tags: [music, dynamics, structure]
+    range:
+      terraced_chorus_lift: Restrained verses stepping decisively up into wide choruses
+      slow_burn_crescendo: Continuous single-arc build from whisper to climax
+      intimate_flatline: Hypnotic steady intensity; tension shifts via texture not volume
+      explosive_drop: Stark quiet-loud-quiet contrast with sudden dynamic cuts

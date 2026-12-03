@@ -30,6 +30,7 @@ Gem::Specification.new do |spec|
 
   # Runtime dependencies
   spec.add_dependency "zeitwerk", "~> 2.6"
+  spec.add_dependency "sqlite3", ">= 2.0"
   spec.add_dependency "thor", "~> 1.3"
   spec.add_dependency "ruby_llm", ">= 1.8"
   spec.add_dependency "debug_me", ">= 1.0"

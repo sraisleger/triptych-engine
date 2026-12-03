@@ -11,7 +11,7 @@ related: [MED_TRACKER.md, SUMMARY.md]
 
 # WORK — Architecture & Work Spec (Final)
 
-Finalized spec derived from your 2026-11-05 brief. Nothing here is implemented — this is analysis, options, and the plan. **Decisions received so far:** D2 = `Triptych::Narrative` (deferred until the WR overhaul spec is revealed); D4 = absorb MED (partition + phases live in `MED_TRACKER.md`). Remaining open decisions D1, D3, D5, D6, D7 are defaults-in-place — confirm or override and we begin. **Blocking gate:** new-repo initial commit.
+Finalized spec derived from your 2026-11-05 brief. Nothing here is implemented — this is analysis, options, and the plan. **Decisions received so far:** D2 = `Triptych::Narrative` (deferred until the WR overhaul spec is revealed); D4 = absorb MED (partition + phases live in `MED_TRACKER.md`). Remaining open decisions D1, D3, D5, D6, D7 are defaults-in-place — confirm or override and we begin. ~~Blocking gate: new-repo initial commit~~ **landed 2026-11-06; MED absorption P0/P1/P3 done, P2 (beat analysis) in progress — see `MED_TRACKER.md` §6/§9 and `HANDOFF.md`.**
 
 ## Table of Contents
 
