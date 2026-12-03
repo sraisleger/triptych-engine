@@ -14,7 +14,9 @@ module Triptych
         facets: pool_facets,
         filters: filter_params,
         token: form_authenticity_token,
-        notice: flash[:notice]
+        notice: flash[:notice],
+        vocabulary: pool_vocabulary,
+        assignments: lane_assignments
       ).render_in(view_context), layout: false
     end
 
@@ -43,6 +45,15 @@ module Triptych
     def create_item
       lane = Triptych::Playlists::Lane.active.find(params[:lane_id])
       profile = AudioProfiler::AudioProfile.find(params[:audio_profile_id])
+
+      # Playlist exclusivity (default mode): a track belongs to at most one
+      # lane at a time. Adding it here soft-deletes it everywhere else —
+      # effectively a move. Clients pass exclusive=false to allow duplicates.
+      removed_from = []
+      if exclusive?
+        removed_from = enforce_exclusivity(profile.id, except_lane: lane)
+      end
+
       item = lane.add_item!(
         file_path: profile.file_path,
         audio_profile_id: profile.id,
@@ -51,7 +62,7 @@ module Triptych
       if params[:position].present?
         insert_at(lane, item, params[:position].to_i)
       end
-      render json: item_json(item), status: :created
+      render json: item_json(item).merge("removed_from" => removed_from), status: :created
     end
 
     # PATCH /trip/playlists/items/:id/move — {lane_id, position}
@@ -74,6 +85,42 @@ module Triptych
     end
 
     private
+
+    def exclusive?
+      params[:exclusive].to_s != "false"
+    end
+
+    # Soft-delete every item referencing this profile in lanes other than
+    # the target; returns affected lane ids so clients can update the DOM.
+    def enforce_exclusivity(audio_profile_id, except_lane:)
+      affected = []
+      scope = Triptych::Playlists::Item.active.where.not(parent_id: except_lane.id)
+      scope.find_each do |item|
+        next unless item.audio_profile_id.to_i == audio_profile_id.to_i
+        lane = item.lane
+        affected << item.parent_id
+        item.soft_delete!
+        lane&.resequence!
+      end
+      affected.uniq
+    end
+
+    def pool_vocabulary
+      Triptych::TagColors.vocabulary_for(
+        AudioProfiler::AudioProfile.where.not(semantic_data: nil).to_a
+      )
+    end
+
+    # audio_profile_id → [lane_id, ...] across all active lanes — lets pool
+    # cards show where a track already lives (and explains disappearances
+    # under exclusivity).
+    def lane_assignments
+      map = Hash.new { |h, k| h[k] = [] }
+      Triptych::Playlists::Item.active.find_each do |item|
+        map[item.audio_profile_id.to_i] << item.parent_id if item.audio_profile_id
+      end
+      map
+    end
 
     def find_lane
       Triptych::Playlists::Lane.active.find(params[:id])

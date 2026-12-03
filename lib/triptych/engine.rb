@@ -108,6 +108,7 @@ module Triptych
       post   "playlists/items",          to: "playlists#create_item",  as: :playlist_items
       patch  "playlists/items/:id/move", to: "playlists#move_item",    as: :move_playlist_item
       delete "playlists/items/:id",      to: "playlists#destroy_item", as: :playlist_item
+      get    "radio",                    to: "radio#show",             as: :radio
 
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings

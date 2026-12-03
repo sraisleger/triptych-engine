@@ -6,13 +6,15 @@ module Triptych
     # move, within-lane to reorder. Night Cyclorama tokens at view level;
     # interaction lives in playlist_arranger_controller.js (Stimulus).
     class PlaylistArranger < Triptych::ApplicationComponent
-      def initialize(lanes:, pool:, facets:, filters:, token:, notice: nil)
+      def initialize(lanes:, pool:, facets:, filters:, token:, notice: nil, vocabulary: [], assignments: {})
         @lanes = lanes
         @pool = pool
         @facets = facets
         @filters = filters
         @token = token
         @notice = notice
+        @vocabulary = vocabulary
+        @assignments = assignments
       end
 
       def view_template
@@ -100,6 +102,12 @@ module Triptych
             end
           end
           button(type: "submit", class: "btn primary") { "Filter" }
+          label(class: "excl-toggle", title: "When on (default), a track can live in only one lane at a time — adding it elsewhere moves it. Turn off to allow duplicates across lanes.") do
+            input(type: "checkbox", data_playlist_arranger_target: "exclusiveToggle",
+                  data_action: "change->playlist-arranger#toggleExclusive", checked: true)
+            plain " exclusive"
+          end
+          span(class: "color-legend", title: "Card colors derive from tags: identical tag sets share exact hues, overlapping sets land nearby on the color wheel. Edge stripe: vocalist gender (rose female, sky male, violet mixed).") { "◐ color = style cluster · stripe = vocal" }
           if @filters.values.any? { |v| v.present? && v != "title" }
             a(href: "/trip/playlists", class: "btn ghost") { "reset" }
           end
@@ -133,8 +141,16 @@ module Triptych
         moods = Array(sem["moods"]).first(3).join(" · ")
         gender = sem.dig("vocal_profile", "gender")
 
-        div(class: "card pool-card", draggable: "true",
+        tag_style = Triptych::TagColors.card_style(
+          genres: sem["primary_genres"], moods: sem["moods"], vocabulary: @vocabulary
+        )
+        assigned_lanes = @assignments[profile.id] || []
+
+        div(class: "card pool-card#{gender_class(gender)}", draggable: "true",
+            style: tag_style,
             data_action: "dragstart->playlist-arranger#poolDragStart",
+            data_tag_style: tag_style,
+            data_gender_class: gender_class(gender),
             data_audio_profile_id: profile.id,
             data_file_path: profile.file_path,
             data_stream_url: stream_url_for(profile.file_path),
@@ -159,6 +175,11 @@ module Triptych
             span(class: "chip violet") { gender } if gender.present? && gender != "unknown"
           end
           div(class: "card-tags") { [genres, moods].reject(&:empty?).join(" — ") }
+          if assigned_lanes.any?
+            div(class: "assigned-badge", data_assignment_badge: true) do
+              "in lane#{assigned_lanes.size > 1 ? 's' : ''} #{assigned_lanes.size}"
+            end
+          end
         end
       end
 
@@ -204,7 +225,11 @@ module Triptych
 
       def render_lane_card(item)
         snap = item.snapshot
-        div(class: "card lane-card", draggable: "true",
+        tag_style = Triptych::TagColors.card_style(
+          genres: snap["genres"], moods: snap["moods"], vocabulary: @vocabulary
+        )
+        div(class: "card lane-card#{gender_class(snap['vocal_gender'])}", draggable: "true",
+            style: tag_style,
             data_action: "dragstart->playlist-arranger#laneDragStart",
             data_item_id: item.id,
             data_stream_url: item.stream_url,
@@ -246,6 +271,17 @@ module Triptych
       end
 
       # ----- helpers -----
+
+      # Left-edge stripe as a gender at-a-glance signal: rose for female,
+      # sky for male, violet for mixed/androgynous, nothing for unknown.
+      def gender_class(gender)
+        case gender.to_s
+        when "female" then " g-female"
+        when "male" then " g-male"
+        when "mixed", "androgynous" then " g-mixed"
+        else ""
+        end
+      end
 
       def stream_url_for(file_path)
         path = file_path.to_s.sub(%r{\Apublic/}, "")
@@ -366,6 +402,20 @@ module Triptych
           .transport-hint { color: var(--cyc-white-dim); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.1em; }
           .transport-close { border: none; background: transparent; color: var(--cyc-white-dim); font-size: 1.25rem; cursor: pointer; }
           .transport-close:hover { color: var(--rose-light); }
+
+          /* gender stripes */
+          .card { border-left-width: 3px; }
+          .g-female { border-left-color: var(--rose-light) !important; }
+          .g-male { border-left-color: #7dd3fc !important; }
+          .g-mixed { border-left-color: var(--violet) !important; }
+
+          /* assignment badge */
+          .assigned-badge { margin-top: 4px; font-size: 0.5625rem; color: var(--amber-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+
+          /* exclusivity toggle + legend */
+          .excl-toggle { display: flex; align-items: center; gap: 5px; color: var(--cyc-white-dim); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; }
+          .excl-toggle input { accent-color: var(--amber); }
+          .color-legend { margin-left: auto; color: rgba(232,244,255,0.3); font-size: 0.5625rem; cursor: help; }
 
           @media (max-width: 900px) {
             .stage { grid-template-columns: 1fr; }
