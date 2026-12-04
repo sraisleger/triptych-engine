@@ -40,9 +40,30 @@ module Triptych
         completed: params[:completed],
         source: rating.present? ? "explicit" : "implicit"
       )
+      # Favorites lane membership follows the latest explicit rating per song
+      # (spec v0.3 §v3). The JS always sends the rating key on explicit acts —
+      # even null when clearing — so key presence is the trigger. Implicit
+      # telemetry posts omit it entirely. Cheap at this catalog size.
+      Triptych::Feedback::Favorites.sync! if params.key?("rating")
       render json: row_json(row), status: :created
     rescue ActiveRecord::RecordInvalid => e
       render json: { error: e.record.errors.full_messages.to_sentence }, status: :unprocessable_entity
+    end
+
+    # POST /trip/radio/listens — a full channel playthrough (spec v0.3 §v3)
+    def create_listen
+      lane = Triptych::Playlists::Lane.active.find_by(id: params[:lane_id])
+      return render(json: { error: "unknown lane" }, status: :not_found) unless lane
+
+      listen = Triptych::Feedback::Listen.record!(
+        lane: lane,
+        items_heard: Array(params[:items_heard]),
+        started_at: params[:started_at],
+        ended_at: params[:ended_at]
+      )
+      render json: { id: listen.id, lane_id: listen.parent_id,
+                     items_heard: listen.items_heard, heard_pct: listen.heard_pct },
+             status: :created
     end
 
     private

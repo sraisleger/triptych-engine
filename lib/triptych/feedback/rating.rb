@@ -75,7 +75,8 @@ module Triptych
       end
 
       def self.record!(item:, rating: nil, affect: [], lane_id: nil, at_seconds: nil,
-                       heard_seconds: nil, heard_pct: nil, completed: nil, source: nil)
+                       heard_seconds: nil, heard_pct: nil, completed: nil, source: nil,
+                       listener_id: nil)
         create!(
           parent_id: item.id,
           name: [item.name, rating || "implicit"].compact.join(" · "),
@@ -83,20 +84,26 @@ module Triptych
             "rating" => rating&.to_s,
             "lane_id" => lane_id&.to_s,
             "audio_profile_id" => item.audio_profile_id,
+            "file_path" => item.file_path,
+            "song_title" => item.snapshot["title"],
             "at_seconds" => at_seconds&.to_f,
             "heard_seconds" => heard_seconds&.to_f,
             "heard_pct" => heard_pct&.to_f,
             "completed" => completed == true,
             "affect" => Array(affect).map(&:to_s),
-            "source" => source || (rating.present? ? "explicit" : "implicit")
+            "source" => source || (rating.present? ? "explicit" : "implicit"),
+            "listener_id" => listener_id
           }.compact
         )
       end
 
       # Latest explicit rating per item id — the "ratings map" for the radio UI.
-      # Returns { item_id => row_hash }.
-      def self.current_map
-        explicit.order(:created_at).each_with_object({}) do |row, map|
+      # Returns { item_id => row_hash }. `listener:` is the multi-listener seam
+      # (LFB-202): nil today — queries are shaped as if a scope will appear.
+      def self.current_map(listener: nil)
+        rows = explicit
+        rows = rows.where("json_extract(data, '$.listener_id') = ?", listener.to_s) if listener
+        rows.order(:created_at).each_with_object({}) do |row, map|
           map[row.parent_id] = {
             "rating" => row.rating,
             "affect" => row.affect,

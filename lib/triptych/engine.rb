@@ -111,6 +111,7 @@ module Triptych
       get    "radio",                    to: "radio#show",             as: :radio
       get    "radio/feedback",           to: "radio_feedback#index",   as: :radio_feedback
       post   "radio/feedback",           to: "radio_feedback#create"
+      post   "radio/listens",            to: "radio_feedback#create_listen"
 
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings

@@ -75,9 +75,9 @@ Non-blocking for v2/v3/B1; **gates v4 and B2 lyric context.**
 
 ## v3 — Listening model
 
-- [ ] **LFB-200** (M) Listen record: one per full channel playthrough (obj under lane, or under the rating stream; decide at build time)
-- [ ] **LFB-201** (M) Auto favorites lane per listener: membership = `fav` ratings, reorderable, playable in radio
-- [ ] **LFB-202** (S) Listener-scope seam in queries (single user now, scope-ready)
+- [x] **LFB-200** (M) Listen record: one per full channel playthrough (obj under lane, or under the rating stream; decide at build time)
+- [x] **LFB-201** (M) Auto favorites lane per listener: membership = `fav` ratings, reorderable, playable in radio
+- [x] **LFB-202** (S) Listener-scope seam in queries (single user now, scope-ready)
 
 ## B1 — Hand-made breaks
 
