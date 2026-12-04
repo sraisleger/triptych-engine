@@ -1,7 +1,7 @@
 class CreateWritersRoomCharacterProfiles < ActiveRecord::Migration[8.0]
 	def change
 		create_table :writers_room_character_profiles do |t|
-			t.references :character, null: false, foreign_key: { to_table: :writers_room_characters }
+			t.references :character, null: false, index: false, foreign_key: { to_table: :writers_room_characters }
 			t.references :personality_card, foreign_key: { to_table: :writers_room_personality_cards }
 			t.string :arc_type
 			t.float :arc_progress, default: 0.0

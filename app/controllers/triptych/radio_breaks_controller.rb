@@ -13,6 +13,8 @@ module Triptych
         breaks: Triptych::Radio::Break.active.ordered.to_a,
         lanes: Triptych::Playlists::Lane.active.ordered.to_a,
         song_keys: song_keys,
+        items_by_lane: items_by_lane,
+        generator_model: Triptych::LLM::DEFAULT_MODEL,
         token: form_authenticity_token,
         notice: flash[:notice]
       ).render_in(view_context), layout: false
@@ -29,6 +31,19 @@ module Triptych
       else
         redirect_to "/trip/radio/breaks", notice: "error: #{brk.errors.full_messages.to_sentence}"
       end
+    end
+
+    # POST /trip/radio/breaks/generate — LLM-drafted break (B2). Always lands
+    # as a draft; nothing airs until the operator approves it here.
+    def generate
+      lane = Triptych::Playlists::Lane.active.find(params[:lane_id])
+      item = params[:item_id].present? ? lane.items.detect { |i| i.id.to_s == params[:item_id].to_s } : nil
+      brk = Triptych::Radio::BreakWriter.new(
+        lane: lane, kind: params[:kind].presence || "dj_intro", item: item
+      ).write!
+      redirect_to "/trip/radio/breaks", notice: "draft generated: #{brk.name} — review and approve to air"
+    rescue StandardError => e
+      redirect_to "/trip/radio/breaks", notice: "generation failed: #{e.message}"
     end
 
     # PATCH /trip/radio/breaks/:id — inline edits + status transitions
@@ -83,6 +98,12 @@ module Triptych
       File.binwrite(path, upload.read)
       data = brk.data_hash.merge("asset_path" => ASSET_DIR + "/" + filename)
       brk[:data] = data
+    end
+
+    def items_by_lane
+      Triptych::Playlists::Lane.active.ordered.index_with do |lane|
+        lane.items.map { |item| [item.id, item.snapshot["title"]] }
+      end
     end
 
     def song_keys

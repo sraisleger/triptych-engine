@@ -1,7 +1,7 @@
 module WritersRoom
   class ApplicationRecord < ActiveRecord::Base
     self.abstract_class = true
-
-    connects_to database: { writing: :writers_room_db, reading: :writers_room_db }
+    # Uses the primary connection — writers_room tables live in the primary
+    # database alongside accounts (the FK target) and the rest of the host.
   end
 end

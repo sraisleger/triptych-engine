@@ -114,6 +114,7 @@ module Triptych
       post   "radio/listens",            to: "radio_feedback#create_listen"
       get    "radio/breaks",             to: "radio_breaks#index",     as: :radio_breaks
       post   "radio/breaks",             to: "radio_breaks#create"
+      post   "radio/breaks/generate",    to: "radio_breaks#generate"
       patch  "radio/breaks/:id",         to: "radio_breaks#update",    as: :radio_break
       delete "radio/breaks/:id",         to: "radio_breaks#destroy"
 
@@ -224,6 +225,9 @@ module Triptych
 
     initializer "triptych.migrations" do |app|
       app.config.paths["db/migrate"] << root.join("db/migrate_triptych").to_s
+      # The canonical writers_room/subtext/blish chain — never deployed until
+      # now because only migrate_triptych was appended (see LISTENER_FEEDBACK_PUNCHLIST).
+      app.config.paths["db/migrate"] << root.join("db/migrate").to_s
     end
   end
 end

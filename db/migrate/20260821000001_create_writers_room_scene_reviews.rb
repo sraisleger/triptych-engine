@@ -7,8 +7,6 @@ class CreateWritersRoomSceneReviews < ActiveRecord::Migration[7.2]
       t.string :model_used
       t.timestamps
     end
-
-    add_index :writers_room_scene_reviews, :scene_id
     add_index :writers_room_scene_reviews, :created_at
   end
 end

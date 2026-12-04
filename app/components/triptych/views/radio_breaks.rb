@@ -9,12 +9,14 @@ module Triptych
       KINDS = Triptych::Radio::Break::KINDS
       PLACEMENTS = Triptych::Radio::Break::PLACEMENTS
 
-      def initialize(breaks:, lanes:, song_keys:, token:, notice: nil)
+      def initialize(breaks:, lanes:, song_keys:, items_by_lane:, generator_model:, token:, notice: nil)
         @breaks = breaks
         @lanes = lanes
         @song_keys = song_keys
         @notice = notice
         @token = token
+        @items_by_lane = items_by_lane
+        @generator_model = generator_model
       end
 
       def view_template
@@ -42,6 +44,7 @@ module Triptych
               end
 
               render_form
+              render_generate_form
 
               h2 { "#{@breaks.size} breaks" }
               div(class: "list") do
@@ -92,6 +95,37 @@ module Triptych
         end
       end
 
+      def render_generate_form
+        div(class: "gen-box") do
+          h2 { "generate a draft" }
+          div(class: "gen-note") { "model: #{@generator_model} — drafts never air until you approve them" }
+          form(action: "/trip/radio/breaks/generate", method: "post", class: "brk-form") do
+            input(type: "hidden", name: "authenticity_token", value: @token)
+            div(class: "row") do
+              select(name: "lane_id", required: true) do
+                @lanes.each do |lane|
+                  option(value: lane.id) { lane.name }
+                end
+              end
+              select(name: "kind") do
+                KINDS.each { |k| option(value: k, selected: k == "dj_intro") { k.tr("_", " ") } }
+              end
+            end
+            div(class: "row") do
+              select(name: "item_id") do
+                option(value: "") { "— station color (no specific song) —" }
+                @items_by_lane.each do |_lane_id, items|
+                  items.each do |id, title|
+                    option(value: id) { title }
+                  end
+                end
+              end
+              button(type: "submit", class: "save") { "write draft" }
+            end
+          end
+        end
+      end
+
       def render_row(brk)
         div(class: "brk #{brk.status}") do
           div(class: "brk-main") do
@@ -109,10 +143,17 @@ module Triptych
               parts << "src: #{brk.source}"
               plain parts.join(" · ")
             end
-            if brk.content.present?
-              details do
-                summary { "script" }
-                pre { brk.content }
+            form(action: "/trip/radio/breaks/\#{brk.id}", method: "post", class: "edit-form") do
+              input(type: "hidden", name: "authenticity_token", value: @token)
+              input(type: "hidden", name: "_method", value: "patch")
+              input(type: "hidden", name: "name", value: brk.name)
+              input(type: "hidden", name: "kind", value: brk.kind)
+              input(type: "hidden", name: "placement", value: brk.placement)
+              input(type: "hidden", name: "song_key", value: brk.song_key)
+              textarea(name: "script", rows: 3, placeholder: "script text…") { brk.content.to_s }
+              div(class: "row") do
+                button(type: "submit", class: "act") { "save script" }
+                span(class: "prov") { provenance(brk) }
               end
             end
             if brk.stream_url
@@ -131,6 +172,15 @@ module Triptych
             end
           end
         end
+      end
+
+      def provenance(brk)
+        return "hand-made" if brk.source == "hand"
+
+        bits = ["generated"]
+        bits << brk.data_hash["model"] if brk.data_hash["model"].present?
+        bits << "persona ##{brk.persona_id}" if brk.persona_id.present?
+        bits.join(" · ")
       end
 
       def status_button(brk, commit, label)
@@ -179,6 +229,10 @@ module Triptych
           .act { background: none; border: 1px solid #4a3a28; color: #b8a37c; border-radius: 4px; padding: 4px 10px; font-size: 10px; cursor: pointer; font-family: inherit; }
           .act:hover { border-color: #c9a24b; color: #ffe9b0; }
           .act.danger:hover { border-color: #a05038; color: #e8a090; }
+          .gen-box { margin-top: 18px; }
+          .gen-note { font-size: 10px; color: #8f6f31; margin-bottom: 8px; }
+          .edit-form textarea { margin: 6px 0; }
+          .prov { font-size: 10px; color: #6f5a35; align-self: center; margin-left: 8px; }
           .empty { padding: 30px; text-align: center; color: #8f6f31; font-style: italic; }
         CSS
       end

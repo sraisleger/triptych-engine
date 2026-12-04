@@ -1,0 +1,66 @@
+domain: radio_breaks
+controls:
+  - control: BreakLength
+    description: Target spoken length of the break script in seconds of airtime
+    type: select
+    default: short
+    tags: [radio, length]
+    options:
+      - value: micro
+        description: 5-10 seconds — a single line; callsign or bare handoff
+      - value: short
+        description: 10-20 seconds — two or three sentences; standard DJ color
+      - value: extended
+        description: 20-40 seconds — a small story or reflection before the handoff
+
+  - control: DjEnergy
+    description: How much presence and forward motion the DJ voice carries
+    type: dial
+    scale: "0..10"
+    default: 4
+    tags: [radio, voice, energy]
+    range:
+      0: Barely there — hushed, half-whispered, 3am introspection
+      4: Warm and unhurried late-night companion
+      7: Engaged, playful, clearly enjoying the track
+      10: Full-bore top-40 hype cadence
+    examples:
+      2: "...still here. that was whiskey sour. stay awake with me."
+      8: "Whoa — Whiskey Sour, kicking the door down! Stick around, the night is just getting started."
+
+  - control: SongReference
+    description: How directly the script talks about the adjoining song(s)
+    type: dial
+    scale: "0..10"
+    default: 6
+    tags: [radio, content]
+    range:
+      0: Never names or describes the song — pure station color
+      5: Names the song and one concrete detail (mood, lyric image, key change)
+      10: Deep annotation — lyric quotes, backstory, chord-talk throughout
+
+  - control: OnairPersona
+    description: Persona consistency guard — keep the DJ in character
+    type: toggle
+    default: on
+    tags: [radio, persona]
+    fragments:
+      on: The DJ is a consistent radio character. Stay in their voice completely — no meta-commentary, no AI framing, no breaking the broadcast illusion.
+      off: No persona constraint.
+
+presets:
+  night_owl_standard:
+    BreakLength: short
+    DjEnergy: 4
+    SongReference: 6
+    OnairPersona: on
+  hype_intro:
+    BreakLength: short
+    DjEnergy: 8
+    SongReference: 7
+    OnairPersona: on
+  whisper_signoff:
+    BreakLength: micro
+    DjEnergy: 1
+    SongReference: 0
+    OnairPersona: on

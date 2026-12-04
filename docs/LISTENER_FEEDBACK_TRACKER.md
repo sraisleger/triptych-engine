@@ -106,13 +106,13 @@ Gated by P0.
 
 Depends on B1; lyric context gated by P0.
 
-- [ ] **LFB-500** (S) `Triptych::Radio::ChannelArc.for(lane)`: position → `SCENE_PHASES`; `SectionPhaseMapper` energy tie-break. Unit tests
-- [ ] **LFB-501** (M) `Triptych::Radio::Writers.persona_for(channel)` → WR `Character` + `PersonalityCard` (station `Project` per channel; OD-3)
-- [ ] **LFB-502** (S) `config/prompt_controls/radio_breaks.yml` control pack + presets for dj_intro / dj_outro / callsign / commercial (via `Triptych::Prompts`)
-- [ ] **LFB-503** (M) `Triptych::Radio::BreakWriter`: assembles the spec's generator context, calls `Triptych::LLM` (dev-free default), saves `status: draft` + provenance
-- [ ] **LFB-504** (S) Visible model badge on the generate action (TAP design rule)
-- [ ] **LFB-505** (M) Approval UI: edit script, approve/retire; only `approved` is scheduled
-- [ ] **LFB-506** (S) Repeat-avoidance: include recent channel breaks in context; test with a stub LLM client
+- [~] **LFB-500** — done: ChannelArc deterministic 6-act mapping, unit-tested — (S) `Triptych::Radio::ChannelArc.for(lane)`: position → `SCENE_PHASES`; `SectionPhaseMapper` energy tie-break. Unit tests
+- [~] **LFB-501** — Writers.persona_for seam written + reuse verified in unit tests, but writers_room model layer is BROKEN IN HOST (see PUNCHLIST P-3): persona_for returns nil until fixed — (M) `Triptych::Radio::Writers.persona_for(channel)` → WR `Character` + `PersonalityCard` (station `Project` per channel; OD-3)
+- [~] **LFB-502** — done: radio_breaks.yml pack — BreakLength/DjEnergy/SongReference/OnairPersona + 3 presets — (S) `config/prompt_controls/radio_breaks.yml` control pack + presets for dj_intro / dj_outro / callsign / commercial (via `Triptych::Prompts`)
+- [~] **LFB-503** — done: BreakWriter drafts with full provenance (model/preset/timestamp); graceful persona-less degradation verified live in dev — (M) `Triptych::Radio::BreakWriter`: assembles the spec's generator context, calls `Triptych::LLM` (dev-free default), saves `status: draft` + provenance
+- [x] **LFB-504** (S) Visible model badge on the generate action (TAP design rule)
+- [x] **LFB-505** — approve/retire/redraft + inline script editing in library (edits drop provenance data merge-safe) — (M) Approval UI: edit script, approve/retire; only `approved` is scheduled
+- [~] **LFB-506** — done: last 5 same-song breaks enter prompt as ALREADY SAID — (S) Repeat-avoidance: include recent channel breaks in context; test with a stub LLM client
 
 ## B3 — Voicing
 

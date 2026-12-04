@@ -5,7 +5,7 @@ class CreateWritersRoomMemories < ActiveRecord::Migration[8.0]
 			t.references :character_profile, null: false, foreign_key: { to_table: :writers_room_character_profiles }
 			t.integer :source_id
 			t.string :source_type
-			t.references :parent_memory, foreign_key: { to_table: :writers_room_memories }
+			t.references :parent_memory, index: false, foreign_key: { to_table: :writers_room_memories }
 			t.text :content, null: false
 			t.json :context, default: {}
 			t.float :clarity, default: 1.0
@@ -22,7 +22,6 @@ class CreateWritersRoomMemories < ActiveRecord::Migration[8.0]
 		end
 
 		add_index :writers_room_memories, :type
-		add_index :writers_room_memories, :character_profile_id
 		add_index :writers_room_memories, :parent_memory_id
 		add_index :writers_room_memories, :memorable
 		add_index :writers_room_memories, :formed_at

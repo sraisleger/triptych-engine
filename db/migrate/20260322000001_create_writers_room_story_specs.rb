@@ -15,8 +15,6 @@ class CreateWritersRoomStorySpecs < ActiveRecord::Migration[8.0]
 
       t.timestamps
     end
-
-    add_index :writers_room_story_specs, :project_id
     add_index :writers_room_story_specs, :status
   end
 end
