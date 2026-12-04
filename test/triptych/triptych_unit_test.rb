@@ -172,3 +172,41 @@ class TestWorkModel < Minitest::Test
     assert_equal "test-song", result
   end
 end
+
+class TestPublishingAdapter < Minitest::Test
+  def test_client_nil_when_blish_unavailable
+    refute Triptych::Adapters::Publishing.respond_to?(:undefined_method_check)
+    unless defined?(::Blish)
+      assert_nil Triptych::Adapters::Publishing.client
+    end
+  end
+
+  def test_client_passes_source_and_does_not_raise
+    # Regression: Blish::Client.new requires source: — the adapter previously
+    # omitted it, raising ArgumentError which the rescue swallowed, so client
+    # was always nil.
+    had_real_blish = Object.const_defined?(:Blish)
+    real_blish = Object.const_get(:Blish) if had_real_blish
+
+    client_class = Class.new do
+      attr_reader :source
+
+      def initialize(source:, namespace: nil)
+        raise ArgumentError, "missing keyword: source" if source.nil?
+
+        @source = source
+      end
+    end
+    fake = Module.new
+    fake.const_set(:Client, client_class)
+    Object.send(:remove_const, :Blish) if had_real_blish
+    Object.const_set(:Blish, fake)
+
+    client = Triptych::Adapters::Publishing.client
+    assert_instance_of client_class, client
+    assert_equal :triptych, client.source
+  ensure
+    Object.send(:remove_const, :Blish)
+    Object.const_set(:Blish, real_blish) if had_real_blish
+  end
+end

@@ -74,44 +74,28 @@ it lets me know that I'm still living
 And life's just a compromise
 Charleen
 
-
 ---
 
-## Suno Liked-Version Style Prompts (backup 2026-10-28, appended 2026-10-28)
+## Suno Liked-Version Style Prompts (regenerated 2026-12-03 from suno-explorer-full-backup-2026-12-01.json)
 
-*From `suno-explorer-full-backup-2026-10-28.json` (3148 clips / 324 liked). Matched via lyric fingerprint + title patterns: **148 generations (72 distinct style prompts; engines unlabeled=6 v4.5=24 v4.5-all=2 v5.5=80 v6=36)** — **11 liked (7 distinct prompts, copied below)**. Title variants are partial; unmatched generations exist under unknown working titles.*
+*Matched by normalized title + duration fingerprint (±3s). Variant numbers correspond to catalog file suffixes where matched.*
 
-### style talking blues rap folk, rock, blues, singer-songwriter 1966 styl… — 3 liked takes
-*diminishing-returns-005 (4:50, 2026-05-07) · diminishing-returns-005 (Edit) (4:53, 2026-06-22) · diminishing-returns-006 (4:22, 2026-05-07)*
-
-> style talking blues rap folk, rock, blues, singer-songwriter 1966 style rapid fire nasal half sung delivery subterranean homesick blues energy brash surrealist folk rap clipped declarative verses slightly unhinged prophet tone Soul, R&B, Gospel gospel soul chorus motown female power vocal righteous enormous contralto sermon delivery motown live rhythm section psychedelic hammond organ 1960s studio reverb fuzz guitar cold war folk paranoia ufo conspiracy vietnam era protest music production philosophical surrealism apocalyptic prophecy highway 61 blonde on blonde subterranean homesick blues, mischievous, dark mood, vocoder
-
-### Indie pychedelic ballad. Fingerpicked acoustic guitar in a slow steady… — 2 liked takes
-*DIMINISHING_RETURNS-011 (4:18, 2026-05-28) · DIMINISHING_RETURNS-011 (4:24, 2026-05-28)*
-
-> Indie pychedelic ballad. Fingerpicked acoustic guitar in a  slow steady pattern with alternating bass notes. Baritone male vocals with a dry, intimate production style. Occasional subtle vocal fry with controlled delivery. The arrangement is minimalist, focusing on the interplay between the rhythmic guitar picking and the vocal melody.3/4 time signature slow big 3 beat waltz, Key of C Major.
-
-### Indie pychedelic-folk ballad. Fingerpicked acoustic guitar in a steady… — 2 liked takes
-*dim_ret2 (5:35, 2026-05-08) · diminishing_returns-9292 (5:39, 2026-05-08)*
-
-> Indie pychedelic-folk ballad. Fingerpicked acoustic guitar in a steady eighth-note pattern with alternating bass notes. Baritone male vocals with a dry, intimate production style. Occasional subtle vocal fry and breathy delivery. The arrangement is minimalist, focusing on the interplay between the rhythmic guitar picking and the vocal melody. 4/4 time signature. 115 BPM. Key of G Major.
-
-### Electric blues-rock with raw, repetitive overdriven guitar riffing, wh… — 1 liked take
-*Diminishing Returns (3:53, 2026-10-09)*
+### variants -1 — Diminishing Returns
+*1 file(s) · durations 233s*
 
 > Electric blues-rock with raw, repetitive overdriven guitar riffing, wheezing bent-note harmonica replies, barrelhouse upright-piano fills, and loose swinging drums; nasal male half-talked drawl, dry and sardonic, just behind the beat; slightly overdriven, unpolished mix; loose, driving shuffle with a loping 6/8 sway.
 
-### Hazy, retro garage-soul, built around a spectral electric piano or har… — 1 liked take
-*dim-C4 (5:19, 2026-07-28)*
+### variants -2 — diminishing returns
+*1 file(s) · durations 342s*
 
-> {C4: brothers} Hazy, retro garage-soul, built around a spectral electric piano or harpsichord-toned keyboard playing a simple, repetitive figure, with a lo-fi, slightly distorted drum groove and a thick, warm bass pulse underneath. Sparse, tremolo-soaked electric guitar accents drift in and out. Lead vocal is a hushed, high, breathy falsetto — dreamy, melancholic, and understated, floating just above the mix rather than driving it, restrained and vulnerable throughout with no shouting or belting.
+> Talking blues folk rock with weak-signal phone grit, 1 kHz distorted megaphone, tape saturation, vinyl crackle, and 1960s studio reverb; powerful low male nasal half-spoken talk-sing, slightly overdriven, clipped verses with soft harmony pads under the chorus; very slow, hazy, loose parade sway with swung ghost notes and a bass-drum thump; trumpet, trombone, and clarinet drifting through smeared Hammond chords, wonky electric bass, and tremolo-fuzz guitar.
 
-### New Orleans second-line funk, very slow and loose with a loping parade… — 1 liked take
-*diminishingreturns (5:25, 2026-10-10)*
+### variants -3 — Outlandish
+*1 file(s) · durations 241s*
 
-> New Orleans second-line funk, very slow and loose with a loping parade-drum thump and swung ghost notes; saturated, smeared tape with fried-phone grit; wonky bass, blurred organ chords, drifting trumpet, trombone, and clarinet over honky-tonk blues accents; low, powerful male vocal with wide dynamic range and clipped declarative phrasing.
+> Trip-hop: saturated baritone guitar, Hammond organ shadows, scratched turntable stabs, dissonant strings, theremin-like whines, abrasive analog synths, restrained brass, mechanical orchestra sample; murky heavily compressed mix with vinyl crackle, tape hiss, lo-fi degradation, abrupt dropouts, menacing sub-rumble and dominant collapsing low end; sluggish mid-tempo lurch with stuttering swing, dragged fills, sudden bass voids and an eight-measure mechanical breakdown; close dry fragile female vocals with thin quavering haunted vibrato, shifting into aggressive rhythm-led talking-blues freestyle phrasing.
 
-### Psychedelic retro-futurist New Orleans second-line funk, lo-fi tape sa… — 1 liked take
-*diminishingreturns (4:43, 2026-10-09)*
+### variants -4 — I'll ask the questions
+*1 file(s) · durations 178s*
 
-> Psychedelic retro-futurist New Orleans second-line funk, lo-fi tape saturation and vinyl crackle under hazy 1960s reverb; very slow, heavy half-time thump with loose parade drums and swung ghost notes; syncopated Motown bass, smeared Hammond, tremolo fuzz guitar, and drifting trumpet, trombone, and clarinet; low powerful male nasal half-sung vocal with weak-signal phone grit and slight vocoder, female contralto gospel-soul chorus.
+> Hot jazz swing revival; powerful full-voice belt doubled on hooks, contrasting warm, nasal-edged mid-range female vocals, sarcastic clipped vaudevillian near-barks and whispered ad-libs between verse lines; trumpet lead over trombone, trilling clarinet, galloping upright bass, brushed and rimshot drums, hot-club guitar, gypsy-jazz and klezmer inflections, Balkan-tinged brass runs; close, slightly distorted 1930s speakeasy horn mics, tight ensemble hits and sudden dynamic stabs; a four-bar drum-only intro gives way to a bass drop into an 8-bit glitch breakdown; breathless manic swing with minor-key turns

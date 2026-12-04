@@ -99,24 +99,23 @@ cuz now i'm ready to go,
 i wont ask no more questions
 just do what i'm told
 
-
 ---
 
-## Suno Liked-Version Style Prompts (backup 2026-10-28, appended 2026-10-28)
+## Suno Liked-Version Style Prompts (regenerated 2026-12-03 from suno-explorer-full-backup-2026-12-01.json)
 
-*From `suno-explorer-full-backup-2026-10-28.json` (3148 clips / 324 liked). Matched via lyric fingerprint + title patterns: **12 generations (11 distinct style prompts; engines v6=12)** — **3 liked (3 distinct prompts, copied below)**. Title variants are partial; unmatched generations exist under unknown working titles.*
+*Matched by normalized title + duration fingerprint (±3s). Variant numbers correspond to catalog file suffixes where matched.*
 
-### Blues-rock with a moody hush-to-swell arc, tremolo guitar swells and g… — 1 liked take
-*Absolution (4:52, 2026-10-08)*
+### variants -1 — Absolution
+*1 file(s) · durations 293s*
 
 > Blues-rock with a moody hush-to-swell arc, tremolo guitar swells and ghostly organ thickening the second half; restrained smoky male falsetto, hushed and breathy in intimate verses, rising but controlled through the bridge; patient half-time rock pulse, brushed drums building to full weight beneath warm softly overdriven electric-guitar bends, deep throbbing bass, and featured lead guitar.
 
-### Blues-rock with a restrained slow blues shuffle, unfolding from sparse… — 1 liked take
-*absolution (4:59, 2026-10-08)*
-
-> Blues-rock with a restrained slow blues shuffle, unfolding from sparse brushed drums into a patient full-kit swell; tremolo-drenched guitar swells and distant, ghostly organ thicken the second half. Restrained smoky male falsetto, hushed and intimate in the verses, breathy and controlled as it rises through the bridge. Warm, softly overdriven electric guitar bending through sparse phrases over deep, throbbing bass.
-
-### Folk, solo acoustic guitar moving from slow, spacious fingerpicked arp… — 1 liked take
-*absolution (4:57, 2026-10-09)*
+### variants -2 — absolution
+*1 file(s) · durations 297s*
 
 > Folk, solo acoustic guitar moving from slow, spacious fingerpicked arpeggios into steady strummed chords and a lightly swaying pulse around 100 BPM after the instrumental middle, then thinning to isolated voice and guitar; male alto with a weathered tone and restrained phrasing; close, warm recording with subtle room resonance.
+
+### variants -3 — Outlandish
+*1 file(s) · durations 284s*
+
+> trip-hop, high-register female vocals shifting from distant breathy yearning to fragile aggressive talking blues, cavernous reverb and vast empty space with tape hiss, analog warble, degraded fidelity, warped pitch drift, slow-building tempo from near-silence into a suffocating bass-heavy swell, deep throbbing sub-bass, sparse skeletal beat, long swelling drones, bowed metallic tones, tremolo-shivering guitar, mechanical orchestra sample, and a rising-falling siren wail

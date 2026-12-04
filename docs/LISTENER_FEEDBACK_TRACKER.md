@@ -1,0 +1,152 @@
+---
+type: tracker
+name: listener-feedback-tracker
+description: Phase-by-phase implementation tracker for LISTENER_FEEDBACK_SPEC.md v0.3 — feedback capture, listening model, divination players, and radio-break reintegration of writers_room/blish/backbeat/subtext
+date: 2026-12-03
+version: triptych 0.1.0 · writers_room 0.6.1 · subtext 1.4.0 · backbeat 0.1.0
+spec: LISTENER_FEEDBACK_SPEC.md (v0.3)
+status: active
+---
+
+# Listener Feedback & Radio Breaks — Tracker
+
+**Spec:** [`LISTENER_FEEDBACK_SPEC.md`](LISTENER_FEEDBACK_SPEC.md) v0.3 · **IDs:** `LFB-###` · **Size:** S / M / L
+
+> **Binding rules:** read the spec's [Boundary rules (anti-drift)](LISTENER_FEEDBACK_SPEC.md#boundary-rules-anti-drift)
+> before starting any B-phase item. If an item seems to need a change to
+> `WritersRoom::*`, `Subtext::*`, `Backbeat::*` or `Blish::*` internals, stop and amend the spec first.
+
+## Contents
+
+- [Baseline](#baseline-verified-2026-12-03)
+- [P0 — Data quality](#p0--data-quality-prerequisite)
+- [B0 — Namespace cleanup](#b0--namespace-cleanup-anytime)
+- [v2 — Feedback capture](#v2--feedback-capture)
+- [v3 — Listening model](#v3--listening-model)
+- [B1 — Hand-made breaks](#b1--hand-made-breaks)
+- [v4 — Divination players & generation](#v4--divination-players--generation)
+- [B2 — Scripted breaks](#b2--scripted-breaks)
+- [B3 — Voicing](#b3--voicing)
+- [B4 — Talk-shorts](#b4--talk-shorts)
+- [B5 — Optional integrations](#b5--optional-integrations)
+- [Decisions log](#decisions-log)
+
+## Dependency order
+
+```
+P0 ─────────────────────────────┐ (gates v4 + B2 lyric context)
+B0 (anytime)                    │
+v2 ──► v3                       ▼
+ └───► B1 ──► B2 ──► B3 ──► B4 ◄── v4
+                     └────► B5
+```
+
+## Baseline (verified 2026-12-03)
+
+- [x] **LFB-000** Namespace test files green: `writers_room_test` (3), `subtext_services_test` (13), `subtext_behavior_engine_test` (8), `subtext_integration_test` (11), `dramatica_engine_test` (13), `directable_test` (18). 66 runs, 0 failures. Run: `bundle exec ruby -Itest -Ilib test/<file>.rb`
+- [x] **LFB-001** (S) Baseline recorded 2026-12-03: all test files green except `test/triptych/v1_feature_test.rb` (26 runs, 23 errors) — **pre-existing on clean tree**, stem-world/env-dependent, not a regression. Green total: 155 runs, 574 assertions, 0 failures across 15 files. Note: `bundle exec rake` is broken in this env (leashed gem binstub shadow) — run files directly: `bundle exec ruby -Itest -Ilib test/<file>.rb`
+
+## P0 — Data-quality prerequisite
+
+Non-blocking for v2/v3/B1; **gates v4 and B2 lyric context.**
+
+- [ ] **LFB-010** (S) Confirm the LIMIT=100 re-run completed (`grep -c "\[complete\]" tmp/batch_logs/reanalyze_new2.log`), then re-run once for stragglers
+- [ ] **LFB-011** (S) Review the suno duration-fingerprint lyric matches for collisions/mislabels (e.g. Suckerpunch-2 ↔ "LADER demo")
+- [ ] **LFB-012** (S) Spot-check gender/prompt-match accuracy on ≥5 tracks after the re-run
+- [ ] **LFB-013** (S) Operator decision: dedup old `public/catalog` audio_profiles rows (**no bulk delete without confirmation**)
+
+## B0 — Namespace cleanup (anytime)
+
+- [x] **LFB-020** (S) Fix `Triptych::Adapters::Publishing.client`: pass `source: :triptych` (it currently always returns nil). Add a unit test
+- [x] **LFB-021** (S) Delete dead `/trip/narrative/drama/*` routes (no controllers exist) — OD-4 decided: delete
+- [x] **LFB-022** (S) Document load topology (spec §Load topology) in `docs/ARCHITECTURE.md`; note the hand-ordered requires in `lib/backbeat.rb` are load-bearing
+- [x] **LFB-023** (S) Note in `docs/ARCHITECTURE.md` that Blish `Client`/`Importer` need host `Book`/`Leaf` models that VAMP does not have (file-drop only)
+
+## v2 — Feedback capture
+
+- [x] **LFB-100** (S) `Triptych::Feedback::Rating < Obj`: `parent_id` → item; `data` `{ rating, lane_id, audio_profile_id, at_seconds, heard_seconds, heard_pct, completed, affect[] }`; validations on rating + affect vocabulary
+- [x] **LFB-101** (S) Affect vocabulary constant (8 entries, spec §v2) in one place, shared by model + UI
+- [x] **LFB-102** (M) `POST/GET /trip/radio/feedback` inline in `lib/triptych/engine.rb` (**not** `config/triptych_routes.rb`); restart server
+- [x] **LFB-103** (M) Radio UI: Reject / Keep / Beloved bakelite buttons + affect dropdown; send `at_seconds` from the player
+- [x] **LFB-104** (S) Implicit signals: completion → weak up, early skip → weak down, recorded as `heard_pct` (weights deferred to data)
+- [x] **LFB-105** (S) Retarget beacon-style telemetry for lanes/items — done by design: the radio player posts timecoded heard data at the meaningful act boundaries (skip/completion/rating/affect) instead of continuous beaconing, because continuous posts would spam the append-only objs log. The stem-world BeaconsController is untouched
+- [x] **LFB-106** (S) Integration tests: rating create/list, affect validation, implicit capture (mind the null_store session workaround)
+- [x] **LFB-107** (S) Cross-lane pooling decided YES: every Rating row carries `audio_profile_id`, so song-level aggregation across lanes is a query concern, not a storage one. Taste profile assembly is v4 work (LFB-403)
+
+## v3 — Listening model
+
+- [ ] **LFB-200** (M) Listen record: one per full channel playthrough (obj under lane, or under the rating stream; decide at build time)
+- [ ] **LFB-201** (M) Auto favorites lane per listener: membership = `fav` ratings, reorderable, playable in radio
+- [ ] **LFB-202** (S) Listener-scope seam in queries (single user now, scope-ready)
+
+## B1 — Hand-made breaks
+
+Depends on v2 (shared radio-player work). **No writers_room usage.**
+
+- [ ] **LFB-300** (S) `Triptych::Radio::SongKey.for(item)`: lyrics slug, variant suffix stripped. Test over **every current item** (OD-1)
+- [ ] **LFB-301** (S) `Triptych::Radio::Break < Obj` per spec §Break model (`frmt` kind, `status`, `parent_id` lane|nil, `content` script, `data` provenance)
+- [ ] **LFB-302** (M) `Triptych::Radio::Schedule.for(lane)`: resolution order channel → shared → none; floating cadence (callsign every 3 items + tune-in, ≤1 break per gap, ≤1 talk-short per listen); settings-tunable. Unit tests
+- [ ] **LFB-303** (M) Radio player consumes the schedule; breaks play between items; dial/static transitions behave the same mid-break
+- [ ] **LFB-304** (M) Minimal break library UI: list, upload audio to `public/`, set kind/song_key/placement/lane, approve/retire
+- [ ] **LFB-305** (S) Feedback on breaks: decide whether Rating applies to Break objs (same model, `parent_id` → break)
+
+## v4 — Divination players & generation
+
+Gated by P0.
+
+- [ ] **LFB-400** (L) Re-point `Divination::TracksetResolver` from the sqlite med db to multiplex catalog + audio_profiles (sibling resolver; keep the old one for the stem world)
+- [ ] **LFB-401** (M) Rewire `Recommend::Dealer` candidates from seams/takes to full tracks
+- [ ] **LFB-402** (M) Tarot player: spreads/readings UI → generated lane → radio playback
+- [ ] **LFB-403** (S) Ratings overlay in generation: favs lock, downs drop, similarity fills
+- [ ] **LFB-404** (M) Hexagram player: casting UI → `hexagram_state` → Dealer (backend: `IChingData`, `HexagramMapping`)
+- [ ] **LFB-405** (M) Astrology/timewave player: UI over `CosmologicalClock#full_reading` → axes → lane
+- [ ] **LFB-406** (S) Dial transition: port the multiplex canonical effect (`engines/prj/multiplex`)
+
+## B2 — Scripted breaks
+
+Depends on B1; lyric context gated by P0.
+
+- [ ] **LFB-500** (S) `Triptych::Radio::ChannelArc.for(lane)`: position → `SCENE_PHASES`; `SectionPhaseMapper` energy tie-break. Unit tests
+- [ ] **LFB-501** (M) `Triptych::Radio::Writers.persona_for(channel)` → WR `Character` + `PersonalityCard` (station `Project` per channel; OD-3)
+- [ ] **LFB-502** (S) `config/prompt_controls/radio_breaks.yml` control pack + presets for dj_intro / dj_outro / callsign / commercial (via `Triptych::Prompts`)
+- [ ] **LFB-503** (M) `Triptych::Radio::BreakWriter`: assembles the spec's generator context, calls `Triptych::LLM` (dev-free default), saves `status: draft` + provenance
+- [ ] **LFB-504** (S) Visible model badge on the generate action (TAP design rule)
+- [ ] **LFB-505** (M) Approval UI: edit script, approve/retire; only `approved` is scheduled
+- [ ] **LFB-506** (S) Repeat-avoidance: include recent channel breaks in context; test with a stub LLM client
+
+## B3 — Voicing
+
+- [ ] **LFB-600** (S) **Decide TTS provider (OD-2)** and record it in the decisions log
+- [ ] **LFB-601** (M) `Triptych::Adapters::Voice` facade (matches `Adapters::*` pattern) → writes audio under `public/`, sets `asset_path` + `duration_sec`
+- [ ] **LFB-602** (S) Persona → voice mapping from `PersonalityCard#voice_profile`
+- [ ] **LFB-603** (S) "Voice" action on approved breaks; re-voice on script edit
+
+## B4 — Talk-shorts
+
+Depends on B3 and v4.
+
+- [ ] **LFB-700** (M) `Radio::Writers.talk_short!(channel, premise)`: WR `Scene` on the station Project, run via `SceneDirector` (+ `SubtextBehaviorEngine`), `TranscriptExporter(:plain)` → Break `content`; store `wr_scene_id`
+- [ ] **LFB-701** (S) Premise sources: `Tarot::StaticStorylines` for tarot channels; song themes otherwise; arc phase midpoint/falling_action
+- [ ] **LFB-702** (M) Multi-voice voicing (per-character segments stitched into one asset)
+- [ ] **LFB-703** (S) Cost ledger: surface the WR scene cost (`_cost_ledger` partial exists) on the break
+
+## B5 — Optional integrations
+
+- [ ] **LFB-800** (S) Blish file-drop publish of approved scripts (one `transcript` book per channel) using the `BlishPublishable` pattern, not `Blish::Client`
+- [ ] **LFB-801** (M) `Backbeat::ItemBridge` sibling (item + audio_profile sections); `EnergyDimension` trend → DJ tone hint. Bounded cache. Never the feedback store
+- [ ] **LFB-802** (S) Optional: hydrate Backbeat `Listener` representation from Rating objs
+
+## Decisions log
+
+| id | decision | status | date |
+|---|---|---|---|
+| D-1 | Subtext is dependency-only; no direct triptych radio integration | decided (spec v0.3) | 2026-12-03 |
+| D-2 | Backbeat left stem-world through B3; optional sibling bridge in B5 | decided (spec v0.3) | 2026-12-03 |
+| D-3 | Blish off critical path; file-drop only (no host Verse models) | decided (spec v0.3) | 2026-12-03 |
+| D-4 | Breaks are `Triptych::Radio::Break` objs anchored by `song_key`, replacing `lane.metadata.breaks` | decided (spec v0.3) | 2026-12-03 |
+| D-5 | Phase vocabulary = `WritersRoom::Scene::SCENE_PHASES` | decided (spec v0.3) | 2026-12-03 |
+| OD-1 | song_key derivation: lyrics slug, variant suffix stripped | decided (operator) | 2026-12-03 |
+| OD-2 | TTS provider: OpenRouter audio now, darkroom API later in VAMP context | decided (operator) | 2026-12-03 |
+| OD-3 | DJ personas: one per channel | decided (operator) | 2026-12-03 |
+| OD-4 | Dead drama routes: delete in B0 | decided (operator) | 2026-12-03 |
+| OD-5 | Cross-lane feedback pooling: YES — aggregate via audio_profile_id at query time | decided at v2 implementation | 2026-12-04 |

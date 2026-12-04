@@ -1,76 +1,91 @@
 ---
 type: handoff
-name: triptych-vamp-handoff
-title: Session Handoff — Triptych engine → VAMP app
-description: Where things stand after catalog rebuild + Suno dashboard, and what to pick up next in the VAMP host app
-date: 2026-11-07
+name: triptych-listener-system-handoff
+description: Session handoff — parallel playlists, tombstone radio, listener-feedback spec, catalog re-analysis in flight, inventory corrections
+date: 2026-12-03
 status: active
-tags: [triptych, vamp, med, handoff, catalog, suno]
-related: [WORK.md, MED_TRACKER.md, SUMMARY.md]
 ---
 
-# Handoff — Triptych engine → VAMP app
+# HANDOFF — Triptych listener system (2026-12-03)
 
-**Read first:** `WORK.md` (architecture spec + open decisions D1/D3/D5/D6/D7) and `MED_TRACKER.md` (MED partition, phases P0–P5, decisions D-MED-1..7, current catalog state §9). This doc is only the delta — where the last session ended and what "next in VAMP" looks like.
+## Read these first
 
-## Current state (2026-11-17)
+1. `docs/LISTENER_FEEDBACK_SPEC.md` (v0.3 active) + `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) — the phased plan: radio → tarot
+   player → hexagram → astrology → dashboard. v0.1 draft preserved alongside with
+   operator inline annotations (>> markers) — those annotations are requirements.
+2. `profilers/audio_profiler/punchlist.md` (in VAMP root) + `docs/AUDIO_PROFILER_TRACKER.md`
+   — the profiler's state and deferred items.
+3. This file.
 
-- **Catalog layout v2:** `data/CATALOG/` is now `ALBUMS/<ALBUM>/<song>/<master> + stems/` — stems live **inside each song folder** (was top-level `STEMS/<song>/`). Three album skeletons exist (`MEANTIME` populated; `BLIND LOVE ATHEIST` + `ENTROPY & ATROPHY` mostly tracklist placeholders). `ALTS/<song>/` holds loose alt mp3s (no stems). `scripts/merge_stems.rb` performs the old→new reorg; reusable per album.
-- **Ingest updated for v2:** `Triptych::Ingest::CatalogIngest` walks `<song>/stems/` per album folder (stems parent to that folder's best-format master, else a stub), keeps the legacy top-level `STEMS/` walker as a no-op-if-absent fallback, skips `stems`-named dirs at song level (a stray `MEANTIME/STEMS/` with loose files had been ingesting as a fake song), and keys the song registry on a normalized slug so `Absolution`/`absolution`/`ALTS` variants unify.
-- **New catalog live:** `media/catalog.db` — 209 entries: 31 songs / 178 stems (grew — user added BLA + more MEANTIME stem packs). Rebuild anytime: `ruby scripts/ingest_catalog.rb --reset` (~6 min). Beat analysis re-run needed after each `--reset` (bpm_source resets to tag/nil): `ruby scripts/analyze_catalog.rb` (~79 files eligible).
-- **(Prior state 2026-11-16):** Suno dashboard + query API at `/trip/suno`; config repointed to engine-local `media/catalog.db` with `legacy_med_db_path` as backfill source; MED moved to VAMP-root `vendor/MED/` (copy-only, no runtime dep); 51 librosa analyses done pre-rebuild.
+## In flight RIGHT NOW
 
-## Prior detail (2026-11-16)
-- **Config repointed:** `Triptych.config.med_db_path` → engine-local `media/catalog.db`; live MED db preserved as `legacy_med_db_path` (selective backfill source later). `sqlite3` is now a declared gemspec dep (was undeclared before — host app was providing it implicitly).
-- **Suno dashboard + query API done:** `GET /trip/suno` checklist (193 liked songs: 24 unlocked, 18 in catalog, 9 stemmed, 169 awaiting unlock), `/trip/suno/playlists`, JSON endpoints (`/suno/clips?song=&liked=1&tag=&q=`, `/suno/songs`, `/suno/genres`, `/suno/diff`), `POST /trip/suno/snapshot` records state for export-to-export diffing.
-- **Beat analysis (P2) DONE:** all 51 eligible files analyzed, 0 errors — 28/28 songs + 25/25 Vocal·Backing·Drums stems now `bpm_source='librosa'` (other stem groups intentionally skipped per upstream design). `bpm`/`time_signature`/`transient_map_path` populated; transient maps in `media/analysis/transient_maps/`. Log: `media/analysis/analyze_run.log`. **Resolver gate cleared.**
-- **MED moved (2026-11-16):** implementation went to **VAMP-root `vendor/MED/`** (was `HQ/STUDIO/MED`), then the two runtime pieces were **extracted into the engine** — `beat_analyzer/` (python sidecar, code only; venv/cache/__pycache__ left in vendor) and `media/med_catalog_reference.db` (frozen 2,576-row legacy catalog, copy of vendor's). `config.rb` defaults now point at both engine-local locations; `VENDOR_MED_ROOT` removed. **`vendor/MED` is no longer a runtime dependency — safe to move to cold storage.** `pull_media_from_cold.rb`/`relink_master_paths.rb` `MED_DB` defaults → the reference db (`TRIPTYCH_LEGACY_MED_DB_PATH` override); pull `DEST_ROOT` now env-overridable (`TRIPTYCH_PULL_DEST_ROOT`, default `media/cold_pull`). Stale duplicates in `.windsurf/scripts/` untouched (gitignored).
+**Catalog re-analysis of the NEW catalog** (`VAMP/public/audio/catalog`, 16 folders)
+launched as background process: `ruby tmp/batch_logs/reanalyze_new_catalog.rb`,
+log at `tmp/batch_logs/reanalyze_new.log`. FORCE full pipeline, ~$2 cost, est. 45-90 min.
+New file_paths mean NEW audio_profiles rows — the old public/catalog rows still exist;
+dedup/cleanup is a decision for the operator (do NOT bulk-delete without confirmation).
+Check completion with `grep -c "OK " tmp/batch_logs/reanalyze_new.log`
+**Complete** 
 
-## Next steps in VAMP (pick up here)
 
-1. ~~**Verify analysis finished**~~ — **DONE** once for catalog-v1; **re-run in progress 2026-11-17** for the v2 rebuild (`analyze_catalog.rb`, 79 eligible files — was needed because `--reset` clears `bpm_source` and stems grew 90→178).
-2. **Re-run MedSync in the host** — REQUIRED again: catalog.db is a fresh generation (new entry ids, new file paths under `ALBUMS/<ALBUM>/<song>/stems/`). `med_sync.rb`'s dual-key parentage (entry id or suno_id) handles the regeneration. Expect ~31 takes + 178 stems; watch `stems_parent_missing` for the stub-parented BLA stems.
-3. ~~**Smoke the resolver**~~ — **DONE.** 28 tracksets resolve (26× 4/4, 2× 6/8, 9 with vocal stems). Re-smoke after MedSync — stem count nearly doubled.
-4. ~~**Mount + browse the dashboard**~~ — **DONE.** `/trip/suno`, `/suno/playlists`, JSON API all 200 in VAMP dev.
-5. **Decide the ~10% backfill rule** — `legacy_med_db_path` → `media/med_catalog_reference.db` (2,576 frozen legacy entries). The user wants top picks only; needs a selection heuristic (suno liked + unlocked + genre gaps — the `/suno` dashboard data is the input).
-6. **Port remaining P2 drivers** — `backfill_time_sig.rb`, `dedup.rb`, `generate_tracksheets.rb` (now in `beat_analyzer/`; `analyze` ported as `analyze_catalog.rb`).
-7. **Run section detection** — `bin/rails triptych:detect_sections` (job: `SectionDetectJob`) fills `triptych_sections` via `detect_sections.py`; 1,538 takes are `segment_status='pending'` (incl. all 28 new takes).
+## What's shipped and working (all committed)
 
-## Gotchas
+- **AudioProfiler** — full pipeline, 60 profiles, all features: semantic v3 (gender/
+  register), delivery analysis, sections/groove UI, radar + catalog map, media player,
+  Ragnar auto-indexing. Suite green (104+ runs).
+- **Parallel playlist arranger** (`/trip/playlists`) — objs-STI lanes/items, drag-drop,
+  exclusivity mode (default on, `exclusive` param), TagColors style-cluster hues,
+  gender stripes. 20 integration/unit tests green.
+- **Tombstone radio** (`/trip/radio`) — multiplex prototype port. bands=lanes,
+  stations=items, verified against 5 real lanes/49 stations.
 
-- **Playlist names aren't in the export** — only clip-embedded `playlist_id`/`playlist_clip_ids` (2 playlists, 96 clips). Full playlist tracking needs a separate Suno playlists export.
-- **`ALBUMS/MEANTIME/STEMS/` leftovers** — 2 loose master files (`100 years on the shore.mp3`, `Are We LARPing__.wav`) still sit in the old stems dir. The ingest skips `stems`-named dirs, so they're harmless, but relocate + remove the dir when convenient.
-- **Song-name case drifts** — album dir `Absolution` vs alts dir `absolution` — normalized-key registry handles it, but `metadata.song` keeps each folder's own casing; downstream SQL on `metadata.song` is case-sensitive.
-- **BLA `Next Move's On You` stems parent to a stub** — folder has stems but no master yet; stub carries `file_path NULL` so MedSync skips the parent row but stems still resolve lineage.
-- **Contrition stems are mp3** (only mp3 stem pack) — re-export to wav when convenient.
-- **Stems analyzed selectively** — only Vocals/Backing_Vocals/Drums groups get librosa passes (per upstream design); other stems inherit section markers from parents.
-- **`vendor/MED/` is copy-only** — at **VAMP root** (not engine-local); ports are rewrites; nothing moves out (D-MED-7).
-- **Non-Rails-safe services:** `Triptych::Suno::Library`, `Suno::Report`, `Ingest::*` use zero ActiveSupport — they run under plain `ruby` (see `scripts/smoke_suno.rb`). Keep it that way.
-- **Suno::Library normalization** lives at `Triptych::Suno::Library.song_slug` — similar to `SunoIndex#normalize` but independent; if matching quality needs tuning, tune both or unify.
+## Critical gotchas (learned the hard way this session)
 
-## New files this session
+- **Engine routes are INLINE in `lib/triptych/engine.rb`** — `config/triptych_routes.rb`
+  is a dead vestigial file. Server restart required for route changes.
+- **Nested-repo layout defeats grep/rg** — `lib/writers_room`, `lib/blish`, `lib/backbeat`,
+  `lib/subtext` are siblings of `lib/triptych/`, NOT inside it. Always `ls` before concluding
+  absence. (This session wrongly declared them absent once — spec corrected.)
+- **writers_room/blish/backbeat/subtext deep-read DONE (2026-12-03)** — roles, verdicts and anti-drift boundary rules are in spec v0.3 §Namespace reintegration.
+  `engines/prj/wr` = August standalone snapshot for reference (its docs/skills/PUNCHLIST);
+  triptych's vendored copy is NEWER — treat triptych as canonical.
+- writers_room JS controllers now copied into host `app/javascript/writers_room/controllers/`
+  — importmap warnings resolved; they're inert until surfaces use them.
+- **ImageBind embedding**: upload endpoint fixed (multipart /v1/files) but live verification
+  hit cold-start timeouts; `embedding_timeout` raised to 600s. Verify once before batch use.
+- Test env sessions use null_store — flash/session-dependent tests need the workaround
+  documented in the tracker.
 
-| File | Role |
-|---|---|
-| `app/services/triptych/ingest/{catalog_db,prober,suno_index,catalog_ingest}.rb` | P1 ingest port (schema, ffprobe, Suno matching, CATALOG walker) |
-| `app/services/triptych/suno/{library,report}.rb` | Export query service + dashboard rollup |
-| `app/controllers/triptych/suno_controller.rb` | Dashboard + JSON API |
-| `app/components/triptych/views/{suno,suno_playlists}.rb` | Phlex views |
-| `scripts/{ingest_catalog,analyze_catalog,smoke_suno}.rb` | Rebuild, analyze, smoke-test runners |
-| `lib/triptych/engine.rb` | Suno routes added (lines ~105-113) |
-| `triptych.gemspec` | `sqlite3 >= 2.0` dep added |
-| `lib/triptych/config.rb` | engine-local paths + `legacy_med_db_path`, `suno_export_path` |
-| `app/services/triptych/ingest/med_sync.rb` | `metadata.song` archetypes, dual-key stem parentage, multitrack flag |
+## Immediate next moves (operator's priority order)
 
-## Key paths
+1. When batch finishes: re-run the script once for stragglers (idempotent), then spot-check
+   gender/prompt-match accuracy on a few tracks.
+2. Lyrics loader fix (stage-direction stripping + prompt-match audit) → final catalog run.
+3. v2 feedback capture per spec: timecoded ratings, affect emoji (1x8 vocabulary in spec),
+   weak implicit signals. Bakelite buttons + endpoints.
+4. Tarot player = refurbishment of existing Divination machinery (TracksetResolver re-pointed
+   at multiplex catalog + audio_profiles — THE core adaptation).
+5. Dial transition effect: port multiplex's canonical implementation more faithfully.
 
-- Catalog DB: `media/catalog.db` (gitignored) · Source: `data/CATALOG/` (ALBUMS/ALTS/STEMS)
-- Suno export: `data/suno-explorer-full-backup-2026-11-06.json` (3,233 clips, 348 liked)
-- Snapshots: `media/suno_snapshots/` · Transient maps: `media/analysis/transient_maps/`
-- Legacy MED db: `media/med_catalog_reference.db` (frozen copy, engine-local) · Python sidecar: `beat_analyzer/` (engine-local, system python3)
+## Multiplex reference
 
-## Remaining phases (from MED_TRACKER §6)
+`engines/prj/multiplex` stays as reference — dial transitions, RadioDashboardPlayer,
+feedbackService.ts semantics (down/up/fav, beloved-locks-rendition) are the v2 blueprint.
 
-- **P2** — analysis: **librosa pass DONE 2026-11-07**; `backfill_time_sig`/`dedup`/`generate_tracksheets` drivers still to port
-- **P4** — VAMP media layer (tiered storage, `catalog://` URIs via `rez`, REST surface) — outline only
-- **P5** — retire MED
+
+## UPDATE 2026-12-03 late: suno-matched lyrics + corrected re-run
+
+- `scripts/extract_suno_lyrics.py` (VAMP root) regenerates `data/lyrics/*.md` from
+  suno-explorer-full-backup-2026-12-01.json. **Duration fingerprinting (±2s) against all
+  377 liked clips matched 66/67 catalog files** — far more reliable than title matching
+  (clip titles are working titles/mashup chains). Lyrics are bracket-cleaned: section
+  markers kept, performance directions stripped (the gender-contamination fix).
+  Per-variant style prompts are attributed to catalog file suffixes.
+- Review before trusting blindly: some duration matches may be collisions or reveal
+  mislabeled files (e.g. Suckerpunch-2 matched a "LADER demo" clip — investigate).
+  `git diff engines/triptych-engine/data/lyrics/` shows exactly what changed.
+- First re-run only profiled 5 files: rake batch LIMIT defaults to 5. Corrected run
+  in flight: tmp/batch_logs/reanalyze_new2.log with LIMIT=100. Monitor:
+  grep -c "\[complete\]" tmp/batch_logs/reanalyze_new2.log
+- The 5 preview tracks (Dusty_Horizon_Serenade etc.) don't exist as liked clips —
+  they're truncated previews; expect no lyrics match for those.

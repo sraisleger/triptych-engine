@@ -55,39 +55,33 @@ maybe i'll have forgotten by then
 maybe I'm just stuck in my head
 (maybe this is all in my head)
 
-
 ---
 
-## Suno Liked-Version Style Prompts (backup 2026-10-28, appended 2026-10-28)
+## Suno Liked-Version Style Prompts (regenerated 2026-12-03 from suno-explorer-full-backup-2026-12-01.json)
 
-*From `suno-explorer-full-backup-2026-10-28.json` (3148 clips / 324 liked). Matched via lyric fingerprint + title patterns: **65 generations (35 distinct style prompts; engines unlabeled=1 v5.5=2 v6=62)** — **6 liked (6 distinct prompts, copied below)**. Title variants are partial; unmatched generations exist under unknown working titles.*
+*Matched by normalized title + duration fingerprint (±3s). Variant numbers correspond to catalog file suffixes where matched.*
 
-### Folk, solo acoustic guitar with fingerpicked arpeggios opening into st… — 1 liked take
-*Blind Love Atheist (4:18, 2026-10-21)*
+### variants -1 — Blind Love Atheist
+*1 file(s) · durations 259s*
 
 > Folk, solo acoustic guitar with fingerpicked arpeggios opening into steady strummed chords; moderate, lightly swaying pulse around 100 BPM. Female vocal with an intimate, weathered alto and restrained phrasing. Begin in a slow, spacious rubato, shift after the instrumental middle into a more consistent, gently driving rhythm, then strip the slow outro back to isolated voice and single guitar; close, warm recording with subtle room resonance.
 
-### Folk, solo acoustic guitar with fingerpicked arpeggios opening into st… — 1 liked take
-*Blind Love Atheist (4:07, 2026-10-07)*
+### variants -2 — Are We LARPing? (S52)
+*1 file(s) · durations 217s*
 
-> Folk, solo acoustic guitar with fingerpicked arpeggios opening into steady strummed chords, easing from spacious rubato into a lightly swaying, gently driving pulse around 100 BPM after the instrumental middle, then thinning to isolated voice and guitar for the slow outro; close warm recording with subtle room resonance; intimate, weathered female alto with restrained phrasing.
+> Dark trip-hop, vinyl crackle and tape hiss with degraded lo-fi saturation and compressed drums; fragile female alto, thin, quavering, haunted vibrato, close-mic and dry; tense dragging mid-tempo groove with lurching swing, stutters, dropouts, and low rumble; buzzing distorted sub-bass, stiff mechanical breakbeat, analog monosynth, muted trumpet stabs, scratched turntable hits, dissonant strings, theremin-like lead, abrasive analog textures.
 
-### Garage-soul with a hushed, breathy high falsetto floating above the mi… — 1 liked take
-*Only In My Head (4:04, 2026-10-01)*
+### variants -3 — Bla
+*1 file(s) · durations 226s*
 
-> Garage-soul with a hushed, breathy high falsetto floating above the mix; repetitive spectral electric-piano and harpsichord-toned keyboard figure, thick warm bass pulse, lo-fi distorted drums, sparse tremolo-soaked guitar accents; hazy, slightly distorted texture; slow, loping backbeat.
+> Desert rock, raw slightly compressed live-room mix with close vocals beneath warm Ampeg fuzz; prominent fuzzed guitar riffs over chugging downtuned electric guitar, thick walking bass, heavy acoustic drums with deep tom accents, tom fills and hard snare cracks; hypnotic pulse; raw high, light male upper-register vocals crooning in legato phrases, restrained megaphone-filtered verses and a touch of slapback echo.
 
-### Garage-soul with a spectral electric piano repeating a spare figure, w… — 1 liked take
-*Blind Love Atheist (3:57, 2026-10-01)*
+### variants -4 — Bla demo
+*1 file(s) · durations 212s*
 
-> Garage-soul with a spectral electric piano repeating a spare figure, warm bass pulse, lo-fi distorted drums, and drifting tremolo guitar accents; hushed, breathy high falsetto floats above an unhurried half-time sway; hazy, slightly distorted mix.
+> Reggae-rock, high light male upper-register vocals in soulful, slightly weary call-and-response with backing voices, doubled hooks; mid-tempo soft-shuffle sway; clean, intimate, sun-faded production with a breezy late-afternoon California feel; warm melodic bass, clean electric guitar with gentle Spanish-style flourishes, relaxed drums, subtle organ, effortless singalong chorus.
 
-### Late-1950s countrypolitan ballad, lush and orchestral, built on a drum… — 1 liked take
-*Only In My Head (3:59, 2026-10-01)*
+### variants -5 — Bla demo
+*1 file(s) · durations 218s*
 
-> {S5: nash} Late-1950s countrypolitan ballad, lush and orchestral, built on a drum shuffle, warm upright bass, and a twangy, understated electric guitar playing simple fills. A string section and soft background vocal "oohs" wrap around the arrangement like velvet, with pedal steel guitar sighing between phrases. Lead vocal is rich, full-throated, and emotionally restrained — aching but composed, riding just behind the beat with a slight vibrato on the held notes. Warm, close, lightly reverbed, like a late-night radio ballad from a smoky supper club.
-
-### Sun-soaked Southern California fusion of reggae and punk, built around… — 1 liked take
-*Only In My Head (Reggae Organ Edition) (3:44, 2026-10-07)*
-
-> {S6} Sun-soaked Southern California fusion of reggae and punk, built around a loose, upstroke-heavy rhythm guitar skenk on the "&'s" and a bouncy, melodic reggae bassline. Horns punctuate the instrumental breaks with bright, punchy ska stabs, while the drums shift fluidly between a laid-back reggae one-drop and a faster punk-influenced backbeat. Loose, talk-sung verses with a laid-back, slacker delivery give way to a gang-vocal, sing-along chorus. Occasional turntable scratches and a hip-hop-inspired sample loop add street-level texture. Breezy, irreverent, effortlessly cool.
+> Reggae-rock, high light female upper-register vocals with a powerful full-voice belt and subtle slapback echo, relaxed mid-tempo shuffle, warm melodic bass, clean electric guitar with gentle Spanish-style flourishes and subtle organ, clean intimate production with an effortless singalong chorus.

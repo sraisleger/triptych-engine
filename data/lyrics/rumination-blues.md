@@ -34,28 +34,29 @@ and these rumination blues
 ready or not, all the good times, are comin to an end
 dont expect things to ever be the same again
 
-[Instrumental — Long Solo Section]
-
-[Extended Version Continues Into "Mood I'm In"]
-
-
 ---
 
-## Suno Liked-Version Style Prompts (backup 2026-10-28, appended 2026-10-28)
+## Suno Liked-Version Style Prompts (regenerated 2026-12-03 from suno-explorer-full-backup-2026-12-01.json)
 
-*From `suno-explorer-full-backup-2026-10-28.json` (3148 clips / 324 liked). Matched via lyric fingerprint + title patterns: **45 generations (25 distinct style prompts; engines v5.5=1 v6=44)** — **3 liked (3 distinct prompts, copied below)**. Title variants are partial; unmatched generations exist under unknown working titles.*
+*Matched by normalized title + duration fingerprint (±3s). Variant numbers correspond to catalog file suffixes where matched.*
 
-### 1960's trip hop tapestry with a slow syncopated reggae guitar and orga… — 1 liked take
-*rumination_blues-001 x moodimin (Mashup) (3:01, 2026-05-16)*
+### variants -1 — Rumination Blues
+*1 file(s) · durations 326s*
 
-> 1960's trip hop tapestry with a slow syncopated reggae guitar  and organ playing on the '&'s, Baritone electric guitar leads with a thin, reedy tone, drenched in spring-style reverb and a subtle fuzzy edge, tracing surf- and spy-inspired motifs over harmonic minor chord voicing and wistful hooks, Thick, lazy walking electric bass lines slide underneath laid-back, heavily swung drums with dusty vinyl crackle, soft off-kilter hi-hats, and occasional four-on-the-floor, The arrangement is sparse, consisting of a drummer, bassist and guitar/vocalist
+> Folk, intimate female alto with a hushed, close-mic opening that rises into a steadier, lightly doubled chorus; solo acoustic guitar shifts from spacious fingerpicked arpeggios to even, percussive strums, with an instrumental passage and a slow return to isolated voice and guitar; dry, warm recording; moderate pulse around 100 BPM.
 
-### Garage-soul with a slow half-time soul pulse, spectral electric piano … — 1 liked take
-*Rumination Blues (2:58, 2026-10-08)*
+### variants -2 — rumination_blues
+*1 file(s) · durations 328s*
 
-> Garage-soul with a slow half-time soul pulse, spectral electric piano repeating a spare figure, thick warm bass, lo-fi slightly distorted drums, and sparse tremolo-soaked guitar drifting through the gaps; hazy lo-fi mix, hushed high breathy female falsetto floating above the groove.
+> Folk, intimate weathered female alto with restrained phrasing; spacious rubato opening, then a lightly swaying, gently driving pulse around 100 BPM after the instrumental middle, slowing to isolated voice and guitar in the outro; close, warm recording with subtle room resonance; solo acoustic guitar moves from fingerpicked arpeggios to steady strummed chords.
 
-### Torch-jazz ballad, extremely slow, with a solo upright piano and brush… — 1 liked take
-*rumination blues (3:12, 2026-10-10)*
+### variants -3 — messinround x cyp321 (Mashup) x Groovy Little Groovin (Mashup)
+*1 file(s) · durations 178s*
 
-> Torch-jazz ballad, extremely slow, with a solo upright piano and brushed drums opening into a dragging second-line cadence; muted trumpet answers in long, held phrases as deep tuba pulses and restrained brass gather beneath it. Dark, close-miked blend with subdued brass and a gradual swell; intimate, breathy female vocal nearly spoken in the verses, rising to aching full belts in the chorus.
+> Talking blues, funky retro-inspired soul with strong rhythm blues influence, Use a full band feel—punchy drums, walking basslines, vintage-style guitar or piano, and occasional brass accents, Groove should feel loose, human, and slightly imperfect, Vocals are bold, expressive, and full of character, Use a smoky tone with sharp phrasing, dynamic swings, and emotional grit, Include slight rasp, playful timing, and moments of attitude or bite, Let the vocal performance feel spontaneous and imperfect rather than polished, Studio Outtake, Production should lean vintage—slightly saturated, with a raw, analog feel, Overall mood is confident, bittersweet, and emotionally direct—equal parts vulnerability and defiance, Constraint line (important):
+> Avoid airy softness, ambient textures, or overly delicate delivery
+
+### variants -5 — vacuum-016f
+*1 file(s) · durations 234s*
+
+> 1950's style tempo trip hop tapestry with a slow reggae guitar playing on the '&'s, Baritone electric guitar leads with a thin, reedy tone, drenched in spring-style reverb and a subtle fuzzy edge, tracing surf- and spy-inspired motifs over harmonic minor chord voicings and wistful hooks, Thick, lazy walking electric bass lines slide underneath laid-back, heavily swung drums with dusty vinyl crackle, soft off-kilter hi-hats, and occasional four-on-the-floor, The arrangement is sparse, consisting of a drummer, bassist and guitar/vocalist

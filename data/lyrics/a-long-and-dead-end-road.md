@@ -57,8 +57,6 @@ Intervening divine
 But I don't need a sign to know we're dying
 On a long and dead end road
 
-[Instrumental Breakdown]
-
 [Bridge]
 Before you caught wind of everything
 I was nothing but a throw around
@@ -81,44 +79,28 @@ Passes me by
 And you're the worst backseat driver ever
 On a long and dead end road.
 
-
 ---
 
-## Suno Liked-Version Style Prompts (backup 2026-10-28, appended 2026-10-28)
+## Suno Liked-Version Style Prompts (regenerated 2026-12-03 from suno-explorer-full-backup-2026-12-01.json)
 
-*From `suno-explorer-full-backup-2026-10-28.json` (3148 clips / 324 liked). Matched via lyric fingerprint + title patterns: **52 generations (27 distinct style prompts; engines unlabeled=2 v6=50)** — **7 liked (7 distinct prompts, copied below)**. Title variants are partial; unmatched generations exist under unknown working titles.*
+*Matched by normalized title + duration fingerprint (±3s). Variant numbers correspond to catalog file suffixes where matched.*
 
-### 1960s soul-jazz, dry up-front mix with loose phrasing behind the beat;… — 1 liked take
-*Backseat Driver (3:48, 2026-10-22)*
+### variants -1 — eury
+*1 file(s) · durations 246s*
 
-> 1960s soul-jazz, dry up-front mix with loose phrasing behind the beat; warm upright bass, brushed drums, punchy staccato horn-section stabs, Rhodes-style electric piano, light finger-picked electric guitar, and girl-group backing-vocal responses; swaying midtempo 4/4; smoky, textured low female alto, sassy conversational storytelling with dry wit and call-and-response vocals.
+> Desert rock with bossa nova contrast; hushed, close-mic male falsetto carries cool, detached verses and rapid-fire talking blues, then turns raw and distorted into doubled, gritty hooks; high-energy, hypnotic guitar riffs drive around 160 BPM, shifting between bossa nova sway and straight rock. Raw, slightly compressed, live-room feel keeps vocals beneath thick, warm fuzz; thick, distorted bass guitar riffing in unison with chugging, downtuned electric guitar, acoustic guitar, and Hammond organ chords over propulsive drums, tom fills, and hard-hitting snare cracks; swirling guitar phaser marks transitions, a bass-led breakdown settles into a bossa nova vamp, and the outro returns to the riffs.
 
-### 1960s soul-jazz, laid-back 80–100 BPM shuffle; smoky, textured female … — 1 liked take
-*A Long and Dead End Road (3:46, 2026-10-22)*
+### variants -2 — 161.5s Recording (May 1 @ 7:32 PM)
+*1 file(s) · durations 232s*
 
-> 1960s soul-jazz, laid-back 80–100 BPM shuffle; smoky, textured female low alto moving from conversational, behind-the-beat phrasing into powerful full-voice belts, with doubled hooks; warm upright bass, brushed drums, punchy staccato horn-section lead, Rhodes-style electric piano, light finger-picked electric guitar, and girl-group backing-vocal call-and-response; loose phrasing over a tight, dry rhythm section.
+> 1950's style tempo trip hop tapestry with a slow reggae guitar playing on the '&'s . Baritone electric guitar leads with a thin, reedy tone, drenched in spring-style reverb and a subtle fuzzy edge, tracing surf- and spy-inspired motifs over harmonic minor chord voicings and wistful hooks, Thick, lazy walking electric bass lines slide underneath laid-back, heavily swung drums with dusty vinyl crackle, soft off-kilter hi-hats, and occasional four-on-the-floor.  The arrangement is sparse, consisting of a drummer, bassist and guitar/vocalist.  The tempo is approximately 105 BPM in 4/4 time, performed in the key of G Major.
 
-### Garage-soul built on a spectral electric piano repeating a spare figur… — 1 liked take
-*Backseat Driver (3:49, 2026-10-22)*
-
-> Garage-soul built on a spectral electric piano repeating a spare figure, thick warm bass pulse, lo-fi slightly distorted drums, and sparse tremolo-soaked guitar accents. Hushed, breathy high male falsetto in restrained call-and-response with backing voices, hooks doubled. Slow, loping backbeat; hazy, lo-fi production with slight distortion.
-
-### Hot jazz swing revival, vintage 1930s speakeasy production with close,… — 1 liked take
-*long_and_dead_end_road3 (3:52, 2026-10-22)*
-
-> Hot jazz swing revival, vintage 1930s speakeasy production with close, slightly distorted horn mics, tight ensemble hits and sudden dynamic stabs; clarinet trills lead trumpet and trombone riffs over galloping upright bass, brushed/rimshot drums and hot-club guitar, with gypsy-jazz, klezmer and Balkan-tinged turns; breathless, manic swing; high, light-register female vocal, dry and upfront, rhythmically clipped and sardonic, trading call-and-response with backing voices.
-
-### Neo-psychedelic downtempo trip hop with South American bossa nova, haz… — 1 liked take
-*long_and_dead_end_road3 (3:47, 2026-10-22)*
+### variants -3 — long_and_dead_end_road3
+*1 file(s) · durations 228s*
 
 > Neo-psychedelic downtempo trip hop with South American bossa nova, hazy lo-fi texture, cinematic width, subtle tape saturation and vinyl static in a warm vintage acoustic space. Slow, deliberate surdo-like kick and thick upright bass pulse, accented on beats one and three with quiet sixteenth-note pickups; strict two-bar bossa clave played only with cross-stick rim-click and a short warm plate reverb. Smoky male alto with jazz-club phrasing, a 1 kHz phone-speaker treatment, stacked hook harmonies and gang-vocal shouts. Baritone electric guitar leads over nylon-string guitar, acoustic kit and percussion.
 
-### New Orleans second-line funk, loose parade drums with swung ghost note… — 1 liked take
-*Dead End Road (4:03, 2026-10-22)*
+### variants -4 — Backseat Driver
+*1 file(s) · durations 229s*
 
-> New Orleans second-line funk, loose parade drums with swung ghost notes and bass-drum thump, drifting trumpet, trombone and clarinet over smeared organ chords and wonky bass; saturated 1960s tape, rainy weak-signal phone grit; powerful low female vocal with slight vocoder, call-and-response backing voices and layered octave doubles; very slow, hazy, stoned parade sway.
-
-### Sun-faded spaghetti-western folk-pop with vintage Italian orchestral w… — 1 liked take
-*Long and Dead End Road (4:05, 2026-10-22)*
-
-> {s14:Rome3} Sun-faded spaghetti-western folk-pop with vintage Italian orchestral warmth — gently strummed acoustic and twangy reverbed electric guitar, soft brushed drums, and lush, softly swelling strings recorded with warm analog tape character. Vocal delivery is airy, plainspoken, and intimate, close-mic'd with unhurried phrasing that feels conversational rather than performative. Harpsichord or celesta twinkles drift beneath the arrangement, subtle choir textures add distant warmth. Melancholic but tender mood, mid-tempo pastoral sway, wide sun-bleached stereo space evoking rustic countryside and old film reels. Understated dynamics building into a gently swelling string-laden close. Wistful, quietly cinematic.
+> Garage-soul built on a spectral electric piano repeating a spare figure, thick warm bass pulse, lo-fi slightly distorted drums, and sparse tremolo-soaked guitar accents. Hushed, breathy high male falsetto in restrained call-and-response with backing voices, hooks doubled. Slow, loping backbeat; hazy, lo-fi production with slight distortion.

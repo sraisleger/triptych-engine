@@ -225,10 +225,17 @@ module Triptych
 
       def render_lane_card(item)
         snap = item.snapshot
+        # Live profiler truth wins; the frozen snapshot is fallback only.
+        live = item.live_profile
+        sem = live ? live.semantic_data.to_h : {}
+        ac = live ? live.acoustic_data.to_h : {}
+        genres = sem["primary_genres"].presence || snap["genres"]
+        moods = sem["moods"].presence || snap["moods"]
+        gender = sem.dig("vocal_profile", "gender").presence || snap["vocal_gender"]
         tag_style = Triptych::TagColors.card_style(
-          genres: snap["genres"], moods: snap["moods"], vocabulary: @vocabulary
+          genres: genres, moods: moods, vocabulary: @vocabulary
         )
-        div(class: "card lane-card#{gender_class(snap['vocal_gender'])}", draggable: "true",
+        div(class: "card lane-card#{gender_class(gender)}", draggable: "true",
             style: tag_style,
             data_action: "dragstart->playlist-arranger#laneDragStart",
             data_item_id: item.id,
@@ -243,7 +250,7 @@ module Triptych
             div(class: "card-id") do
               div(class: "card-title") { snap["title"].to_s }
               div(class: "card-sub") do
-                "#{(snap['bpm'].to_f).round} bpm · #{snap['key'].to_s.sub(' minor', 'm').sub(' major', '')} · #{fmt_duration(snap['duration_sec'].to_f)}"
+                "#{(ac.dig('rhythm', 'bpm') || ac['bpm'] || snap['bpm']).to_f.round} bpm · #{(ac['key'] || snap['key']).to_s.sub(' minor', 'm').sub(' major', '')} · #{fmt_duration(snap['duration_sec'].to_f)}"
               end
             end
             button(class: "remove-btn", type: "button", title: "remove",

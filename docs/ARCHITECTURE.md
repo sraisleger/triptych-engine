@@ -155,9 +155,18 @@ A `Cut` includes `Triptych::BlishPublishable` → writes `edl.md` + `manifest.md
 
 - **Dual route files** — Triptych routes live inline in `lib/triptych/engine.rb`; `config/triptych_routes.rb` is a shadow file no loader references. `config/routes.rb` is the WritersRoom engine's route set.
 - **Coupling** — `Divination::Dealer` → `WritersRoom` (punchlist P2-2); `SessionBridge` → `Musicwall::Wall` association is optional.
-- **Blish host dependency** — `Blish::Client` calls `Book`/`Leaf`/`Page`/`Section`/`Picture` and `leaf_search_index`, which are VAMP host models, not this gem's.
+- **Blish host dependency** — `Blish::Client` calls `Book`/`Leaf`/`Page`/`Section`/`Picture` and `leaf_search_index`, which are VAMP host models, not this gem's. **Confirmed absent in VAMP (2026-12-03):** no `Book`/`Leaf`/`Page`/`Section`/`Picture` models exist in the host app, so `Blish::Client` book/leaf operations and `Blish::Importer` raise NameError in practice. Only the file-drop half of the pipeline works here (write `ports/import/<slug>/manifest.md` + a `Blish::Publication` row), which is what `Triptych::BlishPublishable` does. Do not build on `Blish::Client` until a host Verse exists.
 - **Splice pump ordering** — `Splice::Scheduler` enqueues `SegmentPumpJob` with `target[:segment]` (a segment index on the *new* take); the pump then renders `session.current_take`, so ordering is correct but the argument means "pump from this sequence onward."
 - **Stale docs** — `docs/` predates Backbeat wiring and enum changes (e.g. `Seam::RELATIONS`, `GRADES`, `BRIDGE_STRATEGIES`). This document treats code as truth.
+
+### Load topology of the vendored namespaces (verified 2026-12-03)
+
+The sibling namespaces `lib/writers_room`, `lib/blish`, `lib/backbeat`, `lib/subtext` load through a deliberately non-standard topology. **The hand-ordered `require_relative` chains are load-bearing — do not reorder or Zeitwerk-ify them** (they were tuned against autoloader conflicts in TAP-003/TAP-006):
+
+1. `lib/triptych/engine.rb` requires `lib/subtext.rb` at file scope. Its `triptych.autoload_ignore` initializer tells the **Rails** autoloader to ignore `lib/{subtext,backbeat,blish}` (they manage themselves). `config.after_initialize` requires `lib/backbeat.rb` — this ordering matters because Backbeat hand-requires a *subset* of Subtext files in dependency order. An initializer registers Blish source `:triptych`.
+2. `lib/writers_room.rb` boots its own Zeitwerk loader (`Zeitwerk::Loader.for_gem`) that ignores the sibling namespaces plus `llm_kit`/`directable` (both load via explicit requires because they define top-level/non-matching constants: `LLMKit`, `WR`). It then requires `subtext` and `blish` directly, and `WritersRoom::Engine` registers Blish source `:writers_room` and calls `Subtext.boot!` in an initializer.
+3. `Triptych::Narrative = ::WritersRoom` (`lib/triptych/narrative.rb`) is an alias, not a copy — there is exactly one writers_room implementation. WritersRoom's controllers/views/models live in *this gem's* `app/` tree and are served through Triptych::Engine's inline routes at `/trip/narrative` (the `namespace :drama` routes were removed 2026-12-03 — they had no controllers; Dramatica remains reachable via code/tests).
+4. `Subtext::TickBus` wraps `LocalBus` in-process pub/sub; clocks (`SystemClock`, `PhaseClock`, Backbeat's `MusicalClock`) register in `Subtext::Clocks::ClockRegistry` and publish ticks that dimensions/representations subscribe to. No external broker.
 
 ## Doc index
 

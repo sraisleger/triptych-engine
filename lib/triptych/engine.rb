@@ -109,6 +109,8 @@ module Triptych
       patch  "playlists/items/:id/move", to: "playlists#move_item",    as: :move_playlist_item
       delete "playlists/items/:id",      to: "playlists#destroy_item", as: :playlist_item
       get    "radio",                    to: "radio#show",             as: :radio
+      get    "radio/feedback",           to: "radio_feedback#index",   as: :radio_feedback
+      post   "radio/feedback",           to: "radio_feedback#create"
 
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings
@@ -211,28 +213,6 @@ module Triptych
           get  "sessions/:scene_id",       action: :session, as: :session
           post "sessions/:scene_id/start", action: :start,   as: :start_session
           post "sessions/:scene_id/stop",  action: :stop,    as: :stop_session
-        end
-
-        namespace :drama do
-          root to: "storyforms#index"
-          resources :storyforms do
-            member do
-              get :summary
-              post :generate
-              post :illustrate
-            end
-            collection do
-              get :wizard
-              post :create_from_wizard
-            end
-          end
-          resources :elements, only: %i[index show]
-          resources :characters, only: %i[index show new create]
-          namespace :integration do
-            post :tarot
-            post :i_ching
-            post :translate
-          end
         end
       end
     end

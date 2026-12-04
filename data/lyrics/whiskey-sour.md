@@ -54,32 +54,29 @@ Thought you were stronger than that but your weakness couldn't be denied
 And how long did you covet it before you took a bite
 Hope it was worth it.
 
-[Ends Abruptly]
-
-
 ---
 
-## Suno Liked-Version Style Prompts (backup 2026-10-28, appended 2026-10-28)
+## Suno Liked-Version Style Prompts (regenerated 2026-12-03 from suno-explorer-full-backup-2026-12-01.json)
 
-*From `suno-explorer-full-backup-2026-10-28.json` (3148 clips / 324 liked). Matched via lyric fingerprint + title patterns: **79 generations (32 distinct style prompts; engines unlabeled=1 v5.5=66 v6=12)** — **11 liked (8 distinct prompts, copied below)**. Title variants are partial; unmatched generations exist under unknown working titles.*
+*Matched by normalized title + duration fingerprint (±3s). Variant numbers correspond to catalog file suffixes where matched.*
 
-### Generate a Sultry, cinematic noir atmosphere: minor-key unease, smoke-… — 2 liked takes
-*whiskey_sour-01 (3:44, 2026-08-06) · whiskey_sour-01 (3:54, 2026-08-06)*
-
-> Generate a Sultry, cinematic noir atmosphere: minor-key unease, smoke-room intimacy, perpetual unresolved tension over downtempo groove, filmic and brooding song at 75-90 BPM, laid-back half-time groove with syncopated snare placement, boom-bap-influenced drum feel, deep pocket. The harmonic foundation is 2-4 chord minor ostinato loop using minor triads, power 5ths, and sus2/sus4 colorations; harmony functions as atmosphere not progression — establish this as a repeating ostinato loop that serves as the song's identity. Tension is created through Tension created by chromatic neighbor motion: half-step displacement to non-diatonic chords that destabilize the tonic before returning, creating perpetual unease, and resolution occurs via Resolution via pedal-tone arrival: bass settles on a sustained root note, harmony dissolves into drone, tension dissipates through stasis — never use functional V-I cadential closure. The bass is the Bass serves as rhythmic and ostinato identity: repeating
-
-### Retro 1960s soul-jazz, built on a warm upright bass, brushed drums, an… — 2 liked takes
-*Whiskey Sour (3:48, 2026-09-21) · Whiskey Sour (3:53, 2026-09-21)*
+### variants -1 — Whiskey Sour
+*1 file(s) · durations 228s*
 
 > {C1: winehouse} Retro 1960s soul-jazz, built on a warm upright bass, brushed drums, and a punchy horn section stabbing in tight, staccato hits between vocal lines. Rhodes-style electric piano and a li
 
-### Retro 1960s soul-jazz, built on a warm upright bass, brushed drums, an… — 2 liked takes
-*Whiskey Sour (3:53, 2026-07-29) · whiskey_sour-C1 (3:47, 2026-07-29)*
+### variants -2 — Chromatic Spyglass Reverie x Chromatic Spyglass Reverie (Mashup)
+*1 file(s) · durations 258s*
 
-> {C1: winehouse} Retro 1960s soul-jazz, built on a warm upright bass, brushed drums, and a punchy horn section stabbing in tight, staccato hits between vocal lines. Rhodes-style electric piano and a light finger-picked electric guitar fill the spaces. Girl-group-style backing vocals ("ooh," "ah") answer the lead in call-and-response. Lead vocal is smoky, sassy, and conversational — a low, textured alto with a knowing, slightly world-weary drawl, phrasing loose and behind the beat, more spoken-sung storytelling than belting, with dry wit in the delivery rather than power.
+> Slow-evolving ambient trip-hop soundscape with a narrative, three-part arc inspired by a tragic ghost tale, The opening drifts in on a single airy sustained chord in a Hungarian minor palette, wrapped in gentle analog tape warmth, faint hiss, and distant room tone, Sparse nylon-string guitar phrases appear like fragments of memory, with long pauses, soft finger noise, and subtle pitch wobble, gradually darkening the harmony and introducing a low, uneasy shimmer, The middle blooms into a cinematic ambient section built around layered wordless choir pads, blurred and distant, with tremolo-touched baritone-style electric guitar tones hovering at the edges, Subtle orchestral swells and bowed textures rise and fall like breaths, while a soft trip-hop groove on acoustic drums and rounded resonant sub bass moves slowly underneath, Rhodes- and Wurlitzer-style electric piano chords add harmonic depth and gentle crunch, pulsing in sync with a restrained, heartbeat-like tempo
 
-### Laid-back groove-oriented rock blending reggae rhythms, punk energy, b… — 1 liked take
-*whiskey_sour-01 (4:26, 2026-06-20)*
+### variants -3 — whiskey_sour-06
+*1 file(s) · durations 285s*
+
+> modern psychedelic rock, stoned bass ostinato, tight kick snare pocket, rimshot backbeat, rotary speaker organ, fuzz guitar stabs, phaser intro wash, tape delay outro fade, analog saturation, spring reverb, cinematic atmosphere, A baritone electric guitar takes the lead, drenched in heavy spring-style reverb and a subtle fuzzy edge, evoking spy movie and surf rock themes with harmonic minor chord voicings and wistful melodic hooks, Thick, walking electric bass lines move lazily under laid-back broken-beat drums with dusty vinyl textures and soft, off-kilter hi-hats, A warm Hammond organ bubbles and swirls throughout with rich rotary speaker motion, filling the stereo field with shimmering pads and echoing chord stabs,  vocals should be have character and utilize playfull timing and be a bit imperfect/unpolished, the song gradually building toward a moody mariachi spaghetti‑western theme in the transitions, featuring tremolo-picked guitar lines and dramatic chord swells
+
+### variants -4 — whiskey_sour-01
+*1 file(s) · durations 267s*
 
 > Laid-back groove-oriented rock blending reggae rhythms, punk energy, blues influences, and acoustic textures, Songs should feel spontaneous and lived-in, as if performed by musicians unconcerned with perfection, let it breathe. 
 > Vocals are conversational, charismatic, and slightly rough around the edges, talking blues, Delivery should feel natural and effortless rather than technically impressive, 
@@ -92,29 +89,8 @@ Hope it was worth it.
 > 
 > Formula: Authenticity + Groove - Precision
 
-### Mid-tempo retro-inspired soul with strong jazz and blues influence, Us… — 1 liked take
-*whiskey_sour-04 (4:08, 2026-06-20)*
+### variants -5 — whiskey_sour-04
+*1 file(s) · durations 249s*
 
 > Mid-tempo retro-inspired soul with strong jazz and blues influence, Use a full band feel—punchy drums, walking bass lines, vintage-style guitar or piano, and occasional brass accents, Groove should feel loose, human, and slightly imperfect, Vocals are bold, expressive, and full of character, Use a smoky tone with sharp phrasing,  dynamic control, and emotional grit, Include slight rasp, playful timing, and moments of attitude or bite, Let the vocal performance feel spontaneous and imperfect rather than practiced and polished.  Production should lean vintage—slightly saturated, tube compression, tape saturation, with a raw, analog feel, Overall mood is confrontational, bittersweet, and emotionally direct—equal parts vulnerability and defiance, Constraint line (important):
 > Avoid airy softness, ambient textures, forced energy, screaming, or overly delicate, stay cool, in the middle with dynamic range and flow
-
-### Neo-psychedelic downtempo trip hop tapestry with a slow, brazilian bos… — 1 liked take
-*whiskey_sour-02 (4:18, 2026-06-20)*
-
-> Neo-psychedelic downtempo trip hop tapestry with a slow,  brazilian bossa nova that coalesced into a deliberate pulse, blending hazy lo-fi textures with cinematic scope, Baritone electric guitar leads in. Generate an authentic, traditional Bossa Nova rhythm section. Female alto voice with a smokey jazz-club vibe interesting phrasing and emotive 
-> 
-> Instrumentation: Acoustic upright bass and a stripped-down acoustic drum kit played with brushes. 
-> 
-> Rhythm Mechanics: The kick drum and bass must hold a constant, heartbeat-like surdo pulse heavily emphasizing beats 1 and 3, with a quiet 16th-note pickup before each beat. The snare must play a strict 2-bar Bossa Nova clave pattern using exclusively a rim-click (cross-stick), never a full snare hit. 
-> 
-> Aim for a warm, vintage acoustic space. Apply subtle tape saturation to glue the rhythm section together, a touch of vinyl static for texture, and a very short, warm plate reverb on the rim-click to sit it in the mix without muddying the low end.
-
-### Piedmont acoustic blues, relaxed two-beat pulse, ringing resonant 12-s… — 1 liked take
-*Whiskey Sour (4:02, 2026-10-22)*
-
-> Piedmont acoustic blues, relaxed two-beat pulse, ringing resonant 12-string with syncopated ragtime thumb-bass picking and subtle slide, acoustic trap kit and standup bass, warm mid-range male lead hushed and close-mic with raw female call-and-response, direct-to-wax 78 RPM shellac hiss, warm tape saturation and dry-room space.
-
-### modern psychedelic rock, stoned bass ostinato, tight kick snare pocket… — 1 liked take
-*whiskey_sour-06 (4:44, 2026-06-20)*
-
-> modern psychedelic rock, stoned bass ostinato, tight kick snare pocket, rimshot backbeat, rotary speaker organ, fuzz guitar stabs, phaser intro wash, tape delay outro fade, analog saturation, spring reverb, cinematic atmosphere, A baritone electric guitar takes the lead, drenched in heavy spring-style reverb and a subtle fuzzy edge, evoking spy movie and surf rock themes with harmonic minor chord voicings and wistful melodic hooks, Thick, walking electric bass lines move lazily under laid-back broken-beat drums with dusty vinyl textures and soft, off-kilter hi-hats, A warm Hammond organ bubbles and swirls throughout with rich rotary speaker motion, filling the stereo field with shimmering pads and echoing chord stabs,  vocals should be have character and utilize playfull timing and be a bit imperfect/unpolished, the song gradually building toward a moody mariachi spaghetti‑western theme in the transitions, featuring tremolo-picked guitar lines and dramatic chord swells

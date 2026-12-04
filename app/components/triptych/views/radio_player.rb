@@ -33,7 +33,9 @@ module Triptych
           end
           body do
             div(class: "radio-page", data_controller: "radio-player",
-                data_radio_player_payload_value: payload_json) do
+                data_radio_player_payload_value: payload_json,
+                data_radio_player_token_value: @token,
+                data_radio_player_affects_value: affects_json) do
               audio(data_radio_player_target: "audio", preload: "metadata")
 
               # ---------- cabinet ----------
@@ -93,6 +95,26 @@ module Triptych
                          data_action: "radio-player#next") { "▸▸" }
                 end
 
+                # feedback keys — Reject / Keep / Beloved + affect tags
+                div(class: "fb-caption") { "— Listener's Keys —" }
+                div(class: "fb-row") do
+                  button(type: "button", class: "fb-key fb-reject", title: "Reject",
+                         data_radio_player_target: "rejectBtn",
+                         data_action: "radio-player#rateDown") { "Reject" }
+                  button(type: "button", class: "fb-key fb-keep", title: "Keep",
+                         data_radio_player_target: "keepBtn",
+                         data_action: "radio-player#rateUp") { "Keep" }
+                  button(type: "button", class: "fb-key fb-beloved", title: "Beloved",
+                         data_radio_player_target: "belovedBtn",
+                         data_action: "radio-player#rateFav") { "Beloved" }
+                  button(type: "button", class: "fb-key fb-affect-toggle", title: "How it hits you",
+                         data_radio_player_target: "affectToggle",
+                         data_action: "radio-player#toggleAffectPanel") { "Feeling" }
+                end
+                div(class: "fb-affect-panel", style: "display:none",
+                    data_radio_player_target: "affectPanel")
+                div(class: "fb-state", data_radio_player_target: "fbState") { " " }
+
                 # volume
                 div(class: "vol-row") do
                   button(type: "button", class: "mute", data_radio_player_target: "muteBtn",
@@ -142,6 +164,13 @@ module Triptych
               }
             end
           }
+        end
+        ERB::Util.json_escape(data.to_json)
+      end
+
+      def affects_json
+        data = Triptych::Feedback::Rating::AFFECTS.map do |key, pres|
+          { key: key, emoji: pres[:emoji], label: pres[:label] }
         end
         ERB::Util.json_escape(data.to_json)
       end
@@ -252,6 +281,57 @@ module Triptych
           }
           .tbtn.wide { width: 72px; }
           .tbtn:active { transform: translateY(2px); }
+
+          /* ---------- listener's keys (feedback) ---------- */
+          .fb-caption {
+            font-family: 'Cinzel', serif; text-align: center; font-size: 9px;
+            letter-spacing: 0.3em; text-transform: uppercase; color: #8f6f31;
+            padding: 12px 0 4px;
+          }
+          .fb-row { display: flex; justify-content: center; gap: 10px; padding: 4px 20px 0; }
+          .fb-key {
+            height: 38px; min-width: 64px; padding: 0 12px; border-radius: 19px;
+            cursor: pointer; font-family: 'Cinzel', serif; font-size: 10px;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            border: 1px solid #2a1a0c; color: #d8c090;
+            background:
+              radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255,220,170,0.14), transparent 60%),
+              linear-gradient(180deg, #3a2314 0%, #241207 55%, #120a04 100%);
+            box-shadow: 0 3px 0 #0a0603, 0 5px 8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,225,170,0.18), inset 0 -3px 6px rgba(0,0,0,0.5);
+            transition: all 0.12s;
+          }
+          .fb-key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a0603, inset 0 2px 6px rgba(0,0,0,0.7); }
+          .fb-key.active {
+            color: #ffe9b0; border-color: #c9a24b;
+            background:
+              radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255,220,150,0.28), transparent 60%),
+              linear-gradient(180deg, #5a3a1c, #33200e);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 0 14px rgba(242,190,90,0.45);
+            transform: translateY(2px);
+          }
+          .fb-reject.active { color: #e8a090; border-color: #a05038; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 0 14px rgba(200,80,50,0.4); }
+          .fb-beloved.active { color: #ffdca8; border-color: #d8a24b; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 0 18px rgba(255,190,90,0.6); }
+          .fb-affect-panel {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+            padding: 10px 30px 0;
+          }
+          .fb-affect-chip {
+            display: flex; align-items: center; gap: 4px;
+            padding: 4px 8px; border-radius: 12px; cursor: pointer;
+            font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #b8a37c;
+            border: 1px solid #4a3a28;
+            background: linear-gradient(180deg, #2a1c10, #150d06);
+            box-shadow: inset 0 1px 0 rgba(255,225,170,0.10);
+          }
+          .fb-affect-chip.active {
+            color: #ffe9b0; border-color: #c9a24b;
+            background: linear-gradient(180deg, #4a3018, #241708);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 0 0 8px rgba(242,190,90,0.3);
+          }
+          .fb-state {
+            text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+            color: #8f6f31; padding: 6px 20px 0; min-height: 14px; font-style: italic;
+          }
 
           /* ---------- volume ---------- */
           .vol-row { display: flex; align-items: center; gap: 12px; padding: 12px 24px 8px; }

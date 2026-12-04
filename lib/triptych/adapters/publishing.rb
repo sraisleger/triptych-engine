@@ -10,10 +10,10 @@ module Triptych
         defined?(::Blish)
       end
 
-      def client
+      def client(source: :triptych)
         return nil unless available?
 
-        ::Blish::Client.new
+        ::Blish::Client.new(source: source)
       rescue StandardError
         nil
       end
