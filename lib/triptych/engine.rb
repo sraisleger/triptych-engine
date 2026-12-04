@@ -112,6 +112,10 @@ module Triptych
       get    "radio/feedback",           to: "radio_feedback#index",   as: :radio_feedback
       post   "radio/feedback",           to: "radio_feedback#create"
       post   "radio/listens",            to: "radio_feedback#create_listen"
+      get    "radio/breaks",             to: "radio_breaks#index",     as: :radio_breaks
+      post   "radio/breaks",             to: "radio_breaks#create"
+      patch  "radio/breaks/:id",         to: "radio_breaks#update",    as: :radio_break
+      delete "radio/breaks/:id",         to: "radio_breaks#destroy"
 
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings

@@ -83,12 +83,12 @@ Non-blocking for v2/v3/B1; **gates v4 and B2 lyric context.**
 
 Depends on v2 (shared radio-player work). **No writers_room usage.**
 
-- [ ] **LFB-300** (S) `Triptych::Radio::SongKey.for(item)`: lyrics slug, variant suffix stripped. Test over **every current item** (OD-1)
-- [ ] **LFB-301** (S) `Triptych::Radio::Break < Obj` per spec §Break model (`frmt` kind, `status`, `parent_id` lane|nil, `content` script, `data` provenance)
-- [ ] **LFB-302** (M) `Triptych::Radio::Schedule.for(lane)`: resolution order channel → shared → none; floating cadence (callsign every 3 items + tune-in, ≤1 break per gap, ≤1 talk-short per listen); settings-tunable. Unit tests
-- [ ] **LFB-303** (M) Radio player consumes the schedule; breaks play between items; dial/static transitions behave the same mid-break
-- [ ] **LFB-304** (M) Minimal break library UI: list, upload audio to `public/`, set kind/song_key/placement/lane, approve/retire
-- [ ] **LFB-305** (S) Feedback on breaks: decide whether Rating applies to Break objs (same model, `parent_id` → break)
+- [x] **LFB-300** (S) `Triptych::Radio::SongKey.for(item)`: lyrics slug, variant suffix stripped, apostrophes folded pre-parameterize. Validated 2026-12-04 over every current item: all 12 songs resolve to `data/lyrics/<key>.md` (previews excepted — truncated non-songs)
+- [x] **LFB-301** (S) `Triptych::Radio::Break < Obj` per spec §Break model (`frmt` kind, `status`, `parent_id` lane|nil, `content` script, `data` provenance)
+- [x] **LFB-302** (M) `Triptych::Radio::Schedule.for(lane)`: resolution order channel → shared → none; floating cadence (callsign every 3 items + tune-in, ≤1 break per gap, ≤1 talk-short per listen); settings-tunable. Unit tests
+- [x] **LFB-303** (M) Radio player consumes the schedule; breaks play between items; dial/static transitions behave the same mid-break
+- [x] **LFB-304** (M) Minimal break library UI: list, upload audio to `public/`, set kind/song_key/placement/lane, approve/retire
+- [x] **LFB-305** (S) Feedback on breaks — decided DEFERRED to B2+: break-skip semantics need design and no break inventory exists yet. Player disables the keys during breaks. Revisit once breaks air
 
 ## v4 — Divination players & generation
 
@@ -150,3 +150,4 @@ Depends on B3 and v4.
 | OD-3 | DJ personas: one per channel | decided (operator) | 2026-12-03 |
 | OD-4 | Dead drama routes: delete in B0 | decided (operator) | 2026-12-03 |
 | OD-5 | Cross-lane feedback pooling: YES — aggregate via audio_profile_id at query time | decided at v2 implementation | 2026-12-04 |
+| D-6 | Break feedback deferred to B2+ (no inventory yet; keys disabled during breaks) | decided at B1 | 2026-12-04 |

@@ -14,9 +14,10 @@ module Triptych
     #   renditions     = profiler variants — DEFERRED to feedback spec v2
     #   feedback keys  = DEFERRED to listener-feedback spec (see docs)
     class RadioPlayer < Triptych::ApplicationComponent
-      def initialize(lanes:, token:)
+      def initialize(lanes:, token:, schedules: {})
         @lanes = lanes
         @token = token
+        @schedules = schedules
       end
 
       def view_template
@@ -152,20 +153,32 @@ module Triptych
           {
             id: lane.id,
             name: lane.name,
-            items: lane.items.map do |item|
-              {
-                id: item.id,
-                title: item.snapshot["title"],
-                url: item.stream_url,
-                duration: item.snapshot["duration"],
-                bpm: item.snapshot["bpm"],
-                key: item.snapshot["key"],
-                genres: item.snapshot["genres"]
-              }
-            end
+            items: slots_for(lane)
           }
         end
         ERB::Util.json_escape(data.to_json)
+      end
+
+      # The broadcast schedule (items + approved breaks) when available;
+      # bare items otherwise. Breaks carry kind="break" + break_kind so the
+      # player can render and skip feedback keys for them.
+      def slots_for(lane)
+        schedule = @schedules[lane.id]
+        slots = schedule.presence || Triptych::Radio::Schedule.for(lane)
+        slots.map do |slot|
+          {
+            id: slot[:id],
+            title: slot[:title],
+            url: slot[:stream_url],
+            duration: slot[:duration_sec] || slot[:duration],
+            bpm: slot[:bpm],
+            key: slot[:key],
+            genres: slot[:genres],
+            kind: slot[:kind],
+            break_kind: slot[:break_kind],
+            song_key: slot[:song_key]
+          }
+        end
       end
 
       def affects_json
