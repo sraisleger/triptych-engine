@@ -51,7 +51,6 @@ module Triptych
 
         profile = character.profile || character.create_profile!
         card = ::WritersRoom::PersonalityCard.create!(
-          account: character.project.account,
           template: false,
           name: "#{character.name} voice",
           voice_profile: {

@@ -10,7 +10,7 @@ module WritersRoom
 		validates :name, presence: true
 
 		# Status values: draft, running, paused, stopped, completed, failed
-		enum status: { draft: 'draft', running: 'running', paused: 'paused', stopped: 'stopped', completed: 'completed', failed: 'failed' }
+		enum :status, { draft: 'draft', running: 'running', paused: 'paused', stopped: 'stopped', completed: 'completed', failed: 'failed' }
 
 		scope :recent, -> { order(created_at: :desc) }
 		scope :by_status, ->(status) { where(status: status) }

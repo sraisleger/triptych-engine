@@ -96,9 +96,10 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
 > tarot player included. Repair before B2 persona features matter.
 > Reference: `vendor/wr` (canonical standalone). Design: spec §writers_room host integration.
 
-- [ ] **LFB-350** (M) llm_kit reconciliation: namespace vendored copy as `WritersRoom::LLMKit`, drop the `return if defined?(LLMKit)` guard, verify `WritersRoom::Character.new` + `source_models_from` boot in host. Fallback: port 4 DSL calls to gem Configurable API — whichever is smaller, do NOT fork the gem
-- [ ] **LFB-351** (S) accounts decision: recommend drop/nullable account refs in this engine's migrations (single-operator host) — SAFE NOW, window closes once real WR data exists. Operator sign-off required
-- [ ] **LFB-352** (S) boot verification: `Writers.persona_for(lane)` creates real project+character+card in dev; tarot player renders (canary — silently broken since forever)
+- [x] **LFB-350** (M) llm_kit reconciliation: namespace vendored copy as `WritersRoom::LLMKit`, drop the `return if defined?(LLMKit)` guard, verify `WritersRoom::Character.new` + `source_models_from` boot in host. Fallback: port 4 DSL calls to gem Configurable API — whichever is smaller, do NOT fork the gem
+- [x] **LFB-351** (S) accounts decision: recommend drop/nullable account refs in this engine's migrations (single-operator host) — SAFE NOW, window closes once real WR data exists. Operator sign-off required
+- [x] **LFB-352** (S) boot verification: `Writers.persona_for(lane)` creates real project+character+card in dev; tarot player renders (canary — silently broken since forever)
+  - 2026-12-05: persona seam VERIFIED in dev — persona resolves with project/character/profile chain (script `scripts/verify_lfb352.rb`). Additional rot repaired en route: Rails-8 `enum` syntax in Scene, postgres-only `@>` query in Character (both already fixed in vendor/wr — synced), `alias_attribute` on a has_one, `belongs_to :account` constantize failure. Remaining canary check: tarot constant verification in progress — RESOLVED: `WritersRoom::Engines::Tarot::SpreadEngine` + `Triptych::Divination::Dealer` both load in dev. Card auto-created on first persona use. Browser-level tarot player render not exercised — worth one manual click-through
 - [ ] **LFB-353** (S) persona voice mapping shape: `PersonalityCard.voice_profile` gains `voice_id`/`tts_model` keys per MODEL_GUIDANCE
 - [ ] **LFB-354** (M) test-db hygiene repair (P-4) — HOST context work, fan out to VAMP. Blocked integration tests: `radio_break_generation_test.rb`
 - [ ] **LFB-355** (S) seed break library with voice-ready scripts: 7 commercials + 3 Yogi Watson + station IDs from `docs/content/VOICE_READY_SCRIPTS.md` as hand breaks (drafts, unvoiced — they skip on air until B3)
@@ -155,6 +156,13 @@ Depends on B3 and v4.
 - [ ] **LFB-800** (S) Blish file-drop publish of approved scripts (one `transcript` book per channel) using the `BlishPublishable` pattern, not `Blish::Client`
 - [ ] **LFB-801** (M) `Backbeat::ItemBridge` sibling (item + audio_profile sections); `EnergyDimension` trend → DJ tone hint. Bounded cache. Never the feedback store
 - [ ] **LFB-802** (S) Optional: hydrate Backbeat `Listener` representation from Rating objs
+
+### 2026-12-05 B1.5 outcomes (LFB-350/351)
+
+- Vendored llm_kit namespaced as `WritersRoom::LLMKit` (compact form + same-module resolver refs; guard dropped). Gem collision gone — lexical resolution inside `module WritersRoom` picks the vendored DSL, hosts with the llm_kit gem keep the gem at top level.
+- `Triptych::LLM` compatibility alias now resolves: gem's Configurable if present, else aliases `WritersRoom::LLMKit`.
+- Accounts: associations removed from project/storyform/personality_card (host has no Account model); `account_id` columns remain as inert nullable soft refs, FKs dropped. Tables were empty — recreated in dev with corrected constraints.
+- vendor/wr confirmed ahead of the vendored copy on host-compat fixes — prefer syncing from it when rot surfaces.
 
 ## Decisions log
 

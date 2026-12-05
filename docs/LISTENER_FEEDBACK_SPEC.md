@@ -510,7 +510,7 @@ progress per HANDOFF: suno duration-fingerprint lyrics + LIMIT=100 re-run.)
 - **OD-1 song_key derivation — DECIDED.** Lyrics slug from title minus variant
   suffix (`Suckerpunch-2` → `suckerpunch`). Verify with a test over every
   current item at B1.
-- **OD-2 TTS provider — DECIDED, amendment proposed.** OpenRouter audio for now. Tie into the
+- **OD-2 TTS provider — DECIDED, amendment CONFIRMED 2026-12-05.** OpenRouter audio through the whole dev phase (free fish-audio/heygen tiers per the OpenRouter TTS collection); Replicate (`speech-2.8-hd` cloning, `inworld/realtime-tts-2`) as the production upgrade behind the same Voicer interface. Dev script default: `nvidia/nemotron-3-ultra-550b-a55b:free` (operator pick). Tie into the
   darkroom API later under the VAMP app context (where darkroom is available).
   Hand-voiced assets keep B1–B2 unblocked.
 - **OD-3 DJ personas — DECIDED.** One DJ persona per channel; it reinforces

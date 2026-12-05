@@ -4,7 +4,16 @@ require "json"
 require_relative "../writers_room/llm_kit"
 
 # Compatibility alias for callers written against `include LLMKit::Configurable`.
-LLMKit::Configurable = LLMKit unless defined?(LLMKit::Configurable)
+# Resolution order (LFB-350): the llm_kit gem's own Configurable when bundled;
+# otherwise the vendored writers_room concern (now WritersRoom::LLMKit).
+unless defined?(LLMKit::Configurable)
+  if defined?(LLMKit)
+    LLMKit::Configurable = LLMKit
+  elsif defined?(WritersRoom::LLMKit)
+    WritersRoom::LLMKit::Configurable = WritersRoom::LLMKit
+    LLMKit = WritersRoom::LLMKit # legacy callers referencing the bare constant
+  end
+end
 
 module Triptych
   # Unified LLM resolution, chat completion, structured JSON parsing, and

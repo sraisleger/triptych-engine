@@ -1,6 +1,7 @@
 module WritersRoom
 	class Storyform < ApplicationRecord
-		belongs_to :account, optional: true
+		# belongs_to :account removed (LFB-351) — host has no Account model;
+		# account_id column is an inert soft reference.
 		has_many :projects, dependent: :nullify
 
 		validates :name, presence: true

@@ -5,7 +5,9 @@ module WritersRoom
     belongs_to :project
     has_one :profile, class_name: 'CharacterProfile', dependent: :destroy
     has_one :personality_card, through: :profile
-    alias_attribute :character_profile, :profile
+    # `profile` is a has_one association, not a column — alias_attribute
+    # raises on modern Rails. (LFB-352 repair)
+    alias_method :character_profile, :profile
     has_one :subtext_state, dependent: :destroy
 
     # Auto-create profile after character creation
@@ -183,7 +185,9 @@ module WritersRoom
   end
 
   def scene_history
-    Scene.where(project: project).where("character_ids @> ?", "[#{id}]").order(:created_at)
+    Scene.where(project: project).order(:created_at).select do |scene|
+      Array(scene.character_ids).map(&:to_i).include?(id)
+    end
   end
 
   private

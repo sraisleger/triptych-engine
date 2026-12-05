@@ -1,4 +1,5 @@
-# LLMKit::PresetResolver - Model presets and groupings
+module WritersRoom; end # outer shell for compact namespacing (LFB-350)
+# PresetResolver - Model presets and groupings
 #
 # Resolves preset names to groups of models based on:
 # - Price tiers (luxury, high_end, mid_tier, low_cost, cheap, free)
@@ -6,13 +7,13 @@
 # - Modalities (text, image, audio, video)
 #
 # Usage:
-#   LLMKit::PresetResolver.resolve(:luxury_model)
+#   PresetResolver.resolve(:luxury_model)
 #   # => ["anthropic/claude-4.1-opus", "openai/gpt-5.0"]
 #
-#   LLMKit::PresetResolver.resolve(:cheap_model)
+#   PresetResolver.resolve(:cheap_model)
 #   # => ["anthropic/claude-4.5-haiku", "google/gemini-2.0-flash-exp"]
 
-module LLMKit
+module WritersRoom::LLMKit
 	class PresetResolver
 		# Price tier thresholds (cost per million tokens)
 		PRICE_TIERS = {

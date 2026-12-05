@@ -1,6 +1,7 @@
 module WritersRoom
 	class PersonalityCard < ApplicationRecord
-		belongs_to :account, optional: true
+		# belongs_to :account removed (LFB-351) — host has no Account model;
+		# account_id column is an inert soft reference.
 		has_many :character_profiles, class_name: 'WritersRoom::CharacterProfile'
 		has_many :characters, through: :character_profiles
 		
@@ -24,7 +25,7 @@ module WritersRoom
 		def instantiate_for_character(character)
 			clone = self.dup
 			clone.template = false
-			clone.account = character.project.account
+			clone.account_id = nil # no Account model in host (LFB-351)
 			clone.name = "#{name} (#{character.name})"
 			clone.save!
 			clone

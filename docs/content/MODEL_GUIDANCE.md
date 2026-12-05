@@ -4,12 +4,14 @@ name: model-guidance
 description: Verified LLM (OpenRouter) and TTS (Replicate) model routing for radio content generation — dev vs production tiers
 date: 2026-12-05
 version: 1.0 verified-live
-status: verified
+status: verified — dev-first routing operator-confirmed
 ---
 
 # Model Guidance — Script Generation & Voicing
 
-Recommendations from the Gemini conversation's final section, **verified against the live OpenRouter Models API and Replicate search on 2026-12-05**. All model IDs below exist and prices are live. This supersedes OD-2's "OpenRouter audio for now" — the transcript research plus verification shows the OpenRouter scripts + Replicate TTS split is the right architecture; darkroom/VAMP tie-in remains the eventual destination.
+Recommendations from the Gemini conversation's final section, **verified against the live OpenRouter Models API, the OpenRouter TTS collection, and Replicate search on 2026-12-05**. All model IDs below exist; prices are live where listed.
+
+**Operator directive (2026-12-05): during development use low-cost / free models as much as possible.** `nvidia/nemotron-3-ultra-550b-a55b:free` is the favored dev script model. TTS during development stays on OpenRouter's free/low-cost audio models — one API key, one client, no second provider integration until production quality matters. Replicate remains the production upgrade path; darkroom/VAMP tie-in is the eventual destination.
 
 ## Contents
 1. [Script generation (OpenRouter)](#1-script-generation-openrouter)
@@ -37,30 +39,38 @@ The pipeline splits into **high-volume satire/interstitials** (Local Focus, comm
 **Routing tips:**
 - Pass `provider: { sort: "price" }` in OpenRouter request payloads during dev — routes to cheapest endpoint automatically.
 - `Triptych::LLM` currently defaults to `nvidia/nemotron-3.5-super-vl:free` (dev-free, exists). Keep free-tier for unit/dev smoke paths; use the tiers above for real content generation. `dev_free_only?` already gates dev/test — generation of airable content should use explicit models, not the free default.
-- Free-tier options that exist today: `baidu/ernie-5.5-flash-preview:free`, `recursive/flint-v1.1:free`, `nvidia/nemotron-3.5-lightning:free`.
+- **Dev-default script model (operator pick): `nvidia/nemotron-3-ultra-550b-a55b:free`** — verified live. Large enough for genuine persona color, free for unlimited iteration. Use for all development generation including Local Focus, commercials, Yogi Watson drafts.
+- Other free-tier options that exist today: `baidu/ernie-5.5-flash-preview:free`, `recursive/flint-v1.1:free`, `nvidia/nemotron-3.5-lightning:free`.
 
-## 2. Voice synthesis (Replicate)
+## 2. Voice synthesis — OpenRouter first (dev), Replicate for production
 
-Pauses, sighs, whispers, and overlapping conversational realism make or break the illusion — flat TTS ruins it. Verified model IDs and run counts (popularity proxy):
+**Dev routing decision (operator-confirmed 2026-12-05):** OpenRouter's audio endpoint (`POST /api/v1/audio/speech`) serves the whole development phase — one API key, and `SavvyOpenrouter` already exposes it (`client.audio.speech(...)`, gem v0.4.1 `resources/audio.rb`). No Replicate integration needed until production voicing.
 
-| Tier | Replicate model | Verified | Best fit |
+From the [OpenRouter TTS collection](https://openrouter.ai/collections/text-to-speech-models) (usage-ranked, verified 2026-12-05):
+
+| Tier | Model | Notes | Best fit |
 |---|---|---|---|
-| **Dev / proof-of-concept** | `minimax/speech-2.8-turbo` | 2.35M runs | fast, 300+ preset voices, emotion controls, zero-shot cloning — prototyping full episodes, rotating one-off Local Focus hosts |
-| Dev fallback | `minimax/speech-2.6-turbo` | 1.4M runs | older but battle-tested |
-| **Production — expressive/directed** | `inworld/realtime-tts-2` | 124k runs | inline natural-language acting cues (`[whisper]`, `[sigh]`, `[barely holding back rage]`) — **best for Yogi Watson and Quiet Between Us**; scriptwriter embeds stage directions directly |
-| Production alt | `elevenlabs/v3` | 210k runs | same inline-cue capability, different voice character |
-| **Production — studio fidelity** | `minimax/speech-2.8-hd` + voice cloning | 516k runs | locking recurring house voices: Dr. Julian Mercer, Juniper, Dr. Juan Gonzalez, Thomas Hunter, Yogi Watson — clone once, reuse forever |
-| **Multi-speaker one-shot** | `google/gemini-3.8-flash-tts` | 47k runs | two-person conversation in a single pass with natural listener reactions — Garden Talk banter without stitching dozens of clips |
+| **Dev — free** | `fish-audio/s3-pro:free` | free tier | default dev voicing for everything |
+| Dev — free | `fish-audio/s2.1-pro-free:free` | free tier | fallback/variety |
+| Dev — free | `heygen/heygen-voice-1-turbo:free` | free tier | third option for voice variety |
+| **Dev — low cost** | `hexgrad/kokoro-82m` | tiny open model, cheapest paid | bulk iteration if free tiers rate-limit |
+| Dev — low cost | `google/gemini-3.8-flash-lite-tts` | lite variant of the multi-speaker model | cheap multi-speaker tests (Garden Talk) |
+| **Interesting mid** | `fish-audio/drama-3` | theatrical delivery model — promising for Yogi Watson / radio drama | non-free but purpose-fit; evaluate in late dev |
+| **Production** | `google/gemini-3.8-flash-tts` | multi-speaker one-shot conversations with natural listener reactions | Garden Talk, Bardo and Beyond two-hander |
+| Production | `elevenlabs/eleven-v3` | inline acting cues (`[whisper]`, `[sigh]`) — same capability as Replicate's `elevenlabs/v3` | Yogi Watson, Quiet Between Us |
+
+**Production upgrade path (Replicate, unchanged from transcript research):** `minimax/speech-2.8-hd` + voice cloning for locked house voices (Dr. Mercer, Juniper, Yogi Watson, Dr. Gonzalez, Thomas Hunter); `inworld/realtime-tts-2` for directed acting. Defer until scripts are finalized — no reason to integrate a second provider during development.
 
 ## 3. Recommended pairings
 
-- **Dev & bulk satire:** `deepseek/deepseek-v4.1-flash-1017` + `minimax/speech-2.8-turbo` — 20 Local Focus intros, 6 sponsor spots, and a chatroom transcript for pennies.
-- **Flagship emotional:** `anthropic/claude-opus-5.5` + `inworld/realtime-tts-2` (or `minimax/speech-2.8-hd` with cloned house voices) — only once a handwritten Quiet Between Us backstory is finalized.
+- **Dev everything:** `nvidia/nemotron-3-ultra-550b-a55b:free` + `fish-audio/s3-pro:free` — zero-cost iteration on the entire pipeline: scripts, voicing, FFmpeg stitching, player behavior.
+- **Dev quality check / mid:** `z-ai/glm-5.3-flash` or `claude-haiku-5.5` + `fish-audio/drama-3` — occasional paid passes to sanity-check what production will feel like.
+- **Flagship emotional:** `anthropic/claude-opus-5.5` + `elevenlabs/eleven-v3` (OpenRouter) or `inworld/realtime-tts-2` (Replicate) — only once a handwritten Quiet Between Us backstory is finalized.
 
 ## 4. Integration notes for triptych
 
 - **Script generation already exists:** `Triptych::Radio::BreakWriter` uses `Triptych::LLM` (OpenRouter via SavvyOpenrouter). Tier routing = pass `model:` explicitly per break kind: `dj_intro`/`commercial` → dev/mid tier; `talk_short` (Yogi/Quiet-Between-Us-flavored) → opus tier.
-- **TTS is the new piece (B3):** a `Triptych::Radio::Voicer` service hitting Replicate, storing audio at `public/audio/breaks/`, wiring `asset_path` on the Break obj — the player already handles everything downstream. Voice-per-persona mapping belongs in the persona's data (`voice_id`, `tts_model`) once writers_room personas are live (.5 phase).
+- **TTS is the new piece (B3):** a `Triptych::Radio::Voicer` service hitting **OpenRouter `client.audio.speech`** in dev (Replicate behind the same interface later), storing audio at `public/audio/breaks/`, wiring `asset_path` on the Break obj — the player already handles everything downstream. Voice-per-persona mapping belongs in the persona's data (`voice_id`, `tts_model`) once writers_room personas are live (.5 phase).
 - **Multi-voice scripts:** *The Quiet Between Us* and *Garden Talk* are 2–3 speaker. Gemini's integration tip: have the script agent return a JSON manifest of speaker→voice-ID mappings alongside the script, so the voicer can stitch stems and crossfade the song intro at Beat 5 automatically. That manifest shape should be designed in B3, not improvised per-script.
 - **Cost tracking:** the host `inferences` table already logs model/cost/latency polymorphically — point rows at break objs rather than building parallel bookkeeping (see SCHEMA_INVENTORY §7.5).
-- **OD-2 amendment needed:** original decision was "OpenRouter audio for TTS for now." OpenRouter does expose audio endpoints, but the verified Replicate TTS ecosystem (inline acting cues especially) is materially better for this use case. Recommend: **scripts via OpenRouter, voicing via Replicate, darkroom/VAMP tie-in later** — update OD-2 in the spec decisions log when the operator confirms.
+- **OD-2 amendment CONFIRMED by operator (2026-12-05)** with a dev-first refinement: voicing goes through **OpenRouter audio** (free fish-audio/heygen tiers) during development; Replicate (`minimax/speech-2.8-hd` cloning, `inworld/realtime-tts-2`) is the production upgrade path behind the same Voicer interface; darkroom/VAMP tie-in later. One provider integration covers the entire dev phase.

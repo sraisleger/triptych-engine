@@ -1,16 +1,17 @@
-# LLMKit::ModelResolver - Fuzzy model name resolution
+module WritersRoom; end # outer shell for compact namespacing (LFB-350)
+# ModelResolver - Fuzzy model name resolution
 #
 # Resolves friendly model references like :claude_45_sonnet to actual
 # provider/model strings like "anthropic/claude-4.5-sonnet"
 #
 # Usage:
-#   LLMKit::ModelResolver.resolve(:claude_45_sonnet)
+#   ModelResolver.resolve(:claude_45_sonnet)
 #   # => "anthropic/claude-4.5-sonnet"
 #
-#   LLMKit::ModelResolver.resolve(:gpt_41)
+#   ModelResolver.resolve(:gpt_41)
 #   # => "openai/gpt-4.1"
 
-module LLMKit
+module WritersRoom::LLMKit
   class ModelResolver
     # Common model aliases and their actual names
     ALIASES = {

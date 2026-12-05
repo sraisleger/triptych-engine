@@ -1,3 +1,4 @@
+module WritersRoom; end # outer shell for compact namespacing (LFB-350)
 # LLMKit - Flexible LLM model resolution and configuration
 #
 # Provides fuzzy model search, price tier filtering, and easy model selection
@@ -15,12 +16,10 @@
 #   bot = MyAIBot.new
 #   bot.resolve_llm(:primary) # => "anthropic/claude-4.5-sonnet"
 
-return if defined?(LLMKit)
-
 require_relative "llm_kit/services/model_resolver"
 require_relative "llm_kit/services/preset_resolver"
 
-module LLMKit
+module WritersRoom::LLMKit
 	extend ActiveSupport::Concern
 
 	included do
@@ -128,12 +127,12 @@ module LLMKit
 
 		# If preset is configured, use it
 		if _llm_preset && models.empty?
-			models = LLMKit::PresetResolver.resolve(_llm_preset)
+			models = PresetResolver.resolve(_llm_preset)
 		end
 
 		# Try to resolve each model in order
 		models.each do |model_ref|
-			resolved = LLMKit::ModelResolver.resolve(model_ref, source: _model_source)
+			resolved = ModelResolver.resolve(model_ref, source: _model_source)
 			return resolved if resolved
 		end
 

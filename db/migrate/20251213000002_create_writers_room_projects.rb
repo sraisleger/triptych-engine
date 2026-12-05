@@ -1,7 +1,7 @@
 class CreateWritersRoomProjects < ActiveRecord::Migration[8.0]
 	def change
 		create_table :writers_room_projects do |t|
-			t.references :account, null: false, foreign_key: true
+			t.references :account, null: true, foreign_key: false # soft id — host has no accounts table (LFB-351)
 			t.references :storyform, foreign_key: { to_table: :writers_room_storyforms }
 			t.string :name, null: false
 			t.text :description

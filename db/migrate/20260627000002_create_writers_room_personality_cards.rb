@@ -1,7 +1,7 @@
 class CreateWritersRoomPersonalityCards < ActiveRecord::Migration[8.0]
 	def change
 		create_table :writers_room_personality_cards do |t|
-			t.references :account, foreign_key: true
+			t.references :account, null: true, foreign_key: false # soft id — host has no accounts table (LFB-351)
 			t.string :name, null: false
 			t.string :archetype
 			t.boolean :template, default: false
