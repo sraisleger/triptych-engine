@@ -49,7 +49,7 @@ module Triptych
       def ensure_personality_card(character)
         return if character.personality_card.present?
 
-        profile = character.profile || character.create_profile!
+        profile = ::WritersRoom::CharacterProfile.find_or_create_by!(character: character)
         card = ::WritersRoom::PersonalityCard.create!(
           template: false,
           name: "#{character.name} voice",

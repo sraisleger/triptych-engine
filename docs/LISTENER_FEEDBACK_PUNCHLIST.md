@@ -33,7 +33,7 @@ Chain of discoveries while wiring B2:
 
 **Needs:** operator decision — either invest in repairing WR-in-host (tarot player comes back to life too), or defer personas and let B2 run persona-less for now.
 
-## P-4: host test-env migration hygiene (pre-existing)
-Dev primary `schema_migrations` has gaps (e.g. audio_profiles versions missing despite the table existing and being in heavy use), so `db:test:prepare`/`db:prepare` cannot build a clean test database — 27 "pending" migrations then fail on already-existing tables. Integration tests ran green earlier today only because the test sqlite file already existed from a prior era. After the WR migration work, the test primary got purged and now can't rebuild. **Needs:** operator decision on reconstructing test DB hygiene (likely `db:schema:load` baseline + manual version stamping). B2 generation integration test (`test/integration/triptych/radio_break_generation_test.rb`) is written but can't run until then.
+## P-4: host test-env migration hygiene — RESOLVED 2026-12-05
+Dev primary `schema_migrations` had gaps, and the test primary could not rebuild. Resolution: dev already had all 52 migration versions stamped; the test rebuild exposed and removed the duplicate `20260627000006_create_blish_publications.rb` migration in `db/migrate_triptych` (canonical copy remains in `db/migrate`), then `bin/rails db:environment:set RAILS_ENV=test` repaired metadata and schema load stamped all 52 versions in test. Verification: `bin/rails test test/integration/triptych` — 45 runs, 229 assertions, 0 failures. Diagnostic helper: `scripts/check_lfb354_hygiene.rb` (read-only).
 
 ## P-1 (still open): engines/musicwall missing — symlinked to .prj copy as workaround

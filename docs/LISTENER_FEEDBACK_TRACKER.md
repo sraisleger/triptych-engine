@@ -103,7 +103,7 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
   - 2026-12-05 LFB-355: 13 breaks seeded in dev (7 commercials + 3 Yogi Watson + 3 Local Focus) via `scripts/seed_voice_ready_breaks.rb` — drafts, unvoiced, skip on air until B3. Vendored llm_kit last-resort default updated to operator-preferred `nvidia/nemotron-3-ultra-550b-a55b:free`
   - 2026-12-05: persona seam VERIFIED in dev — persona resolves with project/character/profile chain (script `scripts/verify_lfb352.rb`). Additional rot repaired en route: Rails-8 `enum` syntax in Scene, postgres-only `@>` query in Character (both already fixed in vendor/wr — synced), `alias_attribute` on a has_one, `belongs_to :account` constantize failure. Remaining canary check: tarot constant verification in progress — RESOLVED: `WritersRoom::Engines::Tarot::SpreadEngine` + `Triptych::Divination::Dealer` both load in dev. Card auto-created on first persona use. Browser-level tarot player render not exercised — worth one manual click-through
 - [x] **LFB-353** (S) persona voice mapping shape: `PersonalityCard.voice_profile` gains `voice_id`/`tts_model` keys per MODEL_GUIDANCE
-- [ ] **LFB-354** (M) test-db hygiene repair (P-4) — HOST context work, fan out to VAMP. Blocked integration tests: `radio_break_generation_test.rb`
+- [x] **LFB-354** (M) test-db hygiene repair (P-4) — HOST context work, fan out to VAMP. Repaired 2026-12-05: duplicate `20260627000006` migration removed from `db/migrate_triptych` (canonical copy remains in `db/migrate`), test environment metadata set, test primary schema-loaded with all 52 migration versions stamped. `radio_break_generation_test.rb` green; full host triptych integration suite green (45 runs, 229 assertions)
 - [x] **LFB-355** (S) seed break library with voice-ready scripts: 7 commercials + 3 Yogi Watson + station IDs from `docs/content/VOICE_READY_SCRIPTS.md` as hand breaks (drafts, unvoiced — they skip on air until B3)
 
 ## Content layer (spec v0.4 — informational, no build items)
@@ -165,6 +165,7 @@ Depends on B3 and v4.
 - `Triptych::LLM` compatibility alias now resolves: gem's Configurable if present, else aliases `WritersRoom::LLMKit`.
 - Accounts: associations removed from project/storyform/personality_card (host has no Account model); `account_id` columns remain as inert nullable soft refs, FKs dropped. Tables were empty — recreated in dev with corrected constraints.
 - vendor/wr confirmed ahead of the vendored copy on host-compat fixes — prefer syncing from it when rot surfaces.
+- 2026-12-05 LFB-354 follow-on: the first clean test boot exposed a persona-creation association-cache bug — `after_create :create_default_profile` leaves `character.profile` cached nil, so the seam must query `WritersRoom::CharacterProfile` directly. Fixed; generation integration test now proves project+character+profile+card creation and persona reuse in the host test env.
 
 ## Decisions log
 

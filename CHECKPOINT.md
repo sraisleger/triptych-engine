@@ -39,6 +39,15 @@ then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
   `voice_id` slot for B3.
 - **LFB-355** — 13 voice-ready breaks seeded in dev (7 sponsor commercials,
   3 Yogi Watson talk-shorts, 3 Local Focus lead-ins) — drafts, unvoiced.
+- **LFB-354** — host test-db hygiene repaired in VAMP: duplicate blish
+  migration removed from `db/migrate_triptych` (canonical migration remains),
+  test metadata repaired, test primary schema-loaded with all 52 migration
+  versions stamped. `radio_break_generation_test.rb` and the full host
+  triptych integration suite are green (45 runs, 229 assertions). Two small
+  latent issues fixed along the way: persona creation now queries
+  `WritersRoom::CharacterProfile` directly because `after_create` leaves the
+  `character.profile` association cached nil, and the arranger waveform test
+  no longer depends on whether catalog audio happens to exist locally.
 
 **Operator parallel work (committed):** Web Audio tuning transitions with
 static sweeps + distance-aware timing (TOUCH_UPS.md, archived); arranger
@@ -66,15 +75,13 @@ preview/selection UX touch-ups.
 
 ## Next steps (in order)
 
-1. **LFB-354** — host test-db hygiene repair — **VAMP context** (fan out).
-   Unblocks the written-but-unrunnable generation integration test.
-2. **B3 voicing** — TTS rendering service for approved breaks; needs real
+1. **B3 voicing** — TTS rendering service for approved breaks; needs real
    OpenRouter key + ears, so VAMP context. OpenRouter audio: `POST /api/v1/audio/speech`,
    savvy_openrouter 0.4.1 already has `Resources::Audio#speech`. Exact voice
    IDs/formats unresolved — first task of B3.
-3. **B4 talk-shorts** — writers_room scene pipeline per channel arc.
-4. **v4 repoint** — TracksetResolver onto the listening model.
-5. LFB-010..013 catalog re-analysis — operator says a previous session covered
+2. **B4 talk-shorts** — writers_room scene pipeline per channel arc.
+3. **v4 repoint** — TracksetResolver onto the listening model.
+4. LFB-010..013 catalog re-analysis — operator says a previous session covered
    it; confirm before scheduling.
 
 ## Content canon (docs/content/)
@@ -99,4 +106,9 @@ compatible `{{slot}}` vars), `MODEL_GUIDANCE.md` (live-verified models).
   vendored copy on host-compat fixes — sync from it when rot surfaces.
 - writers_room models are fragile legacy: validate chains end-to-end in dev
   before assuming any seam works.
+- Never duplicate a migration version across `db/migrate` and
+  `db/migrate_triptych`; both paths are appended now, and schema loads hard-fail
+  on duplicates even when normal dev migration does not.
+- Rails 8 association readers do not accept `profile(true)`; use a direct
+  finder when an `after_create` callback may have poisoned the association cache.
 - `engines/musicwall` missing in host — symlinked from reference copy (P-2).
