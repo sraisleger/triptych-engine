@@ -99,7 +99,7 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
 - [x] **LFB-350** (M) llm_kit reconciliation: namespace vendored copy as `WritersRoom::LLMKit`, drop the `return if defined?(LLMKit)` guard, verify `WritersRoom::Character.new` + `source_models_from` boot in host. Fallback: port 4 DSL calls to gem Configurable API — whichever is smaller, do NOT fork the gem
 - [x] **LFB-351** (S) accounts decision: recommend drop/nullable account refs in this engine's migrations (single-operator host) — SAFE NOW, window closes once real WR data exists. Operator sign-off required
 - [x] **LFB-352** (S) boot verification: `Writers.persona_for(lane)` creates real project+character+card in dev; tarot player renders (canary — silently broken since forever)
-  - 2026-12-05 LFB-353: seam-created cards carry `tts_model` (heygen-voice-1-turbo:free dev tier) + nil `voice_id` slot for B3 auditioning
+  - 2026-12-05 LFB-353: seam-created cards carry `tts_model` + nil `voice_id` slot for B3 auditioning; B3 updated the dev default to live-verified `fish-audio/s3-pro:free`
   - 2026-12-05 LFB-355: 13 breaks seeded in dev (7 commercials + 3 Yogi Watson + 3 Local Focus) via `scripts/seed_voice_ready_breaks.rb` — drafts, unvoiced, skip on air until B3. Vendored llm_kit last-resort default updated to operator-preferred `nvidia/nemotron-3-ultra-550b-a55b:free`
   - 2026-12-05: persona seam VERIFIED in dev — persona resolves with project/character/profile chain (script `scripts/verify_lfb352.rb`). Additional rot repaired en route: Rails-8 `enum` syntax in Scene, postgres-only `@>` query in Character (both already fixed in vendor/wr — synced), `alias_attribute` on a has_one, `belongs_to :account` constantize failure. Remaining canary check: tarot constant verification in progress — RESOLVED: `WritersRoom::Engines::Tarot::SpreadEngine` + `Triptych::Divination::Dealer` both load in dev. Card auto-created on first persona use. Browser-level tarot player render not exercised — worth one manual click-through
 - [x] **LFB-353** (S) persona voice mapping shape: `PersonalityCard.voice_profile` gains `voice_id`/`tts_model` keys per MODEL_GUIDANCE
@@ -111,7 +111,7 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
 - `docs/content/STATION_BIBLE.md` — canon (stations/artists/shows/mythology)
 - `docs/content/VOICE_READY_SCRIPTS.md` — hand-quality scripts, B1 seed inventory
 - `docs/content/GENERATOR_PROMPTS.md` — Local Focus + Quiet Between Us prompts (slot-compatible with PromptBuilder)
-- `docs/content/MODEL_GUIDANCE.md` — verified OpenRouter/Replicate tiers; OD-2 amendment proposed (Replicate for TTS)
+- `docs/content/MODEL_GUIDANCE.md` — verified OpenRouter/Replicate tiers; OD-2 dev-first OpenRouter TTS amendment confirmed
 
 ## v4 — Divination players & generation
 
@@ -139,10 +139,10 @@ Depends on B1; lyric context gated by P0.
 
 ## B3 — Voicing
 
-- [ ] **LFB-600** (S) **Decide TTS provider (OD-2)** and record it in the decisions log
-- [ ] **LFB-601** (M) `Triptych::Adapters::Voice` facade (matches `Adapters::*` pattern) → writes audio under `public/`, sets `asset_path` + `duration_sec`
-- [ ] **LFB-602** (S) Persona → voice mapping from `PersonalityCard#voice_profile`
-- [ ] **LFB-603** (S) "Voice" action on approved breaks; re-voice on script edit
+- [x] **LFB-600** (S) **Decide TTS provider (OD-2)** and record it in the decisions log — dev tier is OpenRouter `fish-audio/s3-pro:free` by default; HeyGen free remains a persona-selectable PCM fallback; production stays Replicate/directed per MODEL_GUIDANCE
+- [x] **LFB-601** (M) `Triptych::Adapters::Voice` facade + `Triptych::Radio::Voicer` → writes MP3 audio under `public/audio/breaks/`, sets `asset_path`, `duration_sec`, `voice_model`, `voice_id`, `voiced_at`; live smokes verified 2026-12-05: Fish free MP3 (`29,675` bytes, `1.85s`) and HeyGen free PCM→MP3 conversion (`16,100` bytes, `1.65s`, voice `bram`)
+- [x] **LFB-602** (S) Persona → voice mapping from `PersonalityCard#voice_profile` via `Writers.voice_profile_for`; explicit break persona wins, then lane persona, then adapter defaults
+- [x] **LFB-603** (S) "Voice"/"re-voice" action on approved breaks; script edits invalidate prior audio (`voice_stale` + `stale_asset_path`) so mismatched takes do not air
 
 ## B4 — Talk-shorts
 
@@ -167,6 +167,12 @@ Depends on B3 and v4.
 - vendor/wr confirmed ahead of the vendored copy on host-compat fixes — prefer syncing from it when rot surfaces.
 - 2026-12-05 LFB-354 follow-on: the first clean test boot exposed a persona-creation association-cache bug — `after_create :create_default_profile` leaves `character.profile` cached nil, so the seam must query `WritersRoom::CharacterProfile` directly. Fixed; generation integration test now proves project+character+profile+card creation and persona reuse in the host test env.
 
+### 2026-12-05 B3 outcomes (LFB-600..603)
+
+- OpenRouter speech catalog clarified: free variants exist in the general Models API but not the public speech-model detail endpoint. Live probes settled behavior: `fish-audio/s3-pro:free` and `fish-audio/s2.1-pro-free:free` return MP3 with no required voice; `heygen/heygen-voice-1-turbo:free` returns 44.1kHz mono PCM and accepts published voices such as `bram`.
+- `Triptych::Adapters::Voice` is the provider seam; `Triptych::Radio::Voicer` owns asset writing, PCM→MP3 normalization, duration probing, and break metadata. `Triptych::Radio::Writers.voice_profile_for` preserves the writers_room boundary rule.
+- Host integration suite green after B3: 49 runs, 252 assertions, 0 failures. Live service smokes in test env wrote a real Fish MP3 and a real HeyGen PCM take converted to MP3, probed durations, and cleaned up their own rows/files.
+
 ## Decisions log
 
 | id | decision | status | date |
@@ -177,7 +183,7 @@ Depends on B3 and v4.
 | D-4 | Breaks are `Triptych::Radio::Break` objs anchored by `song_key`, replacing `lane.metadata.breaks` | decided (spec v0.3) | 2026-12-03 |
 | D-5 | Phase vocabulary = `WritersRoom::Scene::SCENE_PHASES` | decided (spec v0.3) | 2026-12-03 |
 | OD-1 | song_key derivation: lyrics slug, variant suffix stripped | decided (operator) | 2026-12-03 |
-| OD-2 | TTS provider: OpenRouter audio now, darkroom API later in VAMP context | decided (operator) | 2026-12-03 |
+| OD-2 | TTS provider: OpenRouter audio for dev — default `fish-audio/s3-pro:free` (MP3, provider-default voice); HeyGen free is PCM-only and converted through ffmpeg; Replicate/darkroom remains the production upgrade path | decided (operator, amended live-verified) | 2026-12-05 |
 | OD-3 | DJ personas: one per channel | decided (operator) | 2026-12-03 |
 | OD-4 | Dead drama routes: delete in B0 | decided (operator) | 2026-12-03 |
 | OD-5 | Cross-lane feedback pooling: YES — aggregate via audio_profile_id at query time | decided at v2 implementation | 2026-12-04 |

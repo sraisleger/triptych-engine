@@ -35,8 +35,8 @@ then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
   are inert nullable soft refs); vendor-synced fixes for enum syntax and the
   postgres-only `@>` query. **Verified live: persona seam creates
   project+character+profile+card end-to-end; tarot engine + dealer load.**
-- **LFB-353** — persona cards carry `tts_model` (dev-free heygen tier) +
-  `voice_id` slot for B3.
+- **LFB-353** — persona cards carry `tts_model` + `voice_id` slots; B3 set the
+  dev default to live-verified `fish-audio/s3-pro:free` (MP3, provider-default voice).
 - **LFB-355** — 13 voice-ready breaks seeded in dev (7 sponsor commercials,
   3 Yogi Watson talk-shorts, 3 Local Focus lead-ins) — drafts, unvoiced.
 - **LFB-354** — host test-db hygiene repaired in VAMP: duplicate blish
@@ -48,6 +48,15 @@ then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
   `WritersRoom::CharacterProfile` directly because `after_create` leaves the
   `character.profile` association cached nil, and the arranger waveform test
   no longer depends on whether catalog audio happens to exist locally.
+- **B3 voicing (LFB-600..603)** — `Triptych::Adapters::Voice` wraps OpenRouter
+  `/audio/speech`; `Triptych::Radio::Voicer` resolves persona voice metadata
+  through the `Writers` seam, writes MP3s under `public/audio/breaks/`, probes
+  duration, and stamps voice provenance. Approved breaks now expose
+  voice/re-voice actions; editing a voiced script invalidates stale audio so
+  mismatched takes do not air. Live smokes verified through the real service:
+  Fish free returned a 29,675-byte MP3 (1.85s); HeyGen free returned PCM with
+  `bram` and ffmpeg normalization produced a 16,100-byte MP3 (1.65s). Full host
+  triptych integration suite: 49 runs, 252 assertions, 0 failures.
 
 **Operator parallel work (committed):** Web Audio tuning transitions with
 static sweeps + distance-aware timing (TOUCH_UPS.md, archived); arranger
@@ -75,13 +84,11 @@ preview/selection UX touch-ups.
 
 ## Next steps (in order)
 
-1. **B3 voicing** — TTS rendering service for approved breaks; needs real
-   OpenRouter key + ears, so VAMP context. OpenRouter audio: `POST /api/v1/audio/speech`,
-   savvy_openrouter 0.4.1 already has `Resources::Audio#speech`. Exact voice
-   IDs/formats unresolved — first task of B3.
-2. **B4 talk-shorts** — writers_room scene pipeline per channel arc.
-3. **v4 repoint** — TracksetResolver onto the listening model.
-4. LFB-010..013 catalog re-analysis — operator says a previous session covered
+1. **B4 talk-shorts** — writers_room scene pipeline per channel arc. B3 is
+   implemented and live-smoke-verified; remaining voicing work is ears-on
+   persona auditions/voice-id assignment and production-provider selection.
+2. **v4 repoint** — TracksetResolver onto the listening model.
+3. LFB-010..013 catalog re-analysis — operator says a previous session covered
    it; confirm before scheduling.
 
 ## Content canon (docs/content/)
@@ -110,5 +117,10 @@ compatible `{{slot}}` vars), `MODEL_GUIDANCE.md` (live-verified models).
   `db/migrate_triptych`; both paths are appended now, and schema loads hard-fail
   on duplicates even when normal dev migration does not.
 - Rails 8 association readers do not accept `profile(true)`; use a direct
-  finder when an `after_create` callback may have poisoned the association cache.
+  finder when an `after_create` callback may have poisoned the association cache,
+  and reload the character before returning a newly-created persona.
+- OpenRouter speech facts (live-verified): Fish free variants return MP3 with
+  no required voice; HeyGen free returns 44.1kHz mono PCM and needs a published
+  voice such as `bram`/`gareth`. Free variants are visible in the general
+  Models API but absent from the speech-model detail endpoint.
 - `engines/musicwall` missing in host — symlinked from reference copy (P-2).

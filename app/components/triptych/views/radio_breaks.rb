@@ -143,7 +143,7 @@ module Triptych
               parts << "src: #{brk.source}"
               plain parts.join(" · ")
             end
-            form(action: "/trip/radio/breaks/\#{brk.id}", method: "post", class: "edit-form") do
+            form(action: "/trip/radio/breaks/#{brk.id}", method: "post", class: "edit-form") do
               input(type: "hidden", name: "authenticity_token", value: @token)
               input(type: "hidden", name: "_method", value: "patch")
               input(type: "hidden", name: "name", value: brk.name)
@@ -162,6 +162,7 @@ module Triptych
           end
           div(class: "brk-actions") do
             status_button(brk, "approve", "✓ approve") if brk.status == "draft"
+            voice_button(brk) if brk.status == "approved"
             status_button(brk, "redraft", "↺ redraft") if brk.status != "draft"
             status_button(brk, "retire", "✕ retire") if brk.status == "approved"
             form(action: "/trip/radio/breaks/#{brk.id}", method: "post", class: "inline",
@@ -181,6 +182,14 @@ module Triptych
         bits << brk.data_hash["model"] if brk.data_hash["model"].present?
         bits << "persona ##{brk.persona_id}" if brk.persona_id.present?
         bits.join(" · ")
+      end
+
+      def voice_button(brk)
+        label = brk.voiced? ? "↻ re-voice" : "◉ voice"
+        form(action: "/trip/radio/breaks/#{brk.id}/voice", method: "post", class: "inline") do
+          input(type: "hidden", name: "authenticity_token", value: @token)
+          button(type: "submit", class: "act") { label }
+        end
       end
 
       def status_button(brk, commit, label)

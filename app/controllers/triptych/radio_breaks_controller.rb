@@ -46,6 +46,17 @@ module Triptych
       redirect_to "/trip/radio/breaks", notice: "generation failed: #{e.message}"
     end
 
+    # POST /trip/radio/breaks/:id/voice — render approved copy through the
+    # OpenRouter speech seam (B3). Manual uploads remain possible, but this is
+    # the canonical generated-audio path.
+    def voice
+      brk = Triptych::Radio::Break.active.find(params[:id])
+      Triptych::Radio::Voicer.new(brk).voice!
+      redirect_to "/trip/radio/breaks", notice: "voiced: #{brk.name}"
+    rescue StandardError => e
+      redirect_to "/trip/radio/breaks", notice: "voicing failed: #{e.message}"
+    end
+
     # PATCH /trip/radio/breaks/:id — inline edits + status transitions
     def update
       brk = Triptych::Radio::Break.active.find(params[:id])
@@ -56,7 +67,15 @@ module Triptych
       when "redraft" then brk.status = "draft"
       else
         attrs = break_params
+        script_changed = params.key?(:script) && attrs[:content].to_s != brk.content.to_s
         attrs[:data] = brk.data_hash.merge(attrs[:data]) # keep asset_path, provenance
+        if script_changed && brk.asset_path.present?
+          attrs[:data] = attrs[:data].merge(
+            "asset_path" => nil,
+            "stale_asset_path" => brk.asset_path,
+            "voice_stale" => true
+          )
+        end
         brk.assign_attributes(attrs)
         attach_audio(brk) if params[:audio].present?
       end
@@ -96,7 +115,8 @@ module Triptych
       filename = "#{Time.current.strftime('%Y%m%d%H%M%S')}-#{upload.original_filename.gsub(/[^a-zA-Z0-9.\-_]/, '-')}"
       path = dir.join(filename)
       File.binwrite(path, upload.read)
-      data = brk.data_hash.merge("asset_path" => ASSET_DIR + "/" + filename)
+      data = brk.data_hash.merge("asset_path" => ASSET_DIR + "/" + filename, "voice_stale" => false)
+      data.delete("stale_asset_path")
       brk[:data] = data
     end
 

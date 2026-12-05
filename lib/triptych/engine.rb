@@ -117,6 +117,7 @@ module Triptych
       get    "radio/breaks",             to: "radio_breaks#index",     as: :radio_breaks
       post   "radio/breaks",             to: "radio_breaks#create"
       post   "radio/breaks/generate",    to: "radio_breaks#generate"
+      post   "radio/breaks/:id/voice",   to: "radio_breaks#voice",     as: :voice_radio_break
       patch  "radio/breaks/:id",         to: "radio_breaks#update",    as: :radio_break
       delete "radio/breaks/:id",         to: "radio_breaks#destroy"
 

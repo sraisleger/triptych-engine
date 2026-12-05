@@ -29,7 +29,7 @@ module Triptych
         end
 
         ensure_personality_card(character)
-        character
+        character.reload
       rescue StandardError => e
         Rails.logger.warn("[Triptych::Radio::Writers] persona_for failed: #{e.message}") if defined?(Rails)
         nil
@@ -47,9 +47,10 @@ module Triptych
       end
 
       def ensure_personality_card(character)
-        return if character.personality_card.present?
+        existing_profile = ::WritersRoom::CharacterProfile.find_by(character: character)
+        return if existing_profile&.personality_card.present?
 
-        profile = ::WritersRoom::CharacterProfile.find_or_create_by!(character: character)
+        profile = existing_profile || ::WritersRoom::CharacterProfile.create!(character: character)
         card = ::WritersRoom::PersonalityCard.create!(
           template: false,
           name: "#{character.name} voice",
@@ -57,13 +58,27 @@ module Triptych
             "tone" => "warm, unhurried, late-night intimate",
             "vocabulary_level" => "conversational, unpretentious",
             "speech_pace" => "slow and deliberate",
-            "tts_model" => "heygen/heygen-voice-1-turbo:free", # dev-free tier; production voices per MODEL_GUIDANCE
-            "voice_id" => nil # set per-persona once voices are auditioned (B3)
+            "tts_model" => "fish-audio/s3-pro:free", # verified dev-free MP3 tier; production voices per MODEL_GUIDANCE
+            "voice_id" => nil # Fish uses its provider default until voices are auditioned (B3)
           },
           speech_patterns: ["addresses the listener directly, as if one person is awake out there"],
           personality_traits: { "curiosity" => 7, "wryness" => 6 }
         )
         profile.update!(personality_card: card)
+      end
+
+      # Resolve the voicing metadata for a break without letting radio code
+      # reach into writers_room directly. Explicit persona ids win (generated
+      # breaks), then lane personas, then an empty profile → adapter defaults.
+      def voice_profile_for(persona_id: nil, lane: nil)
+        return {} unless defined?(::WritersRoom::Character)
+
+        character = ::WritersRoom::Character.find_by(id: persona_id) if persona_id.present?
+        character ||= persona_for(lane) if lane
+        character&.personality_card&.voice_profile || {}
+      rescue StandardError => e
+        Rails.logger.warn("[Triptych::Radio::Writers] voice_profile_for failed: #{e.message}") if defined?(Rails)
+        {}
       end
 
       # — future entry point (B4): talk_short!(channel, premise) → script —

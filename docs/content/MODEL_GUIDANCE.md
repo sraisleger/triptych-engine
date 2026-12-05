@@ -59,6 +59,12 @@ From the [OpenRouter TTS collection](https://openrouter.ai/collections/text-to-s
 | **Production** | `google/gemini-3.8-flash-tts` | multi-speaker one-shot conversations with natural listener reactions | Garden Talk, Bardo and Beyond two-hander |
 | Production | `elevenlabs/eleven-v3` | inline acting cues (`[whisper]`, `[sigh]`) — same capability as Replicate's `elevenlabs/v3` | Yogi Watson, Quiet Between Us |
 
+**Live verification update (2026-12-05):** the free variants appear in the general Models API but not in the public speech-model detail endpoint. Direct `/audio/speech` probes confirmed:
+
+- `fish-audio/s3-pro:free` → `audio/mpeg` when `response_format: "mp3"`; `voice` may be omitted and the provider default is used. This is now the triptych dev default.
+- `fish-audio/s2.1-pro-free:free` → same MP3 behavior; fallback/variety.
+- `heygen/heygen-voice-1-turbo:free` → `audio/pcm;rate=44100;channels=1`; voice IDs include `bram`, `gareth`, `nadine`, `tabitha`; triptych converts this PCM to MP3 with ffmpeg when a persona selects HeyGen.
+
 **Production upgrade path (Replicate, unchanged from transcript research):** `minimax/speech-2.8-hd` + voice cloning for locked house voices (Dr. Mercer, Juniper, Yogi Watson, Dr. Gonzalez, Thomas Hunter); `inworld/realtime-tts-2` for directed acting. Defer until scripts are finalized — no reason to integrate a second provider during development.
 
 ## 3. Recommended pairings
