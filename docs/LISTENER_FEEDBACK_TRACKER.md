@@ -90,6 +90,26 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
 - [x] **LFB-304** (M) Minimal break library UI: list, upload audio to `public/`, set kind/song_key/placement/lane, approve/retire
 - [x] **LFB-305** (S) Feedback on breaks — decided DEFERRED to B2+: break-skip semantics need design and no break inventory exists yet. Player disables the keys during breaks. Revisit once breaks air
 
+## B1.5 — writers_room host integration (spec v0.4)
+
+> The ".5" intermediate phase. WR has been silently dead in the host forever —
+> tarot player included. Repair before B2 persona features matter.
+> Reference: `vendor/wr` (canonical standalone). Design: spec §writers_room host integration.
+
+- [ ] **LFB-350** (M) llm_kit reconciliation: namespace vendored copy as `WritersRoom::LLMKit`, drop the `return if defined?(LLMKit)` guard, verify `WritersRoom::Character.new` + `source_models_from` boot in host. Fallback: port 4 DSL calls to gem Configurable API — whichever is smaller, do NOT fork the gem
+- [ ] **LFB-351** (S) accounts decision: recommend drop/nullable account refs in this engine's migrations (single-operator host) — SAFE NOW, window closes once real WR data exists. Operator sign-off required
+- [ ] **LFB-352** (S) boot verification: `Writers.persona_for(lane)` creates real project+character+card in dev; tarot player renders (canary — silently broken since forever)
+- [ ] **LFB-353** (S) persona voice mapping shape: `PersonalityCard.voice_profile` gains `voice_id`/`tts_model` keys per MODEL_GUIDANCE
+- [ ] **LFB-354** (M) test-db hygiene repair (P-4) — HOST context work, fan out to VAMP. Blocked integration tests: `radio_break_generation_test.rb`
+- [ ] **LFB-355** (S) seed break library with voice-ready scripts: 7 commercials + 3 Yogi Watson + station IDs from `docs/content/VOICE_READY_SCRIPTS.md` as hand breaks (drafts, unvoiced — they skip on air until B3)
+
+## Content layer (spec v0.4 — informational, no build items)
+
+- `docs/content/STATION_BIBLE.md` — canon (stations/artists/shows/mythology)
+- `docs/content/VOICE_READY_SCRIPTS.md` — hand-quality scripts, B1 seed inventory
+- `docs/content/GENERATOR_PROMPTS.md` — Local Focus + Quiet Between Us prompts (slot-compatible with PromptBuilder)
+- `docs/content/MODEL_GUIDANCE.md` — verified OpenRouter/Replicate tiers; OD-2 amendment proposed (Replicate for TTS)
+
 ## v4 — Divination players & generation
 
 Gated by P0.

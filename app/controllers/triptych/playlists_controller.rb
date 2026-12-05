@@ -84,6 +84,19 @@ module Triptych
       head :no_content
     end
 
+    # GET /trip/playlists/waveforms/:audio_profile_id — cached ffmpeg
+    # showwavespic render used by the bottom preview transport.
+    def waveform
+      profile = AudioProfiler::AudioProfile.find_by(id: params[:audio_profile_id])
+      return head :not_found unless profile
+
+      path = Triptych::Playlists::Waveform.for_profile(profile)
+      return head :not_found unless path && File.exist?(path)
+
+      response.headers["Cache-Control"] = "public, max-age=3600"
+      send_file path, type: "image/png", disposition: "inline"
+    end
+
     private
 
     def exclusive?

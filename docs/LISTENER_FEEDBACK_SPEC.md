@@ -3,14 +3,14 @@ type: spec
 name: listener-feedback-playlist-generation
 description: Multi-player listening experiences, feedback capture, feedback-driven playlist generation, and radio-break reintegration of the writers_room/blish/backbeat/subtext namespaces — inventory-first design leaning on existing triptych machinery
 date: 2026-12-03
-version: 0.3
+version: 0.4
 software: triptych 0.1.0 · writers_room 0.6.1 · subtext 1.4.0 · backbeat 0.1.0
 status: active
 supersedes: LISTENER_FEEDBACK_SPEC_v0.1_draft.md
 tracker: LISTENER_FEEDBACK_TRACKER.md
 ---
 
-# Listener Feedback & Playlist Generation — Spec v0.3
+# Listener Feedback & Playlist Generation — Spec v0.4
 
 **Tracker:** [`LISTENER_FEEDBACK_TRACKER.md`](LISTENER_FEEDBACK_TRACKER.md)
 
@@ -49,6 +49,27 @@ These come from a deep read of the four namespaces on 2026-12-03, against the co
   `WritersRoom::Scene::SCENE_PHASES` minus `falling_action`.
 - **Replaced:** the reserved `lane.metadata.breaks` array becomes a
   `Triptych::Radio::Break` obj anchored to songs (see [break model](#break-model)).
+
+## Changes in v0.4
+
+From the 2026-12-04/05 sessions: B0–B2 built, the writers_room host-integration
+rot discovered and diagnosed, and the TPP-ESS content layer extracted from the
+operator's Gemini design conversation.
+
+- **New:** [writers_room host integration — phase B1.5](#writers_room-host-integration--phase-b15).
+  The tarot player and all WR-dependent machinery have been silently dead in
+  the host since forever; this phase is the repair.
+- **New:** [Content layer](#content-layer-tpp-ess) — the station fiction,
+  voice-ready scripts, generator prompts, and verified model routing now live
+  in `docs/content/`.
+- **Amendment proposed:** OD-2 (TTS provider) — verified research now favors
+  **Replicate** for voicing (inline acting cues, voice cloning) with OpenRouter
+  retained for scripts. See `docs/content/MODEL_GUIDANCE.md`. Awaiting operator
+  confirmation.
+- **Schema directive recorded:** no new migrations inside this shifting dev
+  environment without exhausting the general schema first — objs/conxs/locs/
+  events/msgs cover every remaining spec need. See
+  `docs/SCHEMA_INVENTORY_2026-12-05.md` §9.
 
 ## Vision: a system of players
 
@@ -344,6 +365,7 @@ mid-break follows the same static/dial transition as mid-song.
 |---|---|---|---|
 | **B0** cleanup | fix `Adapters::Publishing.client`; remove or stub dead `/narrative/drama` routes; document load topology in ARCHITECTURE | none (anytime) | n/a |
 | **B1** hand breaks | `Radio::Break` obj, `SongKey`, `Schedule`; radio player plays breaks; minimal break list/upload UI | v2 shipped (shares radio player work) | nothing from WR |
+| **B1.5** writers_room host integration | repair llm_kit constant collision, boot order, accounts question; verify tarot resurrection + persona creation; test-db hygiene (P-4) | B1 (parallel-ok) | `vendor/wr` reference, vendored `lib/writers_room` |
 | **B2** scripted breaks | `ChannelArc`; `Radio::Writers.persona_for`; `radio_breaks.yml` prompt pack; generate `dj_intro`/`dj_outro`/`callsign`/`commercial` **scripts** (draft), approval UI | B1 | WR `Character`/`PersonalityCard`, `Triptych::Prompts`, `Triptych::LLM`, audio_profile + lyrics context |
 | **B3** voicing | TTS adapter `Triptych::Adapters::Voice` → `asset_path`; persona voice mapping | B2; **TTS provider decision (OD-2)** | `PersonalityCard#voice_profile` |
 | **B4** talk-shorts | `Radio::Writers.talk_short!`: station `Project` per channel, premise from `StaticStorylines` (tarot channels) or song themes; multi-voice voicing | B3, v4 (tarot channels exist) | WR `SceneDirector` (+ `SubtextBehaviorEngine`), `TranscriptExporter` |
@@ -355,6 +377,117 @@ bpm), cleaned lyrics excerpt, persona card, and recent breaks on this channel (t
 avoid repeats). Lyrics context requires the cleaned catalog (see below).
 
 ---
+
+## writers_room host integration — phase B1.5
+
+*Added v0.4. The ".5" intermediate phase the operator asked for: work through
+the WR-in-host repair before B2's persona features matter. This section is the
+design; `vendor/wr` is the canonical reference implementation (a working
+standalone). It does not have to conform — this engine is audio/music-first —
+but it shows what correct boot looks like.*
+
+### Diagnosis (confirmed 2026-12-04/05)
+
+The rot is layered — peel in this order:
+
+1. **llm_kit constant collision.** `lib/writers_room/llm_kit.rb` opens with
+   `return if defined?(LLMKit)`. In the host, Bundler loads the `llm_kit` gem
+   (path `LIBS/LLM_KIT`, v1.0.0) first — a **different, slimmer architecture**
+   (`configurable.rb`/`resolver.rb`, 32-line main file) that lacks the vendored
+   class-level DSL (`source_models_from`, `primary_llm`, `fallback_llm`,
+   `default_llm`, modality models). The vendored copy (176 lines) is newer and
+   what WR models actually call (`character.rb` lines 26–32). Result:
+   `undefined method 'source_models_from' for WritersRoom::Character` at boot —
+   the error seen live in dev.
+2. **Fixed already (2026-12-04):** `writers_room_db` was configured in no
+   environment → WR models now use the primary connection; the engine only
+   appended `db/migrate_triptych` → now appends canonical `db/migrate` too;
+   three latent dup-index migration bugs fixed; migrations run clean in dev
+   for the first time. WR tables exist but are empty.
+3. **accounts.** `writers_room_projects.account_id` is `null: false` with FK
+   intent, but the host has **no accounts table at all** — multi-account
+   machinery from the reference that may not apply here. VAMP is
+   single-operator. Decision needed (below).
+4. **Test-db hygiene (P-4).** dev `schema_migrations` has pre-existing gaps
+   (audio_profiles versions missing despite the table being in heavy use), so
+   `db:test:prepare` cannot build a clean test database. Host integration
+   tests for B2 generation are written but unrunnable until repaired. This is
+   host-context work — fan out to VAMP for it.
+
+### Repair plan
+
+**B1.5-a — llm_kit reconciliation (the core fix).** Namespace the vendored
+copy as `WritersRoom::LLMKit` (it already lives at `lib/writers_room/llm_kit.rb`;
+the file just declares a top-level module). Remove the early-return guard.
+Because `character.rb` etc. sit inside `module WritersRoom`, Ruby's lexical
+constant resolution then picks `WritersRoom::LLMKit` automatically — no gem
+surgery, no cross-project effects, both architectures coexist. Verify:
+`WritersRoom::Character.new` boots in the host; `source_models_from` resolves.
+Alternative if namespacing reveals deeper coupling: port the four DSL calls in
+the models to the gem's `Configurable` API instead — decide by whichever is
+smaller; do not fork the gem.
+
+**B1.5-b — accounts decision.** Options: (1) drop/nullable the account
+references in this engine's migrations — single-operator host, WR is
+persona infrastructure not a multi-tenant product; (2) model accounts as objs
+and soft-link. Recommendation: **(1)** — the reference's account scaffolding is
+the least relevant part for an audio/music deployment. Migrations have only
+run in dev since 2026-12-04, so editing them now is still safe; once any real
+data exists this window closes.
+
+**B1.5-c — boot verification.** With a/b done: `Writers.persona_for(lane)`
+creates a real project + character + personality card in dev; the B2
+generation integration test passes (once P-4 unblocks); **the tarot player
+renders** — it has been silently broken since forever and is the canary.
+
+**B1.5-d — persona voice mapping.** `PersonalityCard.voice_profile` gains
+`voice_id`/`tts_model` keys aligned with MODEL_GUIDANCE (clone house voices
+once via `minimax/speech-2.8-hd`, reuse). Needed by B3, cheap to shape now.
+
+**Out of scope for B1.5:** subtext behavior engine wiring, scene pipeline for
+talk-shorts (B4), blish publishing (B5). The repair is judged by one standard:
+*WR models load, persist, and serve personas in the host — nothing more.*
+
+## Content layer — TPP-ESS
+
+*Added v0.4. The fiction/content system extracted from the operator's Gemini
+design conversation (source transcript:
+`docs/content/Gemini-The Evolution of People People-20261205-0102.md`).*
+
+- **`docs/content/STATION_BIBLE.md`** — canon: TPPLLC/GroundUP kayfabe, the
+  three flagship stations (KMTM 96.9 Deadwood, WVDO 99.9 New Orleans, KROT
+  106.9 Mount Shasta — matching the three album lanes), the 9-artist roster,
+  shows/personalities, mythological subtext map, pinned concepts (The Quiet
+  Between Us, The Left Hand Path hidden station).
+- **`docs/content/VOICE_READY_SCRIPTS.md`** — verbatim hand-quality scripts:
+  7 sponsor commercials, 3 Yogi Watson segments, 4 Local Focus examples
+  (including the gold-standard Tamsin Holloway one), 3 philosophical station
+  IDs. **These are ideal B1 hand-break seed content** — no generation needed,
+  straight to voicing in B3.
+- **`docs/content/GENERATOR_PROMPTS.md`** — the Local Focus and Quiet Between
+  Us system prompts, verbatim, with `{{slot}}` variables already compatible
+  with `Triptych::Prompts::PromptBuilder`. These become the `talk_short` and
+  `dj_intro` templates of B2+/B4.
+- **`docs/content/MODEL_GUIDANCE.md`** — OpenRouter script tiers and Replicate
+  TTS tiers, **verified live against both APIs on 2026-12-05** (the transcript's
+  model IDs were accurate). Includes the OD-2 amendment analysis.
+
+### Content impact on existing phases
+
+- **B1 gains free inventory:** the voice-ready scripts can be entered as hand
+  breaks today (draft → approve), building the break library before any
+  generation exists.
+- **B2 persona identity:** DJ personas are not generic — "The Night Owl"
+  default should give way to station-aligned personas (KMTM's dusty fatalism,
+  WVDO's humid fatalism-with-brass, KROT's paranoid bunker energy). Personality
+  cards should quote the station bible.
+- **The Quiet Between Us is the subtext engine** — the operator's mechanism for
+  encoding what songs are *about*. Its handwritten input blocks are per-song
+  lore; storage decision deferred to B4 (obj data or lyrics-file front-matter,
+  NOT a new table — SCHEMA_INVENTORY §9).
+- **The Left Hand Path** — hidden fourth channel: unlisted, poltergeist
+  behavior, exiled takes. Implementation sketch: a lane with `settings.hidden`
+  + player-side dead-dial tuning trigger. Post-B4 at earliest.
 
 ## Data-quality prerequisite (non-blocking, required before v4 counts)
 
@@ -377,7 +510,7 @@ progress per HANDOFF: suno duration-fingerprint lyrics + LIMIT=100 re-run.)
 - **OD-1 song_key derivation — DECIDED.** Lyrics slug from title minus variant
   suffix (`Suckerpunch-2` → `suckerpunch`). Verify with a test over every
   current item at B1.
-- **OD-2 TTS provider — DECIDED.** OpenRouter audio for now. Tie into the
+- **OD-2 TTS provider — DECIDED, amendment proposed.** OpenRouter audio for now. Tie into the
   darkroom API later under the VAMP app context (where darkroom is available).
   Hand-voiced assets keep B1–B2 unblocked.
 - **OD-3 DJ personas — DECIDED.** One DJ persona per channel; it reinforces

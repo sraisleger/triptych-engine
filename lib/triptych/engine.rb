@@ -102,6 +102,7 @@ module Triptych
       # Parallel playlist arranger — full-track multiplex playlists built
       # by drag-and-drop from the AudioProfiler-profiled candidate pool.
       get    "playlists",                to: "playlists#index",        as: :playlists
+      get    "playlists/waveforms/:audio_profile_id", to: "playlists#waveform", as: :playlist_waveform
       post   "playlists/lanes",          to: "playlists#create_lane",  as: :playlist_lanes
       patch  "playlists/lanes/:id",      to: "playlists#update_lane",  as: :playlist_lane
       delete "playlists/lanes/:id",      to: "playlists#destroy_lane"
@@ -109,6 +110,7 @@ module Triptych
       patch  "playlists/items/:id/move", to: "playlists#move_item",    as: :move_playlist_item
       delete "playlists/items/:id",      to: "playlists#destroy_item", as: :playlist_item
       get    "radio",                    to: "radio#show",             as: :radio
+      get    "radio/tuning_static",      to: "radio#tuning_static",    as: :radio_tuning_static
       get    "radio/feedback",           to: "radio_feedback#index",   as: :radio_feedback
       post   "radio/feedback",           to: "radio_feedback#create"
       post   "radio/listens",            to: "radio_feedback#create_listen"

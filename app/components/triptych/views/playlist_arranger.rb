@@ -146,9 +146,9 @@ module Triptych
         )
         assigned_lanes = @assignments[profile.id] || []
 
-        div(class: "card pool-card#{gender_class(gender)}", draggable: "true",
+        div(class: "card pool-card#{gender_class(gender)}#{assigned_lanes.any? ? ' in-lane' : ''}", draggable: "true",
             style: tag_style,
-            data_action: "dragstart->playlist-arranger#poolDragStart",
+            data_action: "dragstart->playlist-arranger#poolDragStart click->playlist-arranger#selectPoolCard",
             data_tag_style: tag_style,
             data_gender_class: gender_class(gender),
             data_audio_profile_id: profile.id,
@@ -162,6 +162,7 @@ module Triptych
             button(class: "play-btn", type: "button",
                    data_action: "click->playlist-arranger#preview",
                    data_stream_url: stream_url_for(profile.file_path),
+                   data_audio_profile_id: profile.id,
                    data_title: profile.title) { "▶" }
             div(class: "card-id") do
               div(class: "card-title") { profile.title.to_s }
@@ -207,7 +208,8 @@ module Triptych
         article(class: "lane", data_lane_id: lane.id, data_playlist_arranger_target: "lane") do
           header(class: "lane-head") do
             input(class: "lane-name", value: lane.name, data_action: "change->playlist-arranger#renameLane",
-                  data_lane_id: lane.id, maxlength: 60)
+                  data_lane_id: lane.id, maxlength: 60, placeholder: "Lane name (STN)",
+                  title: "Add a station suffix like (MT) or (WXMP); the radio buttons use the parenthesized call sign.")
             div(class: "lane-meta") do
               span(class: "lane-count", data_playlist_arranger_target: "laneCount") { "#{items.size} tracks" }
               span(class: "lane-duration") { fmt_duration(lane.total_duration) }
@@ -237,15 +239,17 @@ module Triptych
         )
         div(class: "card lane-card#{gender_class(gender)}", draggable: "true",
             style: tag_style,
-            data_action: "dragstart->playlist-arranger#laneDragStart",
+            data_action: "dragstart->playlist-arranger#laneDragStart click->playlist-arranger#selectLaneCard",
             data_item_id: item.id,
             data_stream_url: item.stream_url,
+            data_audio_profile_id: item.audio_profile_id,
             data_title: snap["title"]) do
           div(class: "card-top") do
             span(class: "lane-pos") { item.seq.to_s }
             button(class: "play-btn", type: "button",
                    data_action: "click->playlist-arranger#preview",
                    data_stream_url: item.stream_url,
+                   data_audio_profile_id: item.audio_profile_id,
                    data_title: snap["title"]) { "▶" }
             div(class: "card-id") do
               div(class: "card-title") { snap["title"].to_s }
@@ -264,13 +268,30 @@ module Triptych
 
       def render_transport
         div(class: "transport", data_playlist_arranger_target: "transport", hidden: true) do
-          audio(data_playlist_arranger_target: "audio", preload: "none")
+          audio(data_playlist_arranger_target: "audio", preload: "metadata")
           button(class: "transport-toggle", type: "button",
                  data_action: "click->playlist-arranger#togglePlay",
                  data_playlist_arranger_target: "toggle") { "⏸" }
           div(class: "transport-info") do
             div(class: "transport-title", data_playlist_arranger_target: "nowPlaying") { "" }
-            div(class: "transport-hint") { "preview — full playback arrives with the section-switching player" }
+            div(class: "seek-block") do
+              div(class: "seek-wrap", data_playlist_arranger_target: "seekWrap") do
+                img(class: "seek-waveform", alt: "", hidden: true,
+                    data_playlist_arranger_target: "waveform",
+                    data_action: "load->playlist-arranger#waveformLoaded error->playlist-arranger#waveformMissing")
+                div(class: "seek-fill", data_playlist_arranger_target: "seekFill")
+                div(class: "seek-playhead", data_playlist_arranger_target: "playhead")
+                input(type: "range", min: 0, max: 1000, step: 1, value: 0,
+                      class: "seek-input", aria_label: "Seek preview playback",
+                      data_playlist_arranger_target: "seek",
+                      data_action: "input->playlist-arranger#seek")
+              end
+              div(class: "timecode-row") do
+                span(data_playlist_arranger_target: "currentTime") { "0:00" }
+                span(data_playlist_arranger_target: "duration") { "0:00" }
+              end
+            end
+            div(class: "transport-hint") { "preview — drag the waveform to move the playhead" }
           end
           button(class: "transport-close", type: "button",
                  data_action: "click->playlist-arranger#stopPreview") { "×" }
@@ -322,7 +343,7 @@ module Triptych
           }
           * { margin: 0; padding: 0; box-sizing: border-box; }
           body { font-family: var(--font-mono); background: var(--cyc-night); color: var(--cyc-white); font-size: 0.6875rem; line-height: 1.5; min-height: 100vh; }
-          .arranger { min-height: 100vh; padding: 24px 28px 96px; }
+          .arranger { min-height: 100vh; padding: 24px 28px 126px; }
 
           .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--cyc-white-dim); margin-bottom: 16px; }
           h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: 0.14em; text-transform: uppercase; }
@@ -354,7 +375,8 @@ module Triptych
           .pool-head { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; border-bottom: 1px solid rgba(232,244,255,0.14); }
           .pool-title { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--cyc-white-dim); }
           .pool-count { color: var(--amber); font-size: 0.625rem; }
-          .pool-list { overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+          .pool-list { overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: none; }
+          .pool-list::-webkit-scrollbar { width: 0; height: 0; display: none; }
           .pool-empty { padding: 24px 14px; color: var(--cyc-white-dim); }
           .pool-empty a { color: var(--amber); }
 
@@ -362,6 +384,10 @@ module Triptych
           .card { border: 1px solid rgba(232,244,255,0.16); background: rgba(16,26,60,0.35); padding: 8px 10px; cursor: grab; transition: border-color 200ms, background 200ms, opacity 200ms; }
           .card:hover { border-color: var(--amber); background: rgba(16,26,60,0.55); }
           .card.dragging { opacity: 0.35; cursor: grabbing; }
+          .pool-card.in-lane { opacity: 0.46; }
+          .pool-card.in-lane:hover, .pool-card.linked-highlight { opacity: 1; }
+          .card.linked-highlight { border-color: #ffffff; background: rgba(255,255,255,0.16); box-shadow: 0 0 0 1px rgba(255,255,255,0.88), 0 0 22px rgba(255,255,255,0.42); opacity: 1; }
+          .arranger:has(.card.linked-highlight) .card:not(.linked-highlight) { opacity: 0.24; }
           .card-top { display: flex; align-items: center; gap: 8px; }
           .card-id { min-width: 0; flex: 1; }
           .card-title { color: var(--cyc-white); font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -380,7 +406,8 @@ module Triptych
           .lane-pos { flex-shrink: 0; color: var(--amber-dim); font-size: 0.625rem; width: 16px; text-align: right; }
 
           /* lanes */
-          .lanes { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; min-height: 300px; }
+          .lanes { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; min-height: 300px; scrollbar-width: none; }
+          .lanes::-webkit-scrollbar { width: 0; height: 0; display: none; }
           .lane { flex-shrink: 0; width: 300px; border: 1px solid rgba(232,244,255,0.18); background: rgba(4,4,10,0.5); }
           .lane-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(232,244,255,0.14); background: rgba(232,244,255,0.03); }
           .lane-name { flex: 1; min-width: 0; background: transparent; border: 1px solid transparent; color: var(--cyc-white); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; padding: 2px 4px; }
@@ -401,13 +428,21 @@ module Triptych
           .lanes-empty .hint { color: var(--cyc-white-dim); max-width: 420px; margin: 0 auto 20px; font-size: 0.6875rem; }
 
           /* transport */
-          .transport { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: rgba(4,4,10,0.92); border-top: 1px solid var(--amber-dim); backdrop-filter: blur(8px); z-index: 50; }
+          .transport { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 10px 20px 12px; background: rgba(4,4,10,0.92); border-top: 1px solid var(--amber-dim); backdrop-filter: blur(8px); z-index: 50; }
           .transport[hidden] { display: none; }
-          .transport-toggle { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--amber); background: var(--amber); color: #04040a; font-size: 0.75rem; cursor: pointer; }
+          .transport-toggle { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--amber); background: var(--amber); color: #04040a; font-size: 0.75rem; cursor: pointer; }
           .transport-info { flex: 1; min-width: 0; }
           .transport-title { color: var(--cyc-white); font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-          .transport-hint { color: var(--cyc-white-dim); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.1em; }
-          .transport-close { border: none; background: transparent; color: var(--cyc-white-dim); font-size: 1.25rem; cursor: pointer; }
+          .seek-block { margin-top: 4px; }
+          .seek-wrap { position: relative; height: 34px; overflow: hidden; border: 1px solid rgba(232,244,255,0.16); background: linear-gradient(180deg, rgba(16,26,60,0.42), rgba(4,4,10,0.55)); }
+          .seek-wrap:focus-within { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(255,180,94,0.24); }
+          .seek-waveform { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0.78; mix-blend-mode: screen; pointer-events: none; }
+          .seek-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, rgba(42,58,111,0.12), rgba(255,180,94,0.18)); pointer-events: none; }
+          .seek-playhead { position: absolute; top: 0; bottom: 0; left: 0%; width: 2px; margin-left: -1px; background: var(--amber); box-shadow: 0 0 8px rgba(255,180,94,0.85); pointer-events: none; }
+          .seek-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+          .timecode-row { display: flex; justify-content: space-between; margin-top: 2px; color: var(--cyc-white-dim); font-size: 0.5625rem; font-variant-numeric: tabular-nums; }
+          .transport-hint { margin-top: 2px; color: var(--cyc-white-dim); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.1em; }
+          .transport-close { align-self: flex-start; border: none; background: transparent; color: var(--cyc-white-dim); font-size: 1.25rem; cursor: pointer; }
           .transport-close:hover { color: var(--rose-light); }
 
           /* gender stripes */

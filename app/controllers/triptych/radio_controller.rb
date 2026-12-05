@@ -12,5 +12,19 @@ module Triptych
         schedules: lanes.index_by(&:id).transform_values { |l| Triptych::Radio::Schedule.for(l) }
       ).render_in(view_context), layout: false
     end
+
+    # GET /trip/radio/tuning_static — the reference static bed decoded by the
+    # player's Web Audio transition graph. Resolution lives in TuningStatic so
+    # operators can replace the development copy without touching the engine.
+    def tuning_static
+      path = Triptych::Radio::TuningStatic.path
+      return head :not_found unless path
+
+      response.headers["Cache-Control"] = "public, max-age=86400"
+      send_file path,
+        type: "audio/mpeg",
+        filename: "radio-tuning-static.mp3",
+        disposition: "inline"
+    end
   end
 end

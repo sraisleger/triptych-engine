@@ -36,8 +36,10 @@ module Triptych
             div(class: "radio-page", data_controller: "radio-player",
                 data_radio_player_payload_value: payload_json,
                 data_radio_player_token_value: @token,
+                data_radio_player_static_url_value: "/trip/radio/tuning_static",
                 data_radio_player_affects_value: affects_json) do
-              audio(data_radio_player_target: "audio", preload: "metadata")
+              audio(data_radio_player_target: "audio deckA", preload: "metadata")
+              audio(data_radio_player_target: "deckB", preload: "metadata")
 
               # ---------- cabinet ----------
               div(class: "cabinet") do
