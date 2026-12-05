@@ -56,7 +56,9 @@ module Triptych
           voice_profile: {
             "tone" => "warm, unhurried, late-night intimate",
             "vocabulary_level" => "conversational, unpretentious",
-            "speech_pace" => "slow and deliberate"
+            "speech_pace" => "slow and deliberate",
+            "tts_model" => "heygen/heygen-voice-1-turbo:free", # dev-free tier; production voices per MODEL_GUIDANCE
+            "voice_id" => nil # set per-persona once voices are auditioned (B3)
           },
           speech_patterns: ["addresses the listener directly, as if one person is awake out there"],
           personality_traits: { "curiosity" => 7, "wryness" => 6 }

@@ -99,10 +99,12 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
 - [x] **LFB-350** (M) llm_kit reconciliation: namespace vendored copy as `WritersRoom::LLMKit`, drop the `return if defined?(LLMKit)` guard, verify `WritersRoom::Character.new` + `source_models_from` boot in host. Fallback: port 4 DSL calls to gem Configurable API — whichever is smaller, do NOT fork the gem
 - [x] **LFB-351** (S) accounts decision: recommend drop/nullable account refs in this engine's migrations (single-operator host) — SAFE NOW, window closes once real WR data exists. Operator sign-off required
 - [x] **LFB-352** (S) boot verification: `Writers.persona_for(lane)` creates real project+character+card in dev; tarot player renders (canary — silently broken since forever)
+  - 2026-12-05 LFB-353: seam-created cards carry `tts_model` (heygen-voice-1-turbo:free dev tier) + nil `voice_id` slot for B3 auditioning
+  - 2026-12-05 LFB-355: 13 breaks seeded in dev (7 commercials + 3 Yogi Watson + 3 Local Focus) via `scripts/seed_voice_ready_breaks.rb` — drafts, unvoiced, skip on air until B3. Vendored llm_kit last-resort default updated to operator-preferred `nvidia/nemotron-3-ultra-550b-a55b:free`
   - 2026-12-05: persona seam VERIFIED in dev — persona resolves with project/character/profile chain (script `scripts/verify_lfb352.rb`). Additional rot repaired en route: Rails-8 `enum` syntax in Scene, postgres-only `@>` query in Character (both already fixed in vendor/wr — synced), `alias_attribute` on a has_one, `belongs_to :account` constantize failure. Remaining canary check: tarot constant verification in progress — RESOLVED: `WritersRoom::Engines::Tarot::SpreadEngine` + `Triptych::Divination::Dealer` both load in dev. Card auto-created on first persona use. Browser-level tarot player render not exercised — worth one manual click-through
-- [ ] **LFB-353** (S) persona voice mapping shape: `PersonalityCard.voice_profile` gains `voice_id`/`tts_model` keys per MODEL_GUIDANCE
+- [x] **LFB-353** (S) persona voice mapping shape: `PersonalityCard.voice_profile` gains `voice_id`/`tts_model` keys per MODEL_GUIDANCE
 - [ ] **LFB-354** (M) test-db hygiene repair (P-4) — HOST context work, fan out to VAMP. Blocked integration tests: `radio_break_generation_test.rb`
-- [ ] **LFB-355** (S) seed break library with voice-ready scripts: 7 commercials + 3 Yogi Watson + station IDs from `docs/content/VOICE_READY_SCRIPTS.md` as hand breaks (drafts, unvoiced — they skip on air until B3)
+- [x] **LFB-355** (S) seed break library with voice-ready scripts: 7 commercials + 3 Yogi Watson + station IDs from `docs/content/VOICE_READY_SCRIPTS.md` as hand breaks (drafts, unvoiced — they skip on air until B3)
 
 ## Content layer (spec v0.4 — informational, no build items)
 

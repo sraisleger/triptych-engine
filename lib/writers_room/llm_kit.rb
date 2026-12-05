@@ -148,7 +148,7 @@ module WritersRoom::LLMKit
 		end
 		return RubyLLM.configuration.default_model if defined?(::RubyLLM) && ::RubyLLM.respond_to?(:configuration)
 
-		"nvidia/nemotron-3.5-super-vl:free"
+		"nvidia/nemotron-3-ultra-550b-a55b:free"
 	end
 
 	# Get all configured models as a hash
