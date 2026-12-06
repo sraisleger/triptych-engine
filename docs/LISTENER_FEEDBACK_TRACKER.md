@@ -122,8 +122,8 @@ Gated by P0.
 - [ ] **LFB-402** (M) Tarot player: spreads/readings UI → generated lane → radio playback
 - [ ] **LFB-403** (S) Ratings overlay in generation: favs lock, downs drop, similarity fills
 - [ ] **LFB-404** (M) Hexagram player: casting UI → `hexagram_state` → Dealer (backend: `IChingData`, `HexagramMapping`)
-- [ ] **LFB-405** (M) Astrology/timewave player: UI over `CosmologicalClock#full_reading` → axes → lane
-- [ ] **LFB-406** (S) Dial transition: port the multiplex canonical effect (`engines/prj/multiplex`)
+- [x] **LFB-405** (M) Astrology/timewave player: UI over `CosmologicalClock#full_reading` → axes → lane — first-pass **Timewave Audio** at `/trip/almanac`: server-rendered timewave chart, date tuning, reading/axes panels, deterministic acoustic/semantic playlist preview, lane materialization with provenance, and generated-card display (TW/Virgo artwork is a fixed placeholder pending sign/card mapping). Uses a direct heuristic mapper while LFB-400/401 resolver/dealer adaptation remains open
+- [x] **LFB-406** (S) Dial transition: port the multiplex canonical effect (`engines/prj/multiplex`)
 
 ## B2 — Scripted breaks
 
@@ -172,6 +172,12 @@ Depends on B3 and v4.
 - OpenRouter speech catalog clarified: free variants exist in the general Models API but not the public speech-model detail endpoint. Live probes settled behavior: `fish-audio/s3-pro:free` and `fish-audio/s2.1-pro-free:free` return MP3 with no required voice; `heygen/heygen-voice-1-turbo:free` returns 44.1kHz mono PCM and accepts published voices such as `bram`.
 - `Triptych::Adapters::Voice` is the provider seam; `Triptych::Radio::Voicer` owns asset writing, PCM→MP3 normalization, duration probing, and break metadata. `Triptych::Radio::Writers.voice_profile_for` preserves the writers_room boundary rule.
 - Host integration suite green after B3: 49 runs, 252 assertions, 0 failures. Live service smokes in test env wrote a real Fish MP3 and a real HeyGen PCM take converted to MP3, probed durations, and cleaned up their own rows/files.
+
+### 2026-12-05 v4 outcomes (LFB-405)
+
+- `/trip/almanac` is the first-pass astrology/timewave player, titled **Timewave Audio**. It reads `WritersRoom::Engines::Divination::CosmologicalClock#full_reading` without modifying writers_room internals, maps macro/moderate/micro cycles into energy/tempo/brightness/mode/mood axes, ranks acoustically-profiled `AudioProfiler` rows, sequences them by novelty trend, and materializes the result as a normal radio lane with reading/selection provenance.
+- The timewave chart is server-rendered SVG from `Triptych::Divination::TimewaveSeries`, using the existing `TimewaveData` table rather than the fractal-almanac TypeScript wave generator. Plot divisions retune the date; reading and axes sit side-by-side beneath the plot; historical/divination resonance precedes the generated playlist.
+- Generated playlists currently show fixed `cards/TW/virgo.jpeg` artwork as an explicit placeholder. Real sign/hexagram/card mapping remains future visual work. LFB-400/401 and the ratings overlay (LFB-403) are still the correct places for full resolver/dealer integration.
 
 ## Decisions log
 

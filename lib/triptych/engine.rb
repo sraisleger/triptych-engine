@@ -109,6 +109,8 @@ module Triptych
       post   "playlists/items",          to: "playlists#create_item",  as: :playlist_items
       patch  "playlists/items/:id/move", to: "playlists#move_item",    as: :move_playlist_item
       delete "playlists/items/:id",      to: "playlists#destroy_item", as: :playlist_item
+      get    "almanac",                  to: "almanac#show",           as: :almanac
+      post   "almanac/lane",             to: "almanac#create_lane",     as: :almanac_lane
       get    "radio",                    to: "radio#show",             as: :radio
       get    "radio/tuning_static",      to: "radio#tuning_static",    as: :radio_tuning_static
       get    "radio/feedback",           to: "radio_feedback#index",   as: :radio_feedback

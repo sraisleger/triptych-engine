@@ -48,6 +48,13 @@ then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
   `WritersRoom::CharacterProfile` directly because `after_create` leaves the
   `character.profile` association cached nil, and the arranger waveform test
   no longer depends on whether catalog audio happens to exist locally.
+- **LFB-405 Timewave Audio first pass** — `/trip/almanac` now provides the
+  astrology/timewave player: server-rendered timewave plot, date tuning,
+  cosmological reading/musical axes, deterministic playlist preview, lane
+  materialization with provenance, and generated-card display. It uses a direct
+  heuristic mapper for now; full resolver/dealer adaptation remains LFB-400/401,
+  and the Virgo playlist card is fixed placeholder artwork pending richer
+  sign/card mapping.
 - **B3 voicing (LFB-600..603)** — `Triptych::Adapters::Voice` wraps OpenRouter
   `/audio/speech`; `Triptych::Radio::Voicer` resolves persona voice metadata
   through the `Writers` seam, writes MP3s under `public/audio/breaks/`, probes
@@ -87,7 +94,9 @@ preview/selection UX touch-ups.
 1. **B4 talk-shorts** — writers_room scene pipeline per channel arc. B3 is
    implemented and live-smoke-verified; remaining voicing work is ears-on
    persona auditions/voice-id assignment and production-provider selection.
-2. **v4 repoint** — TracksetResolver onto the listening model.
+2. **v4 repoint** — TracksetResolver onto the listening model; LFB-405 has a
+   working first-pass Timewave Audio player, but full AxisMapper/Dealer
+   integration and ratings-aware generation remain open.
 3. LFB-010..013 catalog re-analysis — operator says a previous session covered
    it; confirm before scheduling.
 
@@ -109,6 +118,8 @@ compatible `{{slot}}` vars), `MODEL_GUIDANCE.md` (live-verified models).
   files under `VAMP/scripts/` (see `verify_lfb352.rb`) rather than iterating
   one-liners.
 - Phlex: no inline event handlers; pass `form_authenticity_token` into views.
+  Inside Phlex/Rails components, bare `format` resolves to the wrong helper —
+  use `Kernel.format` for numeric formatting.
 - `vendor/wr` is the canonical writers_room reference and is AHEAD of the
   vendored copy on host-compat fixes — sync from it when rot surfaces.
 - writers_room models are fragile legacy: validate chains end-to-end in dev

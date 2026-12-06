@@ -46,6 +46,8 @@ module Triptych
               a(href: "/trip") { "Spread" }
               a(href: "/trip/albums") { "Shelf" }
               a(href: "/trip/catalog") { "Catalog" }
+              a(href: "/trip/almanac") { "Almanac" }
+              a(href: "/trip/radio") { "Wireless" }
               a(href: "/trip/lab") { "Lab" }
             end
           end

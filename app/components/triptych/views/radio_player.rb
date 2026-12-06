@@ -142,6 +142,7 @@ module Triptych
 
               div(class: "backlink") do
                 a(href: "/trip/playlists") { "◂ arranger" }
+                a(href: "/trip/almanac") { "almanac" }
               end
             end
           end
@@ -389,6 +390,7 @@ module Triptych
           .log-meta { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #8a6c34; flex-shrink: 0; }
           .log-empty { padding: 18px; text-align: center; font-family: 'Cinzel', serif; font-size: 12px; color: #a08a5c; font-style: italic; }
 
+          .backlink { display: flex; gap: 16px; justify-content: center; }
           .backlink a { color: rgba(232,244,255,0.35); font-size: 11px; text-decoration: none; letter-spacing: 0.1em; }
           .backlink a:hover { color: rgba(232,244,255,0.7); }
         CSS
