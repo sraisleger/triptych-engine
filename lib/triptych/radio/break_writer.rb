@@ -43,6 +43,7 @@ module Triptych
         user_prompt = builder(persona).build
         model = Triptych::LLM.chat(client: @client).model
         script = Triptych::LLM.chat(client: @client).ask(user_prompt, system: system_prompt).content.strip
+        raise Triptych::Error, "the model returned an empty script" if script.blank?
 
         Break.create!(
           name: "#{@kind.tr('_', ' ')} — #{song_title}",

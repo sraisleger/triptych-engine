@@ -15,8 +15,8 @@ module Triptych
     #   - floating breaks (callsign/commercial) by cadence: on tune-in and
     #     every `callsign_every` items, rotating through the pool in seq order
     #   - at most `talk_short_cap` talk-shorts per pass (one listen)
-    #   - only approved breaks air; unvoiced breaks (no asset) are skipped
-    #     at playback time, not here — the player just moves on
+    #   - only approved breaks air; unvoiced breaks (no asset) stay out of
+    #     the schedule entirely so they cannot create silent dead-air slots
     module Schedule
       DEFAULTS = {
         "callsign_every" => 3,
@@ -89,6 +89,7 @@ module Triptych
                              .where(parent_id: [lane.id, nil, ""])
                              .ordered
                              .to_a
+                             .select(&:voiced?)
       end
 
       # Channel-scoped beats shared. Resolution is per song_key + placement;

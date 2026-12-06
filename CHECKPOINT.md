@@ -74,6 +74,13 @@ then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
   Fish free returned a 29,675-byte MP3 (1.85s); HeyGen free returned PCM with
   `bram` and ffmpeg normalization produced a 16,100-byte MP3 (1.65s). Full host
   triptych integration suite: 49 runs, 252 assertions, 0 failures.
+- **Break-library operations hardening** — `/trip/radio/breaks` is now a
+  full-width operations surface: status summary, generated-content index grouped
+  by draft/approved/retired, attachment metadata (channel/song/placement/audio),
+  a right-side operator-flow rail, larger readable form controls, and explicit
+  approved-but-unvoiced warnings. Schedule behavior now excludes unvoiced
+  approved breaks instead of inserting silent dead-air slots, and BreakWriter
+  refuses to persist empty model output.
 
 **Operator parallel work (committed):** Web Audio tuning transitions with
 static sweeps + distance-aware timing (TOUCH_UPS.md, archived); arranger
