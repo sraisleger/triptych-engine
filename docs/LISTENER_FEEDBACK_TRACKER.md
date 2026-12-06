@@ -173,6 +173,12 @@ Depends on B3 and v4.
 - `Triptych::Adapters::Voice` is the provider seam; `Triptych::Radio::Voicer` owns asset writing, PCM→MP3 normalization, duration probing, and break metadata. `Triptych::Radio::Writers.voice_profile_for` preserves the writers_room boundary rule.
 - Host integration suite green after B3: 49 runs, 252 assertions, 0 failures. Live service smokes in test env wrote a real Fish MP3 and a real HeyGen PCM take converted to MP3, probed durations, and cleaned up their own rows/files.
 
+### 2026-12-05 break-library operations hardening
+
+- `/trip/radio/breaks` was redesigned as the operational control surface rather than replaced by writers_room: generated-content index grouped by review/approval/retirement state, attachment metadata (channel/song/placement/source/audio), status summary, larger readable controls, and a right-side operator-flow rail.
+- Air-readiness invariant clarified and enforced: approved but unvoiced breaks no longer enter the wireless schedule or create silent dead-air slots. Empty BreakWriter output now fails instead of persisting a blank draft.
+- Verification: focused radio-break suite `17 runs, 66 assertions, 0 failures`; full host triptych integration suite `62 runs, 361 assertions, 0 failures`; Impeccable detector scan clean for the rewritten surface.
+
 ### 2026-12-05 v4 outcomes (LFB-405)
 
 - `/trip/almanac` is the first-pass astrology/timewave player, titled **Timewave Audio**. It reads `WritersRoom::Engines::Divination::CosmologicalClock#full_reading` without modifying writers_room internals, maps macro/moderate/micro cycles into energy/tempo/brightness/mode/mood axes, ranks acoustically-profiled `AudioProfiler` rows, sequences them by novelty trend, and materializes the result as a normal radio lane with reading/selection provenance.
