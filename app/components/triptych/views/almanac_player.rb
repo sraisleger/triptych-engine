@@ -68,6 +68,7 @@ module Triptych
             a(href: "/trip/radio") { "Wireless" }
             a(href: "/trip/readings") { "Readings" }
             a(href: "/trip/almanac", class: "active") { "Almanac" }
+            a(href: "/trip/hexagram") { "Hexagram" }
           end
         end
       end

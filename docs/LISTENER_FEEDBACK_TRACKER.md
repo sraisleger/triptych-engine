@@ -117,11 +117,11 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
 
 Gated by P0.
 
-- [ ] **LFB-400** (L) Re-point `Divination::TracksetResolver` from the sqlite med db to multiplex catalog + audio_profiles (sibling resolver; keep the old one for the stem world)
+- [x] **LFB-400** (L) Re-point `Divination::TracksetResolver` from the sqlite med db to multiplex catalog + audio_profiles — first-pass `AudioProfileResolver` sibling resolves AxisMapper pool queries over full-track `AudioProfiler` rows, maps tarot card names to keyword terms, applies hard energy/tempo/vocal/time-signature constraints when possible, and returns a clearly marked relaxed-fit set when the catalog cannot satisfy the cast. `TracksetResolver` remains untouched for the stem/MED world
 - [ ] **LFB-401** (M) Rewire `Recommend::Dealer` candidates from seams/takes to full tracks
 - [ ] **LFB-402** (M) Tarot player: spreads/readings UI → generated lane → radio playback
 - [ ] **LFB-403** (S) Ratings overlay in generation: favs lock, downs drop, similarity fills
-- [ ] **LFB-404** (M) Hexagram player: casting UI → `hexagram_state` → Dealer (backend: `IChingData`, `HexagramMapping`)
+- [x] **LFB-404** (M) Hexagram player: casting UI → `hexagram_state` → Dealer — first-pass **Hexagram Audio** at `/trip/hexagram`: procedural primary/transformed oracle plates, explicit 64-hexagram + changing-line tuning, random cast, tarot anchor selection, spread-template consequence panel, Dealer resolution through `AudioProfileResolver`, lane materialization with cast/spread/item provenance, and generated playlist visibility in radio
 - [x] **LFB-405** (M) Astrology/timewave player: UI over `CosmologicalClock#full_reading` → axes → lane — first-pass **Timewave Audio** at `/trip/almanac`: server-rendered timewave chart, date tuning, reading/axes panels, deterministic acoustic/semantic playlist preview, lane materialization with provenance, and generated-card display (TW/Virgo artwork is a fixed placeholder pending sign/card mapping). Uses a direct heuristic mapper while LFB-400/401 resolver/dealer adaptation remains open
 - [x] **LFB-406** (S) Dial transition: port the multiplex canonical effect (`engines/prj/multiplex`)
 
@@ -129,13 +129,13 @@ Gated by P0.
 
 Depends on B1; lyric context gated by P0.
 
-- [~] **LFB-500** — done: ChannelArc deterministic 6-act mapping, unit-tested — (S) `Triptych::Radio::ChannelArc.for(lane)`: position → `SCENE_PHASES`; `SectionPhaseMapper` energy tie-break. Unit tests
-- [~] **LFB-501** — Writers.persona_for seam written + reuse verified in unit tests, but writers_room model layer is BROKEN IN HOST (see PUNCHLIST P-3): persona_for returns nil until fixed — (M) `Triptych::Radio::Writers.persona_for(channel)` → WR `Character` + `PersonalityCard` (station `Project` per channel; OD-3)
-- [~] **LFB-502** — done: radio_breaks.yml pack — BreakLength/DjEnergy/SongReference/OnairPersona + 3 presets — (S) `config/prompt_controls/radio_breaks.yml` control pack + presets for dj_intro / dj_outro / callsign / commercial (via `Triptych::Prompts`)
-- [~] **LFB-503** — done: BreakWriter drafts with full provenance (model/preset/timestamp); graceful persona-less degradation verified live in dev — (M) `Triptych::Radio::BreakWriter`: assembles the spec's generator context, calls `Triptych::LLM` (dev-free default), saves `status: draft` + provenance
+- [x] **LFB-500** — done: ChannelArc deterministic 6-act mapping, unit-tested — (S) `Triptych::Radio::ChannelArc.for(lane)`: position → `SCENE_PHASES`; `SectionPhaseMapper` energy tie-break. Unit tests
+- [x] **LFB-501** — Writers.persona_for seam verified in host after B1.5 repair — (M) `Triptych::Radio::Writers.persona_for(channel)` → WR `Character` + `PersonalityCard` (station `Project` per channel; OD-3)
+- [x] **LFB-502** — done: radio_breaks.yml pack — BreakLength/DjEnergy/SongReference/OnairPersona + 3 presets — (S) `config/prompt_controls/radio_breaks.yml` control pack + presets for dj_intro / dj_outro / callsign / commercial (via `Triptych::Prompts`)
+- [x] **LFB-503** — done: BreakWriter drafts with full provenance (model/preset/timestamp); graceful persona-less degradation verified live in dev — (M) `Triptych::Radio::BreakWriter`: assembles the spec's generator context, calls `Triptych::LLM` (dev-free default), saves `status: draft` + provenance
 - [x] **LFB-504** (S) Visible model badge on the generate action (TAP design rule)
 - [x] **LFB-505** — approve/retire/redraft + inline script editing in library (edits drop provenance data merge-safe) — (M) Approval UI: edit script, approve/retire; only `approved` is scheduled
-- [~] **LFB-506** — done: last 5 same-song breaks enter prompt as ALREADY SAID — (S) Repeat-avoidance: include recent channel breaks in context; test with a stub LLM client
+- [x] **LFB-506** — done: last 5 same-song breaks enter prompt as ALREADY SAID — (S) Repeat-avoidance: include recent channel breaks in context; test with a stub LLM client
 
 ## B3 — Voicing
 
@@ -177,7 +177,13 @@ Depends on B3 and v4.
 
 - `/trip/almanac` is the first-pass astrology/timewave player, titled **Timewave Audio**. It reads `WritersRoom::Engines::Divination::CosmologicalClock#full_reading` without modifying writers_room internals, maps macro/moderate/micro cycles into energy/tempo/brightness/mode/mood axes, ranks acoustically-profiled `AudioProfiler` rows, sequences them by novelty trend, and materializes the result as a normal radio lane with reading/selection provenance.
 - The timewave chart is server-rendered SVG from `Triptych::Divination::TimewaveSeries`, using the existing `TimewaveData` table rather than the fractal-almanac TypeScript wave generator. Plot divisions retune the date; reading and axes sit side-by-side beneath the plot; historical/divination resonance precedes the generated playlist.
-- Generated playlists currently show fixed `cards/TW/virgo.jpeg` artwork as an explicit placeholder. Real sign/hexagram/card mapping remains future visual work. LFB-400/401 and the ratings overlay (LFB-403) are still the correct places for full resolver/dealer integration.
+- Generated playlists currently show fixed `cards/TW/virgo.jpeg` artwork as an explicit placeholder. Real sign/hexagram/card mapping remains future visual work. LFB-401 and the ratings overlay (LFB-403) are still the correct places for Recommend/live-remix and listener-feedback integration.
+
+### 2026-12-05 v4 outcomes (LFB-400/404)
+
+- `Triptych::Divination::AudioProfileResolver` is the first multiplex/full-track resolver sibling. It resolves AxisMapper pool queries over `AudioProfiler::AudioProfile` acoustic/semantic data, maps tarot-card names into keyword terms, enforces compatible energy/tempo/vocal/time-signature constraints, and falls back to a marked relaxed-fit sequence when the catalog cannot satisfy a cast. `Triptych::Divination::TracksetResolver` remains intact for the MED/stem world, so this closes the first-pass LFB-400 need without disrupting live-remix internals.
+- `/trip/hexagram` is the first-pass **Hexagram Audio** player. It uses `IChingData` rather than duplicating hexagram data, supports random and explicit casts, displays procedural primary/transformed oracle plates, maps changing lines through `SpreadTemplates`, resolves the resulting spread through the existing `Divination::Dealer`, and materializes the sequence as a normal radio lane with provenance. `PlaylistLane` now shares lane materialization with the Timewave player.
+- Verification: focused hexagram suite `11 runs, 104 assertions, 0 failures`; full host triptych integration suite `60 runs, 356 assertions, 0 failures`. Impeccable detector found no new issue in the hexagram surface; it still reports the pre-existing arranger side-tab warning at `playlist_arranger.rb`.
 
 ## Decisions log
 

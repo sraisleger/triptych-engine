@@ -52,9 +52,19 @@ then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
   astrology/timewave player: server-rendered timewave plot, date tuning,
   cosmological reading/musical axes, deterministic playlist preview, lane
   materialization with provenance, and generated-card display. It uses a direct
-  heuristic mapper for now; full resolver/dealer adaptation remains LFB-400/401,
-  and the Virgo playlist card is fixed placeholder artwork pending richer
-  sign/card mapping.
+  heuristic mapper for now; the Virgo playlist card is fixed placeholder artwork
+  pending richer sign/card mapping.
+- **LFB-400/404 resolver + Hexagram Audio first pass** —
+  `Triptych::Divination::AudioProfileResolver` is the multiplex/full-track
+  sibling resolver (the MED/stem `TracksetResolver` is unchanged), and
+  `/trip/hexagram` now casts or tunes six lines, derives primary/transformed
+  hexagrams and spread templates through existing WritersRoom I Ching/tarot
+  APIs, deals a playlist through AxisMapper/Dealer into audio profiles, and
+  materializes it as a normal radio lane with cast/spread/item provenance.
+  Small catalogs can return a clearly marked relaxed-fit selection when the
+  cast constraints are unsatisfiable. Focused hexagram suite: 11 runs,
+  104 assertions, 0 failures; full host triptych suite after the change:
+  60 runs, 356 assertions, 0 failures.
 - **B3 voicing (LFB-600..603)** — `Triptych::Adapters::Voice` wraps OpenRouter
   `/audio/speech`; `Triptych::Radio::Voicer` resolves persona voice metadata
   through the `Writers` seam, writes MP3s under `public/audio/breaks/`, probes
@@ -94,9 +104,10 @@ preview/selection UX touch-ups.
 1. **B4 talk-shorts** — writers_room scene pipeline per channel arc. B3 is
    implemented and live-smoke-verified; remaining voicing work is ears-on
    persona auditions/voice-id assignment and production-provider selection.
-2. **v4 repoint** — TracksetResolver onto the listening model; LFB-405 has a
-   working first-pass Timewave Audio player, but full AxisMapper/Dealer
-   integration and ratings-aware generation remain open.
+2. **v4 completion** — the audio-profile resolver now exists as the multiplex
+   sibling and powers Hexagram Audio, but `Recommend::Dealer` still serves the
+   seam/take live-remix world; tarot-player UI and ratings-aware generation
+   remain open.
 3. LFB-010..013 catalog re-analysis — operator says a previous session covered
    it; confirm before scheduling.
 

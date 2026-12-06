@@ -67,9 +67,14 @@ module Triptych
 
     def materialize_lane!(result, date)
       reading = result[:reading]
-      lane = Triptych::Playlists::Lane.create!(
+      tracks = result[:selections].map do |selection|
+        selection.merge(snapshot: snapshot_for(selection[:profile], selection))
+      end
+
+      Triptych::Divination::PlaylistLane.new.call(
         name: lane_name(date),
-        data: {
+        tracks: tracks,
+        provenance: {
           "origin" => "cosmological_almanac",
           "reading_date" => date.iso8601,
           "generated_at" => Time.current.iso8601,
@@ -79,16 +84,6 @@ module Triptych
           "season" => reading.dig(:moderate, :season).to_s
         }
       )
-
-      result[:selections].each do |selection|
-        profile = selection[:profile]
-        lane.add_item!(
-          file_path: profile.file_path,
-          audio_profile_id: profile.id,
-          snapshot: snapshot_for(profile, selection)
-        )
-      end
-      lane
     end
 
     def lane_name(date)

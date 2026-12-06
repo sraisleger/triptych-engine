@@ -143,6 +143,7 @@ module Triptych
               div(class: "backlink") do
                 a(href: "/trip/playlists") { "◂ arranger" }
                 a(href: "/trip/almanac") { "almanac" }
+                a(href: "/trip/hexagram") { "hexagram" }
               end
             end
           end
