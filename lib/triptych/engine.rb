@@ -131,6 +131,16 @@ module Triptych
       patch  "radio/breaks/:id",         to: "radio_breaks#update",    as: :radio_break
       delete "radio/breaks/:id",         to: "radio_breaks#destroy"
 
+      # Storyboard dream-map editor — backend-first S1 operator surface
+      get   "storyboard",                    to: "storyboard#show", as: :storyboard
+      get   "storyboard/:realm",             to: "storyboard#show", as: :storyboard_realm
+      get   "storyboard/:realm/:song_key",   to: "storyboard#show", as: :storyboard_scene
+      patch "storyboard/scenes/:scene_id",   to: "storyboard#update_scene", as: :storyboard_update_scene
+      post  "storyboard/scenes/:scene_id/draft_structure", to: "storyboard#draft_structure", as: :storyboard_draft_structure
+      post  "storyboard/frames/:frame_id/plates", to: "storyboard#upload_plate", as: :storyboard_upload_plate
+      post  "storyboard/plates/:plate_id/activate", to: "storyboard#activate_plate", as: :storyboard_activate_plate
+      patch "storyboard/frames/:frame_id",    to: "storyboard#update_frame", as: :storyboard_update_frame
+
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings
       get "lab",     to: "lab#index",     as: :lab
