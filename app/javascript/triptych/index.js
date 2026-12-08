@@ -12,6 +12,7 @@ import StyleStudioController from "triptych/controllers/style_studio_controller"
 import PromptStudioController from "triptych/controllers/prompt_studio_controller"
 import LyricStudioController from "triptych/controllers/lyric_studio_controller"
 import ProductionController from "triptych/controllers/production_controller"
+import StoryboardTimelineController from "triptych/controllers/storyboard_timeline_controller"
 
 application.register("triptych--spread", SpreadController)
 application.register("triptych--transport", TransportController)
@@ -26,3 +27,4 @@ application.register("triptych--style-studio", StyleStudioController)
 application.register("triptych--prompt-studio", PromptStudioController)
 application.register("triptych--lyric-studio", LyricStudioController)
 application.register("triptych--production", ProductionController)
+application.register("triptych--storyboard-timeline", StoryboardTimelineController)

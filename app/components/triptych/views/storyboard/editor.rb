@@ -125,7 +125,7 @@ end
         # ── Scene editor ─────────────────────────────────────────────────────
 
         def render_scene
-          section(class: "scene", data: { controller: "storyboard-timeline", "storyboard-timeline-audio-url-value": @item&.stream_url.to_s, "storyboard-timeline-pending-value": scene_has_pending? }) do
+          section(class: "scene", data: { controller: "triptych--storyboard-timeline", "triptych--storyboard-timeline-audio-url-value": @item&.stream_url.to_s, "triptych--storyboard-timeline-pending-value": scene_has_pending? }) do
             div(class: "scenerow") do
               a(href: "/trip/storyboard/#{@board.realm}") { "← board" }
               h2 { @scene.name }
@@ -163,28 +163,28 @@ end
           return unless @item && @timing&.duration_ms.to_i.positive?
           duration = @timing.duration_ms
           snap_json = JSON.generate(@timing.snap_targets)
-          div(class: "timeline", data: { "storyboard-timeline-target": "lane", duration_ms: duration, snap_targets: snap_json }) do
-            div(class: "tl-wave", data: { "storyboard-timeline-target": "scrubber", action: "click->storyboard-timeline#scrub" }) do
+          div(class: "timeline", data: { "triptych--storyboard-timeline-target": "lane", duration_ms: duration, snap_targets: snap_json }) do
+            div(class: "tl-wave", data: { "triptych--storyboard-timeline-target": "scrubber", action: "click->triptych--storyboard-timeline#scrub" }) do
               img(src: @waveform_url, alt: "waveform", draggable: false) if @waveform_url
               @scene.frames.select { |f| f.status != "retired" && f.in_ms && f.out_ms }.each do |f|
                 left = (f.in_ms.to_f / duration * 100).round(3)
                 width = ((f.out_ms - f.in_ms).to_f / duration * 100).round(3)
                 div(class: "tl-frame #{f.status}", style: "left:#{left}%;width:#{width}%", title: "#{f.name} #{f.in_ms}–#{f.out_ms} — drag to move, edges to resize",
-                    data: { frame_id: f.id, in_ms: f.in_ms, out_ms: f.out_ms, action: "pointerdown->storyboard-timeline#startDrag" }) do
+                    data: { frame_id: f.id, in_ms: f.in_ms, out_ms: f.out_ms, action: "pointerdown->triptych--storyboard-timeline#startDrag" }) do
                   div(class: "tl-edge l", data: { edge: "left" }) { "" }
                   div(class: "tl-edge r", data: { edge: "right" }) { "" }
                 end
               end
-              div(class: "tl-playhead", data: { "storyboard-timeline-target": "playhead" }) { "" }
+              div(class: "tl-playhead", data: { "triptych--storyboard-timeline-target": "playhead" }) { "" }
             end
             render_section_row(duration)
             render_lines_row(duration)
             render_beats_row(duration)
             div(class: "tl-transport") do
-              button(type: "button", data: { action: "storyboard-timeline#toggle" }) { "play / pause" }
-              span(data: { "storyboard-timeline-target": "clock" }) { "0:00" }
-              button(type: "button", class: "layerbtn", data: { action: "storyboard-timeline#toggleLines" }) { "L lines" }
-              button(type: "button", class: "layerbtn", data: { action: "storyboard-timeline#toggleBeats" }) { "B beats" }
+              button(type: "button", data: { action: "triptych--storyboard-timeline#toggle" }) { "play / pause" }
+              span(data: { "triptych--storyboard-timeline-target": "clock" }) { "0:00" }
+              button(type: "button", class: "layerbtn", data: { action: "triptych--storyboard-timeline#toggleLines" }) { "L lines" }
+              button(type: "button", class: "layerbtn", data: { action: "triptych--storyboard-timeline#toggleBeats" }) { "B beats" }
               span(class: "tl-hint") { "space play · ←/→ seek · L/B layers · drag frames to move, edges to resize (snap: sections/lines, +beats when visible)" }
             end
           end
@@ -203,7 +203,7 @@ end
 
         def render_lines_row(duration)
           return if @timing.lines.empty?
-          div(class: "tl-row lines", style: "display:none", data: { "storyboard-timeline-target": "linesLayer" }) do
+          div(class: "tl-row lines", style: "display:none", data: { "triptych--storyboard-timeline-target": "linesLayer" }) do
             @timing.lines.each do |line|
               left = (line["start_ms"].to_f / duration * 100).round(3)
               width = [((line["end_ms"] - line["start_ms"]).to_f / duration * 100).round(3), 0.3].max
@@ -214,7 +214,7 @@ end
 
         def render_beats_row(duration)
           return if @timing.beats_ms.empty?
-          div(class: "tl-row beats", style: "display:none", data: { "storyboard-timeline-target": "beatsLayer" }) do
+          div(class: "tl-row beats", style: "display:none", data: { "triptych--storyboard-timeline-target": "beatsLayer" }) do
             @timing.beats_ms.each do |b|
               left = (b.to_f / duration * 100).round(3)
               div(class: "tl-beat", style: "left:#{left}%") { "" }
@@ -231,7 +231,7 @@ end
             end
             p(class: "rail-note") { "reference only — lyric content enters prompts only via lyric influence settings" }
             @timing.lines.each do |line|
-              div(class: "lyric-line", data: { ms: line["start_ms"], start_ms: line["start_ms"], end_ms: line["end_ms"], "storyboard-timeline-target": "lyricLine", action: "click->storyboard-timeline#seek" }) do
+              div(class: "lyric-line", data: { ms: line["start_ms"], start_ms: line["start_ms"], end_ms: line["end_ms"], "triptych--storyboard-timeline-target": "lyricLine", action: "click->triptych--storyboard-timeline#seek" }) do
                 span(class: "lt") { format_ms(line["start_ms"]) }
                 span(class: "lx") { line["text"].to_s }
               end
@@ -262,7 +262,7 @@ end
         def render_notes_panel
 
 
-          form(class: "notes", action: "/trip/storyboard/scenes/#{@scene.id}", method: "post", data: { action: "focusin->storyboard-timeline#snapshot focusout->storyboard-timeline#autosubmit" }) do
+          form(class: "notes", action: "/trip/storyboard/scenes/#{@scene.id}", method: "post", data: { action: "focusin->triptych--storyboard-timeline#snapshot focusout->triptych--storyboard-timeline#autosubmit" }) do
             input(type: "hidden", name: "authenticity_token", value: @token)
             input(type: "hidden", name: "_method", value: "patch")
             h3 { "prompt & notes" }
@@ -332,7 +332,7 @@ end
               end
               form(action: "/trip/storyboard/frames/#{frame.id}/split", method: "post") do
                 input(type: "hidden", name: "authenticity_token", value: @token)
-                input(type: "hidden", name: "at_ms", value: "", data: { "storyboard-timeline-target": "splitms" })
+                input(type: "hidden", name: "at_ms", value: "", data: { "triptych--storyboard-timeline-target": "splitms" })
                 button(type: "submit") { "split at playhead" }
               end
             end
