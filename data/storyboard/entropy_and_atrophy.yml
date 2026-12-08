@@ -1,0 +1,304 @@
+---
+board:
+  realm: entropy_and_atrophy
+  name: Entropy and Atrophy
+  lane_name: Entropy & Atrophy (WENA)
+  aspect: '9:16'
+  lyric_influence: 'off'
+  key_art_path: assets/LAB/entropy_and_atrophy.png
+anchors:
+- name: Scavenger On Shift
+  kind: figure
+  locked: true
+  prompt_fragment: the scavenger on shift
+- name: Cassette
+  kind: object
+  locked: true
+  prompt_fragment: the cassette, played back wrong
+- name: Punched Timecard
+  kind: object
+  locked: true
+  prompt_fragment: the punched timecard
+- name: All-seeing Eye And Its Tear
+  kind: object
+  locked: true
+  prompt_fragment: the all-seeing eye and its tear
+- name: Fluorescent Flicker
+  kind: object
+  locked: true
+  prompt_fragment: fluorescent flicker
+- name: A Warm Coffee
+  kind: object
+  locked: true
+  prompt_fragment: a warm coffee, a memo in almost-recognised handwriting
+- name: Green-grey And Acid Lime
+  kind: object
+  locked: true
+  prompt_fragment: green-grey and acid lime (#d4e157) on concrete
+scenes:
+- song_key: a-long-and-dead-end-road
+  title: A Long and Dead End Road
+  theme: THE AISLE / THE MAP
+  intertitle: Stay between the lines. The lines are the whole road.
+  motif: Endless cubicle rows under flickering tubes. The scavenger follows a floor
+    plan that is also a map, directed by a PA voice from the back seat, while every
+    aisle curves back to the same timecard machine. A crowned figure watches through
+    conference-room glass.
+  motif_tags:
+  - STRINGS
+  - MAP
+  - AISLE
+  elsewhere: Elsewhere, in dust, a man cuts his strings; in rain, a queen says off
+    with his head.
+  transition: cut
+  motion_note: still first
+- song_key: absolution
+  title: Absolution
+  theme: THE DRAFT / THE FORMS
+  intertitle: I was drafted. I signed the treaties. The river is a water cooler.
+  motif: 'A queue to be drafted into a department with no name: treaties, waivers,
+    a baptism in triplicate. A water cooler gurgles, never full, never helping. A
+    supervisor''s silhouette ascends into the ceiling tiles, leaving a cup of dark
+    wine from the break room.'
+  motif_tags:
+  - DRAFT
+  - FORMS
+  - WATER COOLER
+  elsewhere: Elsewhere, a man kneels in a river that should not exist; a woman descends
+    with wine.
+  transition: cut
+  motion_note: still first
+- song_key: are-we-larping
+  title: Are We LARPing?
+  theme: THE LOCKDOWN / THE ALL-HANDS
+  intertitle: Nobody move. Is this the part where we mean it?
+  motif: 'A mandatory all-hands frozen mid-gesture: hands raised over keyboards, smiles
+    held a beat too long, a camera-headed figure at the door. The PA says stay calm,
+    nobody pull the alarm - the alarm is the PA. A drill that never ends.'
+  motif_tags:
+  - ALL-HANDS
+  - CAMERA HEAD
+  - FROZEN FLOOR
+  elsewhere: Elsewhere, a saloon performs the same danger; a speakeasy holds the same
+    pose.
+  transition: cut
+  motion_note: still first
+- song_key: blind-love-atheist
+  title: Blind Love Atheist
+  theme: THE EMPTY CUBICLE / THE TAPE
+  intertitle: She only exists in here now. The tape remembers her better than I do.
+  motif: In an empty cubicle a cassette plays a voice almost recognised, while the
+    rotten shuffle past like strays. She exists only inside the tape and inside his
+    head - and now, in dark monitor glass, her face looks back, as if she is watching
+    him search.
+  motif_tags:
+  - CASSETTE
+  - EMPTY CUBICLE
+  - STRAYS
+  elsewhere: Elsewhere, he keeps her in a reflection; she keeps him in a mirror. Here,
+    the reflection is the room.
+  transition: cut
+  motion_note: still first
+- song_key: contrition
+  title: Contrition
+  theme: THE FILE / THE INSTRUMENTS
+  intertitle: I sold my shift for a tape. The Eye kept the change.
+  motif: 'A personnel file lies open: a mother who never seemed to care, a father
+    who is a ghost in the org chart, a soul sold for a ring - here, an empty ring
+    binder. The Auditor dissects the scavenger with stapler, letter opener, hole punch.
+    The cross carried is a punched timecard.'
+  motif_tags:
+  - FILE
+  - INSTRUMENTS
+  - TIMECARD
+  elsewhere: Elsewhere, the same ring waits on a rail; the same ring is held over
+    floodwater.
+  transition: cut
+  motion_note: still first
+- song_key: diminishing-returns
+  title: Diminishing Returns
+  theme: THE VENDING MACHINE / THE MINE
+  intertitle: Charleen lives in the machine now. The machine takes timecards.
+  motif: The scavenger mines filing cabinets for something that used to shine and
+    feeds it, coin by coin, into a vending machine humming like a collapsing star.
+    Each drawer holds a smaller version of the same room, the same waiting.
+  motif_tags:
+  - VENDING MACHINE
+  - FILING CABINETS
+  - COLLAPSING STAR
+  elsewhere: Elsewhere, a star folds in over a mine; a diamond sits on a sill in the
+    rain.
+  transition: cut
+  motion_note: still first
+- song_key: distancing
+  title: Distancing
+  theme: THE HUM / THE JUDGMENT PANEL
+  intertitle: "[No words. The fluorescents say it.]"
+  motif: Two figures at opposite ends of the same corridor, minutes apart, one shift
+    apart. A mail cart passes between them; when it clears, the corridor is longer.
+    Above, a wall of dark monitors - one eye - watches. Each is the other's watcher,
+    and the other's ghost.
+  motif_tags:
+  - CORRIDOR
+  - MAIL CART
+  - WIDENING SPACE
+  elsewhere: Elsewhere, a train passes between two figures; a procession crosses a
+    bridge. Here, the cart is the train.
+  transition: cut
+  motion_note: still first
+- song_key: eurydice
+  title: Eurydice
+  theme: THE INFIRMARY / THE LOST-AND-FOUND
+  intertitle: I looked. She was already a ghost. She was always a ghost.
+  motif: A long white conference table where a woman was laid out, once. Now she is
+    a ghost of guilt at the edge of vision - a Saint Anthony in a lost-and-found box,
+    pennies for the eyes of the dead. Look at the Eye and she is there; look for her,
+    and the Eye is only an eye.
+  motif_tags:
+  - INFIRMARY TABLE
+  - LOST-AND-FOUND
+  - PENNIES
+  elsewhere: Elsewhere, he climbs a stair and turns; she climbs a crypt stair and
+    does not.
+  transition: cut
+  motion_note: still first
+- song_key: mood-im-in
+  title: Mood I'm In
+  theme: THE BADGE / THE FILING CABINET
+  intertitle: I kicked the door in. My badge doesn't work anymore.
+  motif: 'Morning after, under the fluorescents: the scavenger sits outside their
+    own cubicle, badge dead in the reader, an apology nailed to the partition from
+    the other side, unread. Behind the blinds, someone files their memories away.
+    The elevator only goes down.'
+  motif_tags:
+  - BADGE
+  - FILING CABINET
+  - ELEVATOR DOWN
+  elsewhere: Elsewhere, he sits on a porch, locked out; she waits beside the door
+    she locked.
+  transition: cut
+  motion_note: still first
+- song_key: next-moves-on-you
+  title: Next Move's On You
+  theme: THE AUDIT / THE SHREDDER
+  intertitle: No way out, no way around, no way through. Next move's on you.
+  motif: 'An audit staged as a board game: pieces swept into ash, a shredder eating
+    the evidence sheet by sheet. The Auditor sits frozen, hand hovering over a move
+    - the file will not close, because the evidence is a love story and the form has
+    no box for it.'
+  motif_tags:
+  - AUDIT
+  - SHREDDER
+  - FENCES
+  elsewhere: Elsewhere, a fuse curls toward the pieces; a candle burns down toward
+    the board.
+  transition: cut
+  motion_note: still first
+- song_key: outlandish
+  title: Outlandish
+  theme: THE DEAD MONITOR / THE BASEMENT
+  intertitle: Madame KnowItAll sees a hive. The hive is this floor.
+  motif: 'A dead monitor in the break room flickers on: a beehive dive bar full of
+    sad people, then flame, then devastation. The facilities manager sharpens a knife,
+    weeping politely. The PA recommends sheltering in the basement archive. Love and
+    ruin, sent.'
+  motif_tags:
+  - DEAD MONITOR
+  - DIVE BAR
+  - BASEMENT
+  elsewhere: Elsewhere, the same bar is already burning; the same bar is filling with
+    water.
+  transition: cut
+  motion_note: still first
+- song_key: rumination-blues
+  title: Rumination Blues
+  theme: THE DESK NAP / THE POP-UPS
+  intertitle: I'll do my resting when I'm dead. The shift ends when I'm dead.
+  motif: The scavenger dozes at the desk while dreams creep in as pop-up windows -
+    the same night, over and over, lying down beside a woman who is not there. The
+    long solo is just the fluorescent hum, going on longer than any song should.
+  motif_tags:
+  - DESK
+  - POP-UPS
+  - HUM
+  elsewhere: Elsewhere, a bed stands roofless in the desert; a bed waits in the rain.
+  transition: cut
+  motion_note: still first
+- song_key: suckerpunch
+  title: Suckerpunch
+  theme: THE CABLES / THE INTERCOM
+  intertitle: I fall. The PA tells me to rise. I rise.
+  motif: 'The scavenger trips over cables between cubicles and falls face down on
+    carpet tiles, drink spilled. Through the intercom, a whisper where the PA should
+    be: because I will haunt you, babe - and you know it''s true. The mailroom catches
+    the fall, and releases it tomorrow.'
+  motif_tags:
+  - CABLES
+  - INTERCOM
+  - FALL
+  elsewhere: Elsewhere, he falls face down in dust; she dips low in a second-line,
+    and rises.
+  transition: cut
+  motion_note: still first
+- song_key: the-gondolier
+  title: The Gondolier
+  theme: THE ELEVATOR OPERATOR / THE CLIPBOARD
+  intertitle: Read the fine print. We are soulmates now. You did this to yourself.
+  motif: 'An elevator operator has been waiting a long time, clipboard in hand. This
+    is the Auditor behind the curtain: the contract is the employment agreement, and
+    the soul ain''t solely yours no more. Doors open on a floor that is also a riverbed;
+    behind him, almost-letters filed "undeliverable."'
+  motif_tags:
+  - OPERATOR
+  - CLIPBOARD
+  - ELEVATOR
+  elsewhere: Elsewhere, the same boat crosses a dry riverbed; the same boat is read,
+    and not boarded.
+  transition: cut
+  motion_note: still first
+- song_key: the-vacuum-of-your-love
+  title: The Vacuum of Your Love
+  theme: THE SHREDDER'S PULL / THE RING BINDER
+  intertitle: The ring binder is empty. The pull is not.
+  motif: 'A vacuum left running overnight pulls everything toward the shredder: hats,
+    cards, cassettes, a small paper ship. At its heart an empty ring binder stands
+    upright, and everything bends toward the hole in it. The ocean is the HVAC; the
+    flood is the break-room sink.'
+  motif_tags:
+  - VACUUM
+  - RING BINDER
+  - PAPER SHIP
+  elsewhere: Elsewhere, the whirlpool is made of dust; the whirlpool is made of floodwater.
+  transition: cut
+  motion_note: still first
+- song_key: vultures
+  title: Vultures
+  theme: THE WATER COOLER / THE ROOF DOOR
+  intertitle: Heaven is locked. The cooler is empty. The vultures stayed.
+  motif: 'Vultures perch on filing cabinets under an exhausted ceiling, circling a
+    water cooler run dry. The roof door stands chained, its keyhole full of dust.
+    A camera-headed figure leans in, helpful, patient: I''m on your side. I know where
+    you hide.'
+  motif_tags:
+  - VULTURES
+  - WATER COOLER
+  - ROOF DOOR
+  elsewhere: Elsewhere, the same gate stands in desert; the same gate stands in a
+    flooded graveyard.
+  transition: cut
+  motion_note: still first
+- song_key: whiskey-sour
+  title: Whiskey Sour
+  theme: THE BREAK ROOM / THE VENDING MACHINE
+  intertitle: She paid with a wink. The debt is mine. The tube dies mid-frame.
+  motif: 'A break room in acid-lime light: a double whiskey sour in a paper cup, a
+    gloved hand setting down no money at all, a snake coiled in the cables, an apple
+    bitten once and browning. Freeze on the wink. The fluorescent tube dies. End abruptly.'
+  motif_tags:
+  - BREAK ROOM
+  - SNAKE
+  - APPLE
+  elsewhere: Elsewhere, he freezes on the same wink; she sets down the same empty
+    glass.
+  transition: cut
+  motion_note: still first

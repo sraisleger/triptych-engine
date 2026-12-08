@@ -100,3 +100,22 @@ namespace :triptych do
     puts "Cleaned up #{count} bridge directories older than #{max_age_days} days"
   end
 end
+
+namespace :triptych do
+  namespace :storyboard do
+    desc "Seed storyboard boards, anchors and scenes from dream-map YAML"
+    task seed: :environment do
+      seed = Triptych::Storyboard::Seed.call
+      puts "Storyboard seed complete:"
+      puts "  Boards:  #{seed.stats[:boards]}"
+      puts "  Anchors: #{seed.stats[:anchors]}"
+      puts "  Scenes:  #{seed.stats[:scenes]}"
+      puts "  Frames:  #{seed.stats[:frames]}"
+      puts "  Plates:  #{seed.stats[:plates]}"
+      if seed.warnings.any?
+        puts "Coverage warnings:"
+        seed.warnings.each { |warning| puts "  - #{warning}" }
+      end
+    end
+  end
+end

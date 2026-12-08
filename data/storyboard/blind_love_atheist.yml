@@ -1,0 +1,268 @@
+---
+board:
+  realm: blind_love_atheist
+  name: Blind Love Atheist
+  lane_name: Blind Love Atheist (BLA)
+  aspect: '9:16'
+  lyric_influence: 'off'
+  key_art_path: assets/LAB/blind_love_atheist.png
+anchors:
+- name: Woman In Indigo And Veil
+  kind: figure
+  locked: true
+  prompt_fragment: the woman in indigo and veil
+- name: Closed Second-line Umbrella
+  kind: object
+  locked: true
+  prompt_fragment: the closed second-line umbrella
+- name: Gold Pocket Watch That Ticks When Unobserved
+  kind: object
+  locked: true
+  prompt_fragment: the gold pocket watch that ticks when unobserved
+- name: Rain That Never Finishes Falling
+  kind: object
+  locked: true
+  prompt_fragment: rain that never finishes falling
+- name: Indigo And Purple With Pocket-watch Gold
+  kind: object
+  locked: true
+  prompt_fragment: indigo and purple with pocket-watch gold (#ffd15c)
+scenes:
+- song_key: a-long-and-dead-end-road
+  title: A Long and Dead End Road
+  theme: THE QUEEN / THE FLOODED STREET
+  intertitle: I said off with his head. I did not say leave.
+  motif: She stands on a dilapidated mansion balcony in a paper crown, second-line
+    ribbons running from her wrists down into a flooded street. Every sign points
+    toward the cemetery. The procession below moves, but never arrives.
+  motif_tags:
+  - CROWN
+  - RIBBONS
+  - FLOODED STREET
+  elsewhere: Elsewhere, in dust, a man cuts his strings.
+  transition: cut
+  motion_note: still first
+- song_key: absolution
+  title: Absolution
+  theme: JUDGE AND JURY / SUNDAY
+  intertitle: I came to forgive you. You were not there to receive it.
+  motif: She descends the mansion stairs into a flooded courtyard carrying a cup of
+    dark wine, past a garden growing through the floorboards. A row of empty chairs
+    faces her like a jury that has already adjourned.
+  motif_tags:
+  - WINE
+  - JURY CHAIRS
+  - GARDEN
+  elsewhere: Elsewhere, a man kneels in a river that should not exist.
+  transition: cut
+  motion_note: still first
+- song_key: are-we-larping
+  title: Are We LARPing?
+  theme: THREAT / MASQUERADE
+  intertitle: If this is pretend, why is no one allowed to leave?
+  motif: 'A speakeasy hold-up frozen mid-gesture: masked dancers with hands raised,
+    brass instruments lifted like weapons, her umbrella pointed at the door. Everyone
+    is smiling. Nobody blinks. The rain outside has stopped mid-fall.'
+  motif_tags:
+  - SPEAKEASY
+  - MASKS
+  - FROZEN TABLEAU
+  elsewhere: Elsewhere, a saloon performs the same danger.
+  transition: cut
+  motion_note: still first
+- song_key: blind-love-atheist
+  title: Blind Love Atheist
+  theme: APPARITION / UNBELIEF
+  intertitle: All love is an apparition. Then why does it keep my hours?
+  motif: In a shuttered bedroom she lays The Lovers face down beside a pocket watch
+    that ticks only when she looks away. In the mirror, a man sits on the bed behind
+    her. In the room, the bed is empty and neatly made.
+  motif_tags:
+  - TAROT
+  - MIRROR
+  - POCKET WATCH
+  elsewhere: Elsewhere, he keeps her in a reflection too.
+  transition: cut
+  motion_note: still first
+- song_key: contrition
+  title: Contrition
+  theme: ORIGIN / THE RING
+  intertitle: I sold my soul for a ring. He kept the change.
+  motif: A mansion doorway painted dark red, two portraits above it - her mother turned
+    to the wall, her father an empty frame. She holds the diamond ring over floodwater
+    and cannot make her hand open.
+  motif_tags:
+  - RING
+  - DOORWAY
+  - PORTRAITS
+  elsewhere: Elsewhere, the same ring waits on a rail.
+  transition: cut
+  motion_note: still first
+- song_key: diminishing-returns
+  title: Diminishing Returns
+  theme: CHARLEEN, FROM INSIDE
+  intertitle: Lock the door behind you. Leave the dream unlocked.
+  motif: She locks the mansion door, then sets a rough diamond on the sill where the
+    rain can reach it. Each facet holds a smaller version of the same room, the same
+    empty side of the bed, the same waiting.
+  motif_tags:
+  - DIAMOND
+  - LOCKED DOOR
+  - RAIN
+  elsewhere: Elsewhere, a star folds in over a mine.
+  transition: cut
+  motion_note: still first
+- song_key: distancing
+  title: Distancing
+  theme: SEPARATION / INSTRUMENTAL
+  intertitle: "[No words. The procession passes.]"
+  motif: She stands on one bank of a black canal as a funeral procession crosses the
+    bridge away from her, umbrellas up, brass muted by mist. When it clears, the bridge
+    is longer and the far bank is another city.
+  motif_tags:
+  - CANAL
+  - PROCESSION
+  - WIDENING SPACE
+  elsewhere: Elsewhere, a train passes between two figures.
+  transition: cut
+  motion_note: still first
+- song_key: eurydice
+  title: Eurydice
+  theme: THE ONE WHO STOPPED FOLLOWING
+  intertitle: I did not disappear. I stopped following.
+  motif: She climbs the steps of a whitewashed crypt into indigo dawn, a rosary trailing
+    from her hand, two pennies left behind on the stone. At the top she does not look
+    back. That is the wound, and the freedom.
+  motif_tags:
+  - CRYPT
+  - ROSARY
+  - PENNIES
+  elsewhere: Elsewhere, he turns to check she is still his.
+  transition: cut
+  motion_note: still first
+- song_key: mood-im-in
+  title: Mood I'm In
+  theme: MORNING AFTER / THE LOCKED DOOR
+  intertitle: I locked the door. Then I waited beside it.
+  motif: 'Grey morning in the mansion: she sits fully dressed beside the door she
+    locked, an apology nailed to its other side, unread. Below the balcony the street
+    runs south toward the bayou, shining like a road.'
+  motif_tags:
+  - DOOR
+  - APOLOGY
+  - ROAD SOUTH
+  elsewhere: Elsewhere, he sits on a porch, locked out.
+  transition: cut
+  motion_note: still first
+- song_key: next-moves-on-you
+  title: Next Move's On You
+  theme: ULTIMATUM / STALEMATE
+  intertitle: Your move. I have been waiting in the wrong world.
+  motif: A chessboard in a shuttered speakeasy, her pieces arranged, his side empty,
+    a candle burning down toward the board. She sits with her hand raised over a move
+    she refuses to make for both of them.
+  motif_tags:
+  - BOARD
+  - CANDLE
+  - EMPTY CHAIR
+  elsewhere: Elsewhere, a fuse curls toward the pieces.
+  transition: cut
+  motion_note: still first
+- song_key: outlandish
+  title: Outlandish
+  theme: PROPHECY / COMEDY
+  intertitle: Love and ruin, sent. Address unknown.
+  motif: The voodoo queen's crystal ball shows a beehive-shaped dive bar filling with
+    water instead of flame, sad drinkers raising their glasses as it rises. Outside,
+    a gambler's wheel turns slowly in the rain, unassisted.
+  motif_tags:
+  - CRYSTAL BALL
+  - DIVE BAR
+  - WHEEL
+  elsewhere: Elsewhere, the same bar is already burning.
+  transition: cut
+  motion_note: still first
+- song_key: rumination-blues
+  title: Rumination Blues
+  theme: SLEEPLESS / HAUNTING
+  intertitle: I do not sleep. The dreams know the address.
+  motif: She sits awake on the edge of a four-poster bed while translucent doubles
+    of the same night file in through the shutters, each lying down on the empty side.
+    Rain ticks against the glass like a second clock.
+  motif_tags:
+  - BED
+  - DOUBLES
+  - RAIN
+  elsewhere: Elsewhere, a bed stands roofless in the desert.
+  transition: cut
+  motion_note: still first
+- song_key: suckerpunch
+  title: Suckerpunch
+  theme: FALL / HAUNTING
+  intertitle: I will haunt you. It is the only address I have.
+  motif: Mid-second-line, she dips low over wet cobblestones, umbrella trailing, veil
+    in the rain - a fall performed as a dance step. Her reflection in the street stays
+    down a beat longer than she does.
+  motif_tags:
+  - SECOND-LINE
+  - REFLECTION
+  - WET STREET
+  elsewhere: Elsewhere, he falls face down in dust.
+  transition: cut
+  motion_note: still first
+- song_key: the-gondolier
+  title: The Gondolier
+  theme: VERDICT / CONTRACT
+  intertitle: Read the fine print. It does not say where he is.
+  motif: A Charon-like gondolier poles a flat boat down a flooded avenue, soggy tickets
+    heaped in the hull. He offers her a contract; she reads it standing in the water,
+    umbrella closed, and does not board. Yet.
+  motif_tags:
+  - GONDOLIER
+  - CONTRACT
+  - TICKETS
+  elsewhere: Elsewhere, the same boat crosses a dry riverbed.
+  transition: cut
+  motion_note: still first
+- song_key: the-vacuum-of-your-love
+  title: The Vacuum of Your Love
+  theme: HOLLOWING / PULL
+  intertitle: The ring is empty. The water keeps pulling.
+  motif: A whirlpool turns in a flooded intersection, dragging tarot cards, a small
+    toy ship and her veil toward a storm drain. At its centre the empty ring stands
+    upright in black water, and everything bends toward the hole in it.
+  motif_tags:
+  - WHIRLPOOL
+  - RING
+  - SHIP
+  elsewhere: Elsewhere, the whirlpool is made of dust.
+  transition: cut
+  motion_note: still first
+- song_key: vultures
+  title: Vultures
+  theme: CIRCLING / LOCKED HEAVEN
+  intertitle: Heaven is a state of mind. Mine is locked.
+  motif: Vultures settle on whitewashed crypts in a flooded graveyard, patient as
+    mourners. The cemetery gate stands chained, its keyhole full of rainwater. She
+    looks up; the birds look down; the procession is late again.
+  motif_tags:
+  - VULTURES
+  - CRYPTS
+  - GATE
+  elsewhere: Elsewhere, the same gate stands in desert.
+  transition: cut
+  motion_note: still first
+- song_key: whiskey-sour
+  title: Whiskey Sour
+  theme: MEETING / FIRST FALL
+  intertitle: I paid with a wink. He is still paying.
+  motif: 'A speakeasy bar in indigo and gold: she sets down an empty glass, no money,
+    a bitten apple beside a snake coiled in the brass foot-rail. The stool next to
+    her is empty, still warm, still turning. End abruptly.'
+  motif_tags:
+  - BAR
+  - SNAKE
+  - APPLE
+  elsewhere: Elsewhere, he freezes on the same wink.
+  transition: cut
+  motion_note: still first
