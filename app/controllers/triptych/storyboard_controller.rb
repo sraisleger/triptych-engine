@@ -11,8 +11,19 @@ module Triptych
       waveform_url = item&.live_profile ? "/trip/playlists/waveforms/#{item.live_profile.id}" : nil
       batch = scene.nil? ? Triptych::Storyboard::BatchPlan.new(board).reconcile! : nil
       timing_changed = scene && scene.timing_changed?(timing)
+      triptych = nil
+      if scene && params[:view] == "triptych"
+        triptych = Triptych::Storyboard::Board::REALMS.map do |realm|
+          board_r = Triptych::Storyboard::Board.for_realm(realm).first
+          scene_r = board_r&.scene_for(scene.song_key)
+          next nil unless scene_r
+          item_r = board_r.lane&.items&.detect { |i| Triptych::Radio::SongKey.for(i) == scene_r.song_key }
+          { board: board_r, scene: scene_r, item: item_r, timing: Triptych::Storyboard::TimingSource.for_item(item_r) }
+        end.compact
+      end
       render html: Views::Storyboard::Editor.new(
-        board:, scene:, item:, timing:, waveform_url:, batch:, timing_changed:,
+        board:, scene:, item:, timing:, waveform_url:, batch:, timing_changed:, triptych:,
+          shuffle: params[:shuffle].presence,
         token: form_authenticity_token, notice: flash[:notice]
       ).render_in(view_context), layout: false
     end

@@ -12,10 +12,12 @@ module Triptych
           "entropy_and_atrophy" => "entropy"
         }.freeze
 
-        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil, batch: nil, timing_changed: false)
+        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil, batch: nil, timing_changed: false, triptych: nil, shuffle: false)
           @board, @scene, @item, @timing, @waveform_url, @batch = board, scene, item, timing, waveform_url, batch
           @token, @notice = token, notice
           @timing_changed = timing_changed
+          @triptych = triptych
+          @shuffle = shuffle
         end
 
         def view_template
@@ -64,10 +66,13 @@ module Triptych
         # ── Board contact sheet ──────────────────────────────────────────────
 
         def render_board
+          return render_shuffle if @shuffle
+
           section do
             div(class: "board-meta") do
               h2 { "seventeen dreams — alphabetical, not ordered" }
               span(class: "coverage") { coverage_text }
+              a(class: "triptych-link", href: "/trip/storyboard/#{@board.realm}?shuffle=1") { "shuffle-5" }
             end
 render_batch_panel if @batch
             div(class: "grid") do
@@ -84,7 +89,24 @@ render_batch_panel if @batch
           "#{approved}/#{scenes.size} scenes with approved frames · #{have_audio}/#{scenes.size} songs in soundtrack lane"
         end
 
-def render_batch_panel
+        # SB-405: shuffle-5 stress test — any five scenes in a realm must
+        # remain intelligible and non-linear. Purely a review surface.
+        def render_shuffle
+          five = @board.scenes.to_a.shuffle(random: Random.new(@shuffle.to_i)).first(5)
+          section do
+            div(class: "scenerow") do
+              a(href: "/trip/storyboard/#{@board.realm}") { "← board" }
+              h2 { "shuffle-5 stress test" }
+              a(class: "triptych-link", href: "/trip/storyboard/#{@board.realm}?shuffle=#{rand(100_000)}") { "↻ reshuffle" }
+            end
+            p(class: "rail-note") { "any five cards in any order must still read as a dream-map — no fixed sequence, no resolution arc" }
+            div(class: "grid") do
+              five.each { |scene| render_scene_card(scene) }
+            end
+          end
+        end
+
+        def render_batch_panel
   div(class: "batch-panel") do
     strong { "generation" }
     span { " #{@batch[:missing]} missing · #{@batch[:pending]} generating · canary: #{@batch[:canary_state]}#{@batch[:unlocked] ? ' · batch unlocked' : ''}" }
@@ -119,17 +141,25 @@ end
             end
             strong { scene.name }
             small { "#{live.size} frame#{'s' if live.size != 1} · #{state}" }
+            lint_count = Triptych::Storyboard::RhymeLint.for_scene(scene).size
+            small(class: "lintchip", title: "rhyme lint warnings") { "⚠ #{lint_count}" } if lint_count.positive?
           end
         end
 
         # ── Scene editor ─────────────────────────────────────────────────────
 
         def render_scene
+          return render_triptych_row if @triptych
+
           section(class: "scene", data: { controller: "triptych--storyboard-timeline", "triptych--storyboard-timeline-audio-url-value": @item&.stream_url.to_s, "triptych--storyboard-timeline-pending-value": scene_has_pending? }) do
             div(class: "scenerow") do
               a(href: "/trip/storyboard/#{@board.realm}") { "← board" }
               h2 { @scene.name }
               render_quality_badge
+              Triptych::Storyboard::RhymeLint.for_scene(@scene).each do |w|
+                span(class: "lintflag", title: w.rule) { "⚠ #{w.message}" }
+              end
+              a(class: "triptych-link", href: "/trip/storyboard/#{@board.realm}/#{@scene.song_key}?view=triptych") { "⇄ elsewhere row" }
             end
             render_timeline
             div(class: "editor") do
@@ -256,6 +286,86 @@ end
           div(class: "suggestions") do
             strong { "suggestions" }
             hints.each { |h| p { h } }
+          end
+        end
+
+        # ── Elsewhere triptych row (SB-400/401/402) ────────────────────────
+        # Same song in all three realms. Columns are proportionally aligned:
+        # frame blocks are percent-positioned against each realm's own
+        # duration, and the shared playhead is the active audio's percent —
+        # honest proportional alignment when rendition durations differ.
+        def render_triptych_row
+          audio = @triptych.find { |c| c[:item]&.stream_url.present? }
+          section(class: "scene triptych-row", data: { controller: "triptych--storyboard-timeline", "triptych--storyboard-timeline-audio-url-value": audio ? audio[:item].stream_url.to_s : "", "triptych--storyboard-timeline-pending-value": false }) do
+            div(class: "scenerow") do
+              a(href: "/trip/storyboard/#{@board.realm}/#{@scene.song_key}") { "← scene" }
+              h2 { "#{@scene.name} — elsewhere" }
+              span(class: "rail-note") { "proportional alignment across renditions; playhead follows #{audio ? audio[:board].realm.tr('_', ' ') : 'no audio'}" }
+            end
+            ref_duration = audio ? audio[:timing].duration_ms.to_i : 0
+            div(class: "timeline", data: { "triptych--storyboard-timeline-target": "lane", duration_ms: ref_duration, snap_targets: "[]" }) do
+              div(class: "tl-wave", data: { "triptych--storyboard-timeline-target": "scrubber", action: "click->triptych--storyboard-timeline#scrub" }) do
+                div(class: "tl-playhead", data: { "triptych--storyboard-timeline-target": "playhead" }) { "" }
+              end
+              div(class: "tl-transport") do
+                button(type: "button", data: { action: "triptych--storyboard-timeline#toggle" }) { "play / pause" }
+                span(data: { "triptych--storyboard-timeline-target": "clock" }) { "0:00" }
+                span(class: "tl-hint") { "scrubbing seeks the shared playhead; columns stay proportional" }
+              end
+            end
+            div(class: "triptych-cols") do
+              @triptych.each { |col| render_triptych_col(col, ref_duration) }
+            end
+          end
+        end
+
+        def render_triptych_col(col, ref_duration)
+          scene = col[:scene]
+          timing = col[:timing]
+          duration = timing&.duration_ms.to_i.positive? ? timing.duration_ms : ref_duration
+          div(class: "triptych-col #{col[:board].realm}") do
+            h3 do
+              a(href: "/trip/storyboard/#{col[:board].realm}/#{scene.song_key}") { col[:board].realm.tr("_", " ") }
+            end
+            div(class: "colframes") do
+              if duration.positive?
+                scene.frames.select { |f| f.status != "retired" && f.in_ms && f.out_ms }.each do |f|
+                  left = (f.in_ms.to_f / duration * 100).round(3)
+                  width = ((f.out_ms - f.in_ms).to_f / duration * 100).round(3)
+                  plate = f.active_plate
+                  div(class: "colframe #{f.status}", style: "left:#{left}%;width:#{width}%", title: "#{f.name} — #{plate ? 'plate' : 'no plate'}") do
+                    if plate&.thumb_url_or_stream
+                      img(src: plate.thumb_url_or_stream, loading: "lazy")
+                    else
+                      span { scene.intertitle.to_s[0, 20] }
+                    end
+                  end
+                end
+              else
+                span(class: "rail-note") { "no audio in lane" }
+              end
+            end
+            render_col_lint(scene)
+            form(class: "colnotes", action: "/trip/storyboard/scenes/#{scene.id}", method: "post", data: { action: "focusin->triptych--storyboard-timeline#snapshot focusout->triptych--storyboard-timeline#autosubmit" }) do
+              input(type: "hidden", name: "authenticity_token", value: @token)
+              input(type: "hidden", name: "_method", value: "patch")
+              label do
+                span { "elsewhere cue" }
+                textarea(name: "elsewhere", rows: 3) { scene.elsewhere.to_s }
+              end
+              label do
+                span { "motif" }
+                textarea(name: "motif", rows: 2) { scene.motif.to_s }
+              end
+            end
+          end
+        end
+
+        def render_col_lint(scene)
+          warnings = Triptych::Storyboard::RhymeLint.for_scene(scene)
+          return if warnings.empty?
+          div(class: "lint") do
+            warnings.each { |w| p(title: w.rule) { "⚠ #{w.message}" } }
           end
         end
 
@@ -412,7 +522,23 @@ end
             .suggestions{font-size:.65rem;opacity:.75;border:1px dashed var(--cobalt,#6e351a);padding:8px;margin-bottom:10px}
             .suggestions p{margin:4px 0}
             .suggestions strong{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em}
-            @media(max-width:1100px){.editor{grid-template-columns:1fr}}
+            .triptych-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+            .triptych-col{border:1px solid var(--cobalt,#6e351a);padding:10px}
+            .triptych-col h3{margin:0 0 8px;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}
+            .colframes{position:relative;height:120px;background:var(--cyc-black-2,#1f140e);overflow:hidden}
+            .colframe{position:absolute;top:0;height:100%;overflow:hidden;border-left:1px solid var(--amber,#ff6b2b)}
+            .colframe img{height:100%;width:100%;object-fit:cover}
+            .colframe span{font-size:.55rem;font-style:italic;padding:4px;display:block}
+            .colframe.approved{border-left-color:#9be29b}
+            .colnotes{margin-top:8px}
+            .colnotes textarea{min-height:40px;font-size:.7rem}
+            .lint{margin-top:8px;font-size:.62rem;color:var(--amber,#ffb45e)}
+            .lint p{margin:3px 0}
+            .lintflag{font-size:.62rem;color:var(--amber,#ffb45e);margin-left:8px}
+            .lintchip{color:var(--amber,#ffb45e)}
+            .triptych-link{font-size:.68rem;margin-left:12px}
+            @media(max-width:1100px){.editor{grid-template-columns:1fr}.triptych-cols{grid-template-columns:1fr}}
+
 
           CSS
           styleset ? "#{styleset.root_css}\n#{base}" : base

@@ -171,8 +171,8 @@ export default class extends Controller {
     if (!this.audio) return
     const ms = this.audio.currentTime * 1000
     const duration = this.durationMs()
-    if (this.hasPlayheadTarget && duration > 0) {
-      this.playheadTarget.style.left = `${(ms / duration) * 100}%`
+    if (duration > 0) {
+      this.playheadTargets.forEach((ph) => { ph.style.left = `${(ms / duration) * 100}%` })
     }
     if (this.hasClockTarget) {
       this.clockTarget.textContent = this.fmt(this.audio.currentTime)
