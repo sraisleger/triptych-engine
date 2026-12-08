@@ -167,7 +167,47 @@ end
       frame.save!
     end
 
+    # SB-600: read-only player contract. Approved frames only, song-relative
+    # timings, image URLs, intertitle cues, transitions — plus the fallback
+    # material the player needs when a scene is thin (§8 fallback chain).
+    def frames
+      board = Triptych::Storyboard::Board.for_realm(params[:realm]).first
+      return render json: { error: "unknown realm" }, status: :not_found unless board
+
+      scene = board.scene_for(params[:song_key])
+      frames = scene ? scene.frames.approved.sort_by { |f| f.in_ms.to_i }.filter_map { |f| frame_contract(f, scene) } : []
+
+      render json: {
+        song_key: params[:song_key],
+        realm: board.realm,
+        frames:,
+        fallback: {
+          key_art_url: board.key_art_url,
+          intertitle: scene&.intertitle,
+          scene_present: scene.present?
+        }
+      }
+    end
+
     private
+
+    def frame_contract(frame, scene)
+      plate = frame.active_plate
+      return nil unless plate&.ready? && plate.file_path.present?
+
+      {
+        start_ms: frame.in_ms.to_i,
+        end_ms: frame.out_ms.to_i.zero? ? nil : frame.out_ms.to_i,
+        image_url: plate.stream_url,
+        intertitle: {
+          text: frame.caption.presence || scene.intertitle.presence,
+          in_ms: frame.intertitle_in_ms,
+          out_ms: frame.intertitle_out_ms
+        },
+        transition_in: frame.transition.presence || "cut"
+      }
+    end
+
 
     def scene_path_for(scene)
       "/trip/storyboard/#{scene.board.realm}/#{scene.song_key}"

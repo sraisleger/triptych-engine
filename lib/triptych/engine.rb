@@ -134,6 +134,7 @@ module Triptych
       # Storyboard dream-map editor — backend-first S1 operator surface
       get   "storyboard",                    to: "storyboard#show", as: :storyboard
       get   "storyboard/:realm",             to: "storyboard#show", as: :storyboard_realm
+      get   "storyboard/:realm/frames",        to: "storyboard#frames", as: :storyboard_frames, defaults: { format: :json }
       get   "storyboard/:realm/:song_key",   to: "storyboard#show", as: :storyboard_scene
       patch "storyboard/scenes/:scene_id",   to: "storyboard#update_scene", as: :storyboard_update_scene
       post  "storyboard/scenes/:scene_id/draft_structure", to: "storyboard#draft_structure", as: :storyboard_draft_structure

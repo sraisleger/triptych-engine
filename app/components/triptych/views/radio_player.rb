@@ -14,10 +14,11 @@ module Triptych
     #   renditions     = profiler variants — DEFERRED to feedback spec v2
     #   feedback keys  = DEFERRED to listener-feedback spec (see docs)
     class RadioPlayer < Triptych::ApplicationComponent
-      def initialize(lanes:, token:, schedules: {})
+      def initialize(lanes:, token:, schedules: {}, visuals: false)
         @lanes = lanes
         @token = token
         @schedules = schedules
+        @visuals = visuals
       end
 
       def view_template
@@ -134,6 +135,24 @@ module Triptych
                 end
               end
 
+              # ---------- storyboard stage (SB-602, behind ?visuals=1) ----------
+              if @visuals
+                div(class: "sb-stage", data_controller: "triptych--storyboard-stage",
+                    data_triptych__storyboard_stage_frames_url_value: "/trip/storyboard/{realm}/frames.json") do
+                  div(class: "sb-viewport", data_triptych__storyboard_stage_target: "viewport") do
+                    div(class: "sb-layer a", data_triptych__storyboard_stage_target: "layerA")
+                    div(class: "sb-layer b", data_triptych__storyboard_stage_target: "layerB")
+                    div(class: "sb-intertitle", data_triptych__storyboard_stage_target: "intertitle", style: "display:none")
+                  end
+                  div(class: "sb-realmrow") do
+                    span(class: "sb-caption") { "— Elsewhere Lens —" }
+                    Triptych::Storyboard::Board::REALMS.each do |r|
+                      button(type: "button", class: "sb-realm", data: { realm: r, "triptych--storyboard-stage-target": "realmBtn", action: "triptych--storyboard-stage#switchRealm" }) { r == "meantime" ? "M" : (r == "blind_love_atheist" ? "B" : "E") }
+                    end
+                  end
+                end
+              end
+
               # ---------- program log ----------
               div(class: "logbook") do
                 div(class: "log-head") { "— Tonight's Program Log —" }
@@ -154,10 +173,12 @@ module Triptych
       private
 
       def payload_json
+        boards_by_lane = Triptych::Storyboard::Board.active.group_by(&:parent_id)
         data = @lanes.map do |lane|
           {
             id: lane.id,
             name: lane.name,
+            realm: boards_by_lane[lane.id]&.first&.realm,
             items: slots_for(lane)
           }
         end
@@ -375,6 +396,19 @@ module Triptych
           }
           .grille-glow { width: 100%; height: 100%; transition: background 0.6s; }
           .grille-glow.on { background: radial-gradient(ellipse 60% 80% at 50% 60%, rgba(255,180,80,0.10), transparent 70%); }
+
+          /* ---------- storyboard stage ---------- */
+          .sb-stage { width: 100%; max-width: 460px; margin-top: 16px; }
+          .sb-viewport { position: relative; width: 100%; aspect-ratio: 9/16; max-height: 520px; overflow: hidden; border: 2px solid #0d0804; border-radius: 6px; background: linear-gradient(180deg, #241705, #120a04); }
+          .sb-layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.9s ease; display: flex; align-items: center; justify-content: center; }
+          .sb-layer.visible { opacity: 1; }
+          .sb-layer.keyart { background-size: cover; opacity: 1; }
+          .sb-intertitle { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font-family: 'Cinzel', serif; font-size: 1rem; color: #f4e8d1; text-shadow: 0 1px 3px #000, 0 0 12px rgba(0,0,0,0.9); padding: 0 20px; pointer-events: none; }
+          .sb-realmrow { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 0 0; }
+          .sb-caption { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #8f6f31; margin-right: 6px; }
+          .sb-realm { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #4a3a28; cursor: pointer; font-family: 'Cinzel', serif; font-size: 11px; color: #b8a37c; background: linear-gradient(180deg, #33241a, #150d06); }
+          .sb-realm.active { color: #ffe9b0; border-color: #c9a24b; box-shadow: 0 0 10px rgba(242,190,90,0.4); }
+          @media (prefers-reduced-motion: reduce) { .sb-layer { transition: none; } }
 
           /* ---------- program log ---------- */
           .logbook {

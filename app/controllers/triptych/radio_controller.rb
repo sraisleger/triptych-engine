@@ -9,7 +9,9 @@ module Triptych
       render html: Triptych::Views::RadioPlayer.new(
         lanes: lanes,
         token: form_authenticity_token,
-        schedules: lanes.index_by(&:id).transform_values { |l| Triptych::Radio::Schedule.for(l) }
+        schedules: lanes.index_by(&:id).transform_values { |l| Triptych::Radio::Schedule.for(l) },
+        visuals: params[:visuals] == "1"
+
       ).render_in(view_context), layout: false
     end
 
