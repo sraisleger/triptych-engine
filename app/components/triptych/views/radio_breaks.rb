@@ -97,9 +97,9 @@ module Triptych
           span(class: "panel-label") { "Fastest path" }
           h2(id: "generate-heading") { "generate a draft" }
           p(class: "panel-copy") do
-            "Choose a channel and kind. The draft lands below for review; it cannot air until approved and voiced."
+            "Choose a channel and kind. Simple drafts appear immediately; talk-shorts are queued as scene jobs. Nothing can air until approved and voiced."
           end
-          div(class: "model-note") { "model · #{@generator_model}" }
+          div(class: "model-note") { "simple scripts · #{@generator_model} · talk-shorts · #{Triptych::Radio::Writers::TalkShort::DEFAULT_DIRECTOR_MODEL}" }
           form(action: "/trip/radio/breaks/generate", method: "post", class: "brk-form") do
             input(type: "hidden", name: "authenticity_token", value: @token)
             div(class: "form-grid two") do
@@ -124,6 +124,10 @@ module Triptych
                   items.each { |id, title| option(value: id) { title } }
                 end
               end
+            end
+            label(class: "field") do
+              span { "Talk-short premise (optional)" }
+              input(type: "text", name: "premise", placeholder: "leave blank for tarot/song-derived premise")
             end
             button(type: "submit", class: "save primary") { "Write draft" }
           end
@@ -272,6 +276,7 @@ module Triptych
               attachment("song", brk.song_key.presence || "floating")
               attachment("audio", brk.voiced? ? "voiced #{brk.duration_sec || '?'}s" : "no voice asset")
               attachment("source", brk.source)
+              attachment("scene cost", scene_cost_label(brk))
             end
             form(action: "/trip/radio/breaks/#{brk.id}", method: "post", class: "edit-form") do
               input(type: "hidden", name: "authenticity_token", value: @token)
@@ -354,12 +359,21 @@ module Triptych
         "muted"
       end
 
+      def scene_cost_label(brk)
+        return "—" unless brk.data_hash.key?("scene_cost")
+
+        cost = Kernel.format("$%.4f", brk.data_hash["scene_cost"].to_f)
+        calls = brk.data_hash["scene_llm_calls"].to_i
+        "#{cost} · #{calls} calls"
+      end
+
       def provenance(brk)
         return "hand-made" if brk.source == "hand"
 
         bits = ["generated"]
         bits << brk.data_hash["model"] if brk.data_hash["model"].present?
         bits << "persona ##{brk.persona_id}" if brk.persona_id.present?
+        bits << "scene ##{brk.wr_scene_id}" if brk.wr_scene_id.present?
         bits.join(" · ")
       end
 
@@ -493,7 +507,7 @@ module Triptych
           .badge.air.ready { color: #a9dc9d; border-color: rgba(169,220,157,.42); }
           .badge.air.warning { color: var(--amber); border-color: var(--amber); }
           .badge.air.muted { color: var(--text-faint); }
-          .attachment-grid { display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; padding: 10px 0; border-top: 1px solid rgba(115,135,216,.14); border-bottom: 1px solid rgba(115,135,216,.14); }
+          .attachment-grid { display: grid; grid-template-columns: repeat(5, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; padding: 10px 0; border-top: 1px solid rgba(115,135,216,.14); border-bottom: 1px solid rgba(115,135,216,.14); }
           .attachment-grid div { min-width: 0; }
           .attachment-grid dt { color: var(--text-faint); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
           .attachment-grid dd { margin: 3px 0 0; color: var(--text-soft); font-size: .74rem; overflow-wrap: anywhere; }

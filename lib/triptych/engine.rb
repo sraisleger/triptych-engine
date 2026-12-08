@@ -111,8 +111,14 @@ module Triptych
       delete "playlists/items/:id",      to: "playlists#destroy_item", as: :playlist_item
       get    "almanac",                  to: "almanac#show",           as: :almanac
       post   "almanac/lane",             to: "almanac#create_lane",     as: :almanac_lane
+      get    "macro",                    to: "macrocosm#show",         as: :macrocosm
+      post   "macro/lane",               to: "macrocosm#create_lane",   as: :macrocosm_lane
       get    "hexagram",                 to: "hexagram#show",          as: :hexagram
       post   "hexagram/playlist",        to: "hexagram#create_playlist", as: :hexagram_playlist
+      get    "tarot",                    to: "tarot#show",             as: :tarot
+      post   "tarot/draw",               to: "tarot#draw",             as: :tarot_draw
+      post   "tarot/playlist",           to: "tarot#create_playlist",  as: :tarot_playlist
+      post   "tarot/deal",               to: "tarot#deal",             as: :tarot_deal
       get    "radio",                    to: "radio#show",             as: :radio
       get    "radio/tuning_static",      to: "radio#tuning_static",    as: :radio_tuning_static
       get    "radio/feedback",           to: "radio_feedback#index",   as: :radio_feedback

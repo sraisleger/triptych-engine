@@ -74,10 +74,27 @@ module Triptych
     end
 
     def resolver
-      Triptych::Divination::AudioProfileResolver.new(
-        profiles: AudioProfiler::AudioProfile.where.not(acoustic_data: nil).order(:title).to_a,
-        limit: params[:limit].presence || Triptych::Divination::AudioProfileResolver::DEFAULT_LIMIT
-      )
+      @resolver ||= begin
+        profiles = AudioProfiler::AudioProfile.where.not(acoustic_data: nil).order(:title).to_a
+        limit = (params[:limit].presence || Triptych::Divination::AudioProfileResolver::DEFAULT_LIMIT).to_i.clamp(6, 16)
+        if honor_ratings?
+          Triptych::Divination::RatingsOverlay::Resolver.new(
+            overlay: Triptych::Divination::RatingsOverlay.from_feedback, profiles: profiles, limit: limit
+          )
+        else
+          Triptych::Divination::AudioProfileResolver.new(profiles: profiles, limit: limit)
+        end
+      end
+    end
+
+    def honor_ratings?
+      params[:ratings].to_s != "0"
+    end
+
+    def overlay_summary
+      return { "honored" => false } unless resolver.respond_to?(:summary)
+
+      resolver.summary.merge("honored" => true)
     end
 
     def generated_lane
@@ -109,7 +126,8 @@ module Triptych
           spread: spread_snapshot(reading),
           axes: reading[:axes],
           pool_query: reading[:pool_query],
-          trackset_count: reading[:trackset_count]
+          trackset_count: reading[:trackset_count],
+          ratings_overlay: overlay_summary
         }
       )
     end

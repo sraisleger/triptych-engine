@@ -43,7 +43,8 @@ module Triptych
             rating: row.rating,
             file_path: row.read_data("file_path"),
             song_title: row.read_data("song_title"),
-            audio_profile_id: row.read_data("audio_profile_id")
+            audio_profile_id: row.read_data("audio_profile_id"),
+            rated_at: row.created_at
           }
         end
       end
@@ -55,10 +56,26 @@ module Triptych
         nil
       end
 
+      # Song-level dedupe (operator rule 2026-12-06): variations of one song
+      # are separate membership keys, but the lane may only ever carry one
+      # rendition of a song. The most recently fav'd rendition wins; the rest
+      # drop out of membership and are soft-deleted below.
+      def dedupe_favs_by_song(favs)
+        winners = {}
+        favs.each do |key, fav|
+          song = Triptych::Radio::SongKey.from_title(
+            fav[:song_title].presence || File.basename(fav[:file_path].to_s, ".*")
+          )
+          winner = [winners[song], [key, fav]].compact.max_by { |(_, f)| f[:rated_at] || Time.at(0) }
+          winners[song] = winner
+        end
+        winners.values.to_h
+      end
+
       # Recompute membership. Returns the lane.
       def sync!
         lane = find_or_create_lane!
-        favs = latest_by_song.select { |_, v| v[:rating] == "fav" }
+        favs = dedupe_favs_by_song(latest_by_song.select { |_, v| v[:rating] == "fav" })
 
         existing = lane.items.index_by do |item|
           membership_key(item.audio_profile_id, item.file_path)

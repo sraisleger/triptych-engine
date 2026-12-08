@@ -22,32 +22,38 @@ module Triptych
       }.freeze
       HEXAGRAM_MOOD_AXES = %w[chill energetic romantic epic aggressive uplifting happy sexy].freeze
 
-      attr_reader :date, :profiles, :limit
+      attr_reader :date, :profiles, :limit, :overlay, :timewave_zero_date
 
-      def initialize(date:, profiles:, limit: DEFAULT_LIMIT)
+      def initialize(date:, profiles:, limit: DEFAULT_LIMIT, overlay: nil, timewave_zero_date: nil)
         @date = date.to_date
+        @timewave_zero_date = timewave_zero_date
         @profiles = profiles
-        @limit = limit.to_i.clamp(1, 64)
+        @limit = limit.to_i.clamp(6, 16)
+        @overlay = overlay
       end
 
       def call
         reading = clock.full_reading
         axes = axes_for(reading)
         scored = profiles.filter_map { |profile| score_profile(profile, axes) }
-        selected = scored.sort_by { |row| -row[:score] }.first(limit)
+        ranked = scored.sort_by { |row| -row[:score] }
+                       .uniq { |row| Triptych::Radio::SongKey.for_profile(row[:profile]) }
+        overlay_result = overlay&.apply(ranked, limit: limit, fav_profiles: overlay.fav_profiles_in(profiles))
+        selected = overlay_result ? overlay_result[:rows] : ranked.first(limit)
 
         {
           reading: reading,
           axes: axes,
           pool_size: scored.size,
-          selections: sequence(selected, axes[:trend])
+          selections: sequence(selected, axes[:trend]),
+          overlay: overlay_result ? overlay_result[:summary].merge("honored" => true) : { "honored" => false }
         }
       end
 
       private
 
       def clock
-        @clock ||= WritersRoom::Engines::Divination::CosmologicalClock.new(start_date: date)
+        @clock ||= WritersRoom::Engines::Divination::CosmologicalClock.new(start_date: date, timewave_zero_date: timewave_zero_date)
       end
 
       def axes_for(reading)
@@ -78,8 +84,8 @@ module Triptych
       end
 
       def novelty_trend
-        now = WritersRoom::Engines::Divination::TimewaveData.value_for_date(date).to_f
-        before = WritersRoom::Engines::Divination::TimewaveData.value_for_date(date - 3).to_f
+        now = WritersRoom::Engines::Divination::TimewaveData.value_for_date(date, zero_date: timewave_zero_date || WritersRoom::Engines::Divination::TimewaveData::ZERO_POINT).to_f
+        before = WritersRoom::Engines::Divination::TimewaveData.value_for_date(date - 3, zero_date: timewave_zero_date || WritersRoom::Engines::Divination::TimewaveData::ZERO_POINT).to_f
         delta = now - before
         return :stable if delta.abs < 0.01
 

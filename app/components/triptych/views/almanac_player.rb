@@ -67,7 +67,9 @@ module Triptych
             a(href: "/trip/playlists") { "Arranger" }
             a(href: "/trip/radio") { "Wireless" }
             a(href: "/trip/readings") { "Readings" }
+            a(href: "/trip/tarot") { "Tarot" }
             a(href: "/trip/almanac", class: "active") { "Almanac" }
+            a(href: "/trip/macro") { "Macrocosm" }
             a(href: "/trip/hexagram") { "Hexagram" }
           end
         end
@@ -150,6 +152,11 @@ module Triptych
               form(action: "/trip/almanac/lane", method: "post", data: { turbo: "false" }) do
                 input(type: "hidden", name: "authenticity_token", value: @token)
                 input(type: "hidden", name: "date", value: @date.iso8601)
+                input(type: "hidden", name: "ratings", value: "0")
+                label(class: "ratings-toggle") do
+                  input(type: "checkbox", name: "ratings", value: "1", checked: true)
+                  span { "Honor ratings — favs lock, rejects drop" }
+                end
                 button(type: "submit", class: "generate-button") { "Generate playlist" }
               end
             end
@@ -201,17 +208,27 @@ module Triptych
 
       def render_timewave_chart
         raw(Phlex::SGML::SafeValue.new(timewave_svg))
+        div(class: "wave-legend", aria_label: "Timewave series legend") do
+          span(class: "legend-wave canonical") { "continuous novelty" }
+          span(class: "legend-wave line") { "melodic wave" }
+          span(class: "legend-wave trigram") { "harmonic wave" }
+          span(class: "legend-wave hexagram") { "rhythmic wave" }
+          span(class: "legend-note") { "component shapes normalized independently" }
+        end
       end
 
       def timewave_svg
         geometry = chart_geometry
         parts = []
-        parts << %(<svg class="timewave-chart" viewBox="0 0 #{WIDTH.to_i} #{HEIGHT.to_i}" role="img" aria-label="Timewave novelty chart centered on #{@date.iso8601}">)
+        parts << %(<svg class="timewave-chart" viewBox="0 0 #{WIDTH.to_i} #{HEIGHT.to_i}" role="img" aria-label="Timewave novelty and component wave chart centered on #{@date.iso8601}">)
         (0..4).each do |idx|
           y = PAD_Y + (idx * (HEIGHT - (PAD_Y * 2)) / 4.0)
           parts << %(<line x1="#{PAD_X}" x2="#{WIDTH - PAD_X}" y1="#{y.round(2)}" y2="#{y.round(2)}" class="grid-line"></line>)
         end
         parts << %(<polygon points="#{geometry[:area_points]}" class="wave-fill"></polygon>)
+        geometry[:component_series].each do |series|
+          parts << %(<polyline points="#{series[:points]}" class="component-wave #{series[:key]}"></polyline>)
+        end
         parts << %(<polyline points="#{geometry[:line_points]}" class="wave-line"></polyline>)
         geometry[:links].each do |link|
           href = ERB::Util.html_escape(almanac_url(link[:date]))
@@ -226,16 +243,20 @@ module Triptych
       end
 
       def render_sequence
+        transmission_count = @generated_lane ? @generated_lane.items.count : @result[:selections].size
+
         section(class: "sequence-section") do
           div(class: "section-head") do
             div do
               span(class: "panel-label") { "Generated playlist" }
-              h2 { "#{@result[:selections].size} transmissions in the #{axes[:novelty_trend]} current" }
+              h2 { "#{transmission_count} transmissions in the #{axes[:novelty_trend]} current" }
             end
-            span(class: "pool-count") { "#{@result[:pool_size]} profiled candidates considered" }
+            span(class: "pool-count") { sequence_header_meta }
           end
 
-          if @result[:selections].empty?
+          if @generated_lane
+            render Triptych::Views::EmbeddedWireless.new(lane: @generated_lane, token: @token, generated_label: "KTWV")
+          elsif @result[:selections].empty?
             div(class: "empty-state") do
               h3 { "No playable signal" }
               p { "Timewave Audio needs AudioProfiler acoustic data before it can tune a playlist. Import or scan audio first, then return here." }
@@ -249,6 +270,19 @@ module Triptych
             end
           end
         end
+      end
+
+      def sequence_header_meta
+        return "#{@result[:pool_size]} profiled candidates considered" unless @generated_lane
+
+        break_count = generated_schedule.count { |slot| slot[:kind] == "break" }
+        return "no approved station voices in the schedule" unless break_count.positive?
+
+        "#{break_count} approved station #{'voice'.pluralize(break_count)} in the schedule"
+      end
+
+      def generated_schedule
+        @generated_schedule ||= @generated_lane ? Triptych::Radio::Schedule.for(@generated_lane) : []
       end
 
       def render_sequence_row(selection, idx)
@@ -276,49 +310,90 @@ module Triptych
       end
 
       def render_resonance
-        events = Array(reading.dig(:historical_resonance, :events)).first(3)
-        return if events.empty? && reading[:novelty_hexagram].blank?
+        narrative = resonance_narrative
+        events = Array(narrative[:events]).first(3)
+        hexagram = narrative[:hexagram].to_h
+        return if events.empty? && hexagram[:name].blank?
 
         section(class: "resonance-section") do
           div(class: "resonance-copy") do
             span(class: "panel-label") { "Historical resonance" }
-            h2 { "The day is not isolated" }
-            p do
-              "The same date index passes through the historical event table and the novelty hexagram. These are interpretive correspondences, not claims of causality."
-            end
+            h2 { resonance_title(events, narrative[:archive_status]) }
+            p { narrative[:archive_note] }
           end
           div(class: "resonance-list") do
-            if reading[:novelty_hexagram].present?
+            if hexagram[:name].present?
               div(class: "resonance-item hex") do
-                span { "novelty hexagram" }
+                span { novelty_hexagram_meta(hexagram) }
                 strong { novelty_hexagram_label }
+                if hexagram[:above].present? && hexagram[:below].present?
+                  div(class: "hex-structure") { "#{hexagram[:above]} above · #{hexagram[:below]} below" }
+                end
+                p(class: "hex-interpretation") { narrative[:interpretation] }
+              end
+              if narrative[:playlist_backstory].present?
+                div(class: "resonance-item backstory") do
+                  span { "playlist backstory" }
+                  p { narrative[:playlist_backstory] }
+                end
               end
             end
             events.each do |event|
               div(class: "resonance-item") do
-                span { event[:year] || event["year"] }
+                span { event_year_label(event) }
                 strong { event[:hexagram_name] || event["hexagram_name"] }
-                p { event[:event] || event["event"] || event[:name] || event["name"] }
+                p { event[:event] || event["event"] || event[:description] || event["description"] || event[:name] || event["name"] }
               end
             end
           end
         end
       end
 
+      def resonance_title(events, archive_status)
+        return "The day is not isolated" if events.any?
+        return "No recorded echo this year" if archive_status == "no_match"
+
+        "The history shelf is empty"
+      end
+
+      def event_year_label(event)
+        year = event[:year] || event["year"]
+        year_end = event[:year_end] || event["year_end"] || year
+        return year.to_s if year.to_i == year_end.to_i
+
+        "#{year}–#{year_end}"
+      end
+
+      def novelty_hexagram_meta(hexagram)
+        parts = ["novelty hexagram"]
+        parts << "wave #{hexagram[:timewave_position]}" if hexagram[:timewave_position].present?
+        parts << "pressure #{hexagram[:timewave_total]}" if hexagram[:timewave_total].present?
+        parts.join(" · ")
+      end
+
+      def resonance_narrative
+        @resonance_narrative ||= Triptych::Divination::ResonanceNarrative.new(
+          reading: reading,
+          axes: axes,
+          date: @date
+        ).call
+      end
+
       def chart_geometry
         points = @chart[:points]
         min = @chart[:min].to_f
         max = @chart[:max].to_f
-        range = max - min
-        range = 1.0 if range.abs < 0.0001
         inner_w = WIDTH - (PAD_X * 2)
         inner_h = HEIGHT - (PAD_Y * 2)
 
-        coords = points.each_with_index.map do |point, idx|
-          x = PAD_X + (idx.to_f / (points.size - 1) * inner_w)
-          normalized = (point[:value].to_f - min) / range
-          y = (HEIGHT - PAD_Y) - (normalized * inner_h)
-          [x.round(2), y.round(2), point]
+        coords = normalized_chart_coords(points, :value, min, max)
+        component_keys = %i[line trigram hexagram]
+        component_series = component_keys.map do |key|
+          range = @chart[:series_ranges].to_h[key].to_h
+          {
+            key: key,
+            points: normalized_chart_coords(points, key, range[:min] || 0.0, range[:max] || 1.0).map { |x, y, _point| "#{x},#{y}" }.join(" ")
+          }
         end
 
         center_idx = points.each_index.min_by { |idx| (points[idx][:date] - @date).abs } || 0
@@ -339,10 +414,25 @@ module Triptych
         {
           line_points: line_points,
           area_points: area_points,
+          component_series: component_series,
           links: links,
           marker_x: marker[0],
           marker_y: marker[1]
         }
+      end
+
+      def normalized_chart_coords(points, key, min, max)
+        range = max.to_f - min.to_f
+        range = 1.0 if range.abs < 0.0001
+        inner_w = WIDTH - (PAD_X * 2)
+        inner_h = HEIGHT - (PAD_Y * 2)
+
+        points.each_with_index.map do |point, idx|
+          x = PAD_X + (idx.to_f / (points.size - 1) * inner_w)
+          normalized = (point[key].to_f - min.to_f) / range
+          y = (HEIGHT - PAD_Y) - (normalized * inner_h)
+          [x.round(2), y.round(2), point]
+        end
       end
 
       def reading
@@ -451,8 +541,20 @@ module Triptych
           .chart-readout { display: flex; gap: 10px; color: var(--amber); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
           .timewave-chart { display: block; width: 100%; height: clamp(240px, 34vw, 390px); margin-top: 8px; }
           .grid-line { stroke: rgba(126, 154, 211, 0.18); stroke-width: 1; }
-          .wave-fill { fill: rgba(83, 111, 174, 0.16); }
+          .wave-fill { fill: rgba(83, 111, 174, 0.12); }
           .wave-line { fill: none; stroke: var(--cyc-white); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 7px rgba(83, 111, 174, 0.8)); }
+          .component-wave { fill: none; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; opacity: 0.78; }
+          .component-wave.line { stroke: #83d0bf; stroke-dasharray: 2 4; }
+          .component-wave.trigram { stroke: #7e9ad3; stroke-dasharray: 7 4; }
+          .component-wave.hexagram { stroke: var(--rose); }
+          .wave-legend { display: flex; flex-wrap: wrap; gap: 7px 14px; align-items: center; padding: 2px 12px 8px; color: var(--text-faint); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; }
+          .legend-wave { display: inline-flex; align-items: center; gap: 5px; }
+          .legend-wave::before { content: ""; width: 18px; border-top: 2px solid currentColor; }
+          .legend-wave.canonical { color: var(--cyc-white); }
+          .legend-wave.line { color: #83d0bf; }
+          .legend-wave.trigram { color: #7e9ad3; }
+          .legend-wave.hexagram { color: var(--rose); }
+          .legend-note { margin-left: auto; letter-spacing: 0.06em; text-transform: none; }
           .date-needle { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 4 5; }
           .date-point { fill: var(--amber); stroke: var(--cyc-black); stroke-width: 2; filter: drop-shadow(0 0 8px rgba(255, 180, 94, 0.95)); }
           .chart-date-label { fill: var(--amber); font-family: var(--font-data); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; }
@@ -465,6 +567,8 @@ module Triptych
           .plate-section h2 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 7px 0 9px; }
           .plate-section p { color: var(--text-soft); font-size: 12px; margin-bottom: 14px; }
           .generate-button { width: 100%; min-height: 44px; }
+          .ratings-toggle { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; cursor: pointer; font-size: 11px; color: var(--text-soft); }
+          .ratings-toggle input { accent-color: var(--amber); margin: 0; }
           .lane-ready { display: grid; gap: 7px; }
           .lane-ready strong { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.12em; text-transform: uppercase; }
           .lane-ready span:not(.panel-label) { color: var(--text-soft); font-size: 11px; }
@@ -510,6 +614,10 @@ module Triptych
           .resonance-item span { display: block; color: var(--amber); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; }
           .resonance-item strong { display: block; margin-top: 2px; font-size: 12px; }
           .resonance-item p { color: var(--text-soft); font-size: 11px; margin-top: 3px; }
+          .resonance-item .hex-structure { color: var(--rose); font-size: 10px; letter-spacing: 0.08em; margin-top: 5px; text-transform: uppercase; }
+          .resonance-item .hex-interpretation { max-width: 72ch; line-height: 1.55; }
+          .resonance-item.backstory { border-left-color: rgba(255, 180, 94, 0.52); }
+          .resonance-item.backstory p { max-width: 72ch; color: #c6d0e4; line-height: 1.55; }
           @media (max-width: 900px) {
             .masthead, .instrument, .resonance-section { grid-template-columns: 1fr; }
             .date-console { max-width: 430px; }

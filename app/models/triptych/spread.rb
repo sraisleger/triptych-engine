@@ -13,9 +13,20 @@ module Triptych
 
     scope :active, -> { where('expires_at > ?', Time.current) }
     scope :latest, -> { order(drawn_at: :desc) }
+    # Practice readings (tarot player) never stand in for the daily spread.
+    scope :daily, -> { where("COALESCE(json_extract(spread_data, '$.mode'), 'daily') != 'practice'") }
+    scope :practice, -> { where("json_extract(spread_data, '$.mode') = 'practice'") }
 
     def self.for_listener(listener)
-      where(listener: listener).active.latest.first
+      where(listener: listener).daily.active.latest.first
+    end
+
+    def mode
+      spread_data["mode"].presence || "daily"
+    end
+
+    def practice?
+      mode == "practice"
     end
 
     def expired?

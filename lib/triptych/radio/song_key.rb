@@ -25,6 +25,14 @@ module Triptych
         base.parameterize
       end
 
+      # The song identity of an AudioProfiler profile — title when present,
+      # file basename otherwise. Variations of one song share a key, which is
+      # what generated-playlist dedupe keys on.
+      def for_profile(profile)
+        title = profile.title.to_s.presence || File.basename(profile.file_path.to_s, ".*")
+        from_title(title)
+      end
+
       def fallback_title(item)
         File.basename(item.file_path.to_s, ".*")
       end

@@ -2,12 +2,12 @@
 type: checkpoint
 name: triptych-listener-feedback-checkpoint
 description: Consolidated checkpoint for the listener-feedback/radio-break build — supersedes HANDOFF.md, TOUCH_UPS.md, LISTENER_FEEDBACK_SESSION_2026-12-04.md (archived in docs/dev/dec)
-date: 2026-12-05
+date: 2026-12-06
 version: triptych-0.1.0
 status: active
 ---
 
-# Triptych listener-feedback checkpoint — 2026-12-05
+# Triptych listener-feedback checkpoint — 2026-12-06
 
 Single continuity doc for the radio/listener-feedback build. Read this first;
 then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
@@ -81,6 +81,29 @@ then `docs/LISTENER_FEEDBACK_TRACKER.md` (LFB-### items) and
   approved-but-unvoiced warnings. Schedule behavior now excludes unvoiced
   approved breaks instead of inserting silent dead-air slots, and BreakWriter
   refuses to persist empty model output.
+- **B4 talk-shorts first pass (LFB-700..703)** —
+  `Triptych::Radio::Writers.talk_short!` now runs a bounded writers_room scene
+  on the station project with DJ + rotating station guest, Subtext active,
+  Triptych::LLM/SavvyOpenrouter transport, plain-transcript extraction,
+  operator/tarot/song/quiet-lore premise resolution, station-bible
+  context, cost/call provenance, and draft-only human gating. `/trip/radio/breaks/generate` queues `TalkShortJob`; voicing
+  stitches per-speaker HeyGen segments with Fish fallback into one MP3. Final
+  focused host suite: 5 runs, 36 assertions, 0 failures.
+- **v4 completion — Tarot Audio + full-track dealer + ratings overlay
+  (LFB-401/402/403)** — `/trip/tarot` is the first-pass tarot player:
+  four-deck draw surface (standard + Meantime/E&A/BLA album decks with real
+  card artwork), daily-vs-practice spread semantics, song-card anchor locking
+  at the head of the lane, phase-governed playlist generation through
+  `TarotPlaylist`/`AudioProfileResolver`, and a full-track deal row.
+  `Triptych::Recommend::TrackDealer` is the full-track sibling of the seam
+  dealer (deepen/shift/change/wild over AudioProfiler rows; lane members and
+  down-rated songs never dealt). `Triptych::Divination::RatingsOverlay` is the
+  shared ratings policy across all three divination players (downs drop, favs
+  lock capped at half, similarity fills via `TrackSimilarity`); almanac and
+  hexagram surfaces gained the same honor-ratings toggle. Live-verified in
+  dev end-to-end: draw → 14-track lane across four phase cards → deal append
+  at seq 15 → lane preselected in the wireless. Combined divination/player
+  suite: 34 runs, 249 assertions, 0 failures. **All v4 items are now closed.**
 
 **Operator parallel work (committed):** Web Audio tuning transitions with
 static sweeps + distance-aware timing (TOUCH_UPS.md, archived); arranger
@@ -106,17 +129,65 @@ preview/selection UX touch-ups.
 - Schema: no new migrations without VAMP-context sign-off; prefer general
   schema (objs/conxs/locs/msgs). Inventory: `docs/SCHEMA_INVENTORY_2026-12-05.md`.
 
+## B4 session decisions (2026-12-05)
+
+Operator decisions from the B4 context pass:
+
+- **Execution:** talk-short generation should run as a **background job**, not
+  a synchronous library request.
+- **Cast/premise:** first pass uses the **station DJ plus a rotating
+  station-appropriate guest/caller**. Use `Tarot::StaticStorylines` when lane
+  provenance carries tarot/hexagram context; otherwise derive premise from
+  song mood/theme and midpoint/falling_action arc placement.
+- **Voice casting:** development multi-voice output should assign distinct
+  verified HeyGen free voices (`bram`/`gareth`/`nadine`/`tabitha`) per speaker,
+  with Fish default as fallback.
+- **Host context:** B4 implementation should be resumed from the **VAMP app
+  root**, not the isolated engine workspace, because scene execution may need
+  host-level job infrastructure plus the existing `savvy_openrouter`/`llm_kit`
+  and darkroom integration context. CHECKPOINT.md had noted darkroom only as a
+  later tie-in; re-evaluate it explicitly before choosing the scene LLM
+  transport.
+- **Context verified before stopping:** focused engine tests were green
+  (`radio_breaks`, `break_writer`, `scene_director`, `transcript_exporter`,
+  `subtext_behavior_engine`): 58 runs, 0 failures, 2 expected writer-harness
+  skips. Dev currently has zero `writers_room_scenes`; B4 is the first live
+  exercise of that pipeline. Stock `SceneDirector` hard-calls RubyLLM, while
+  the host has replaced RubyLLM configuration with savvy_openrouter/llm_kit.
+
+## Spec status: CLOSED 2026-12-06
+
+**The listener-feedback build spec is closed.** Closeout review:
+`docs/LISTENER_FEEDBACK_CLOSEOUT_2026-12-06.md`. All open follow-ups
+(B5 optional integrations, content/visual polish, newly discovered items)
+live on `docs/LISTENER_FEEDBACK_PUNCHLIST.md`.
+
+Final-session additions (2026-12-06, operator feedback round):
+
+- **Embedded wireless** — each divination player (tarot/almanac/hexagram) now
+  embeds `Triptych::Views::EmbeddedWireless` above its playlist: the host
+  radio-player Stimulus brain with a Night Cyclorama skin, restricted to the
+  fresh lane + favorites lane (no station selector). Controller gains
+  backward-compatible `autoselect` + `lane.short` support and armed-dial
+  painting. `/trip/radio` remains the simple/mobile surface.
+- **Playlist hygiene rules** — one rendition per song per playlist, 6–16
+  track target band. Enforced at: resolver (within-resolution dedupe),
+  TarotPlaylist (cross-phase song keys), CosmologicalTrackset (ranked dedupe),
+  favorites sync (most-recently-favored rendition wins), TrackDealer pool
+  (lane song keys excluded except the current song for deepen).
+
 ## Next steps (in order)
 
-1. **B4 talk-shorts** — writers_room scene pipeline per channel arc. B3 is
-   implemented and live-smoke-verified; remaining voicing work is ears-on
-   persona auditions/voice-id assignment and production-provider selection.
-2. **v4 completion** — the audio-profile resolver now exists as the multiplex
-   sibling and powers Hexagram Audio, but `Recommend::Dealer` still serves the
-   seam/take live-remix world; tarot-player UI and ratings-aware generation
-   remain open.
-3. LFB-010..013 catalog re-analysis — operator says a previous session covered
-   it; confirm before scheduling.
+1. LFB-010..013 catalog re-analysis — operator says a previous session covered
+   it; confirm before scheduling. NOTE: preview/non-song rows currently enter
+   generated playlists — part of this thread (punchlist).
+2. **Ears-on/content polish** — voice auditions + persona voice ids,
+   handwriting Quiet Between Us lyric-frontmatter lore, verbatim generator
+   expansion. All punchlisted.
+3. **Tarot player concept review** — operator is reviewing whether the tarot
+   generator's constraint logic needs to be more legible in the UI (what the
+   card choice actually changes). Design conversation pending before further
+   tarot UI work.
 
 ## Content canon (docs/content/)
 

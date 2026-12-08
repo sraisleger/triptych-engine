@@ -16,6 +16,10 @@ module WritersRoom
 		scope :recent, -> { order(updated_at: :desc) }
 		scope :active, -> { where(status: 'active') }
 
+		def title
+			name
+		end
+
 		def active?
 			status == 'active'
 		end

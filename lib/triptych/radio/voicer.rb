@@ -5,6 +5,7 @@ require "fileutils"
 require "open3"
 require "pathname"
 require "tempfile"
+require "tmpdir"
 
 module Triptych
   module Radio
@@ -16,7 +17,7 @@ module Triptych
       HEYGEN_PCM_RATE = 44_100
 
       class << self
-        attr_accessor :duration_prober
+        attr_accessor :duration_prober, :pcm_converter, :stitcher
       end
 
       def initialize(brk, client: nil, root: nil)
@@ -29,29 +30,39 @@ module Triptych
         raise Triptych::Error, "only approved breaks can be voiced" unless brk.approved?
         raise Triptych::Error, "break script is blank" if brk.content.to_s.strip.empty?
 
-        spec = voice_spec
-        requested_format = output_format_for(spec[:model])
-        audio = Triptych::Adapters::Voice.speech(
-          input: brk.content,
-          model: spec[:model],
-          voice: spec[:voice],
-          speed: spec[:speed],
-          response_format: requested_format,
-          client: client
-        )
-        mp3 = requested_format == "pcm" ? pcm_to_mp3(audio) : audio
+        segments = script_segments
+        voice_meta = {}
+        mp3 = if multi_voice?(segments)
+          render_multi_voice(segments, voice_meta)
+        else
+          spec = voice_spec
+          requested_format = output_format_for(spec[:model])
+          audio = Triptych::Adapters::Voice.speech(
+            input: brk.content,
+            model: spec[:model],
+            voice: spec[:voice],
+            speed: spec[:speed],
+            response_format: requested_format,
+            client: client
+          )
+          voice_meta.merge!(
+            "voice_model" => spec[:model],
+            "voice_id" => spec[:voice],
+            "voice_response_format" => requested_format
+          )
+          requested_format == "pcm" ? convert_pcm(audio) : audio
+        end
         validate_audio!(mp3)
 
         relative_path = write_asset(mp3)
         duration = probe_duration(app_root.join(relative_path)) || estimated_duration
         new_data = brk.data_hash.merge(
-          "asset_path" => relative_path,
-          "duration_sec" => duration,
-          "voice_model" => spec[:model],
-          "voice_id" => spec[:voice],
-          "voice_response_format" => requested_format,
-          "voice_stale" => false,
-          "voiced_at" => Time.current.iso8601
+          {
+            "asset_path" => relative_path,
+            "duration_sec" => duration,
+            "voice_stale" => false,
+            "voiced_at" => Time.current.iso8601
+          }.merge(voice_meta)
         )
         new_data.delete("stale_asset_path")
         brk[:data] = new_data
@@ -75,6 +86,130 @@ module Triptych
 
       def app_root
         @root || (defined?(::Rails) && ::Rails.respond_to?(:root) ? ::Rails.root : Pathname.new(Dir.pwd))
+      end
+
+      def script_segments
+        brk.content.to_s.lines.map(&:strip).reject(&:blank?).map do |line|
+          match = line.match(/\A([^:]{1,80}):\s+(.+)\z/)
+          if match
+            { speaker: match[1].strip, text: match[2].strip }
+          else
+            { speaker: nil, text: line }
+          end
+        end
+      end
+
+      def multi_voice?(segments)
+        brk.kind == "talk_short" && segments.filter_map { |segment| segment[:speaker] }.uniq.size > 1
+      end
+
+      def render_multi_voice(segments, voice_meta)
+        parts = []
+        used = []
+        segments.each do |segment|
+          rendered = render_voice_segment(segment, cast_for(segment[:speaker]))
+          parts << rendered[:bytes]
+          used << rendered[:meta]
+        end
+
+        voice_meta.merge!(
+          "voice_model" => "multi",
+          "voice_id" => nil,
+          "voice_response_format" => "mp3",
+          "voice_cast_used" => used
+        )
+        stitch_audio(parts)
+      end
+
+      def render_voice_segment(segment, cast)
+        model = cast["voice_model"].presence || Triptych::Adapters::Voice::DEFAULT_MODEL
+        voice = cast.key?("voice_id") ? cast["voice_id"] : Triptych::Adapters::Voice.default_voice_for(model)
+        begin
+          bytes, requested_format = render_voice_bytes(segment[:text], model: model, voice: voice, speed: cast["speed"])
+          {
+            bytes: bytes,
+            meta: {
+              "speaker" => segment[:speaker],
+              "voice_model" => model,
+              "voice_id" => voice,
+              "voice_response_format" => requested_format
+            }.compact
+          }
+        rescue StandardError
+          fallback = Triptych::Adapters::Voice::DEFAULT_MODEL
+          raise if model == fallback
+
+          bytes, requested_format = render_voice_bytes(
+            segment[:text],
+            model: fallback,
+            voice: nil,
+            speed: cast["speed"]
+          )
+          {
+            bytes: bytes,
+            meta: {
+              "speaker" => segment[:speaker],
+              "voice_model" => fallback,
+              "voice_id" => nil,
+              "voice_response_format" => requested_format,
+              "voice_fallback" => true
+            }
+          }
+        end
+      end
+
+      def render_voice_bytes(input, model:, voice:, speed: nil)
+        requested_format = output_format_for(model)
+        audio = Triptych::Adapters::Voice.speech(
+          input: input,
+          model: model,
+          voice: voice,
+          speed: speed,
+          response_format: requested_format,
+          client: client
+        )
+        [requested_format == "pcm" ? convert_pcm(audio) : audio, requested_format]
+      end
+
+      def cast_for(speaker)
+        entries = Array(brk.data_hash["voice_cast"]).presence || Array(brk.data_hash["voice_segments"])
+        entries = entries.map { |entry| entry.to_h.stringify_keys }
+        entries.find { |entry| entry["speaker"] == speaker } || entries.first || {}
+      end
+
+      def stitch_audio(parts)
+        return self.class.stitcher.call(parts) if self.class.stitcher
+        return parts.first if parts.size == 1
+
+        Dir.mktmpdir("triptych-voice-stitch") do |dir|
+          root = Pathname.new(dir)
+          part_paths = parts.each_with_index.map do |bytes, idx|
+            path = root.join("part-#{idx}.mp3")
+            File.binwrite(path, bytes)
+            path
+          end
+          list_path = root.join("concat.txt")
+          File.write(list_path, part_paths.map { |path| "file '#{path}'" }.join("\n"))
+          output_path = root.join("joined.mp3")
+          cmd = [
+            "ffmpeg", "-y", "-v", "error",
+            "-f", "concat", "-safe", "0", "-i", list_path.to_s,
+            "-codec:a", "libmp3lame", "-q:a", "4",
+            output_path.to_s
+          ]
+          err, status = Open3.capture2e(*cmd)
+          raise Triptych::Error, "ffmpeg voice stitching failed: #{err.to_s.lines.last.to_s.strip}" unless status.success?
+
+          File.binread(output_path)
+        end
+      rescue Errno::ENOENT
+        raise Triptych::Error, "ffmpeg is required to stitch multi-voice output"
+      end
+
+      def convert_pcm(bytes)
+        return self.class.pcm_converter.call(bytes) if self.class.pcm_converter
+
+        pcm_to_mp3(bytes)
       end
 
       # Fish's dev-free variants return MP3 directly. HeyGen's verified free

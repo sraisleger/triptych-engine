@@ -2,13 +2,15 @@
 type: tracker
 name: listener-feedback-tracker
 description: Phase-by-phase implementation tracker for LISTENER_FEEDBACK_SPEC.md v0.3 — feedback capture, listening model, divination players, and radio-break reintegration of writers_room/blish/backbeat/subtext
-date: 2026-12-03
+date: 2026-12-06
 version: triptych 0.1.0 · writers_room 0.6.1 · subtext 1.4.0 · backbeat 0.1.0
 spec: LISTENER_FEEDBACK_SPEC.md (v0.3)
-status: active
+status: closed
 ---
 
 # Listener Feedback & Radio Breaks — Tracker
+
+**Status 2026-12-06: build spec CLOSED — all sections complete. Closeout review: [`LISTENER_FEEDBACK_CLOSEOUT_2026-12-06.md`](LISTENER_FEEDBACK_CLOSEOUT_2026-12-06.md). Open follow-ups live on the punchlist.**
 
 **Spec:** [`LISTENER_FEEDBACK_SPEC.md`](LISTENER_FEEDBACK_SPEC.md) v0.3 · **IDs:** `LFB-###` · **Size:** S / M / L
 
@@ -118,9 +120,9 @@ Depends on v2 (shared radio-player work). **No writers_room usage.**
 Gated by P0.
 
 - [x] **LFB-400** (L) Re-point `Divination::TracksetResolver` from the sqlite med db to multiplex catalog + audio_profiles — first-pass `AudioProfileResolver` sibling resolves AxisMapper pool queries over full-track `AudioProfiler` rows, maps tarot card names to keyword terms, applies hard energy/tempo/vocal/time-signature constraints when possible, and returns a clearly marked relaxed-fit set when the catalog cannot satisfy the cast. `TracksetResolver` remains untouched for the stem/MED world
-- [ ] **LFB-401** (M) Rewire `Recommend::Dealer` candidates from seams/takes to full tracks
-- [ ] **LFB-402** (M) Tarot player: spreads/readings UI → generated lane → radio playback
-- [ ] **LFB-403** (S) Ratings overlay in generation: favs lock, downs drop, similarity fills
+- [x] **LFB-401** (M) Rewire `Recommend::Dealer` candidates from seams/takes to full tracks — first-pass `Triptych::Recommend::TrackDealer` sibling deals the same four roles (deepen/shift/change/wild) over full-track `AudioProfiler` rows for playlist lanes; the seam dealer keeps serving the stem/live-remix session untouched, mirroring the LFB-400 resolver-sibling pattern
+- [x] **LFB-402** (M) Tarot player: spreads/readings UI → generated lane → radio playback — first-pass **Tarot Audio** at `/trip/tarot`: four-deck draw surface (standard + per-album decks with real card artwork), daily-vs-practice spread semantics, song-card anchor locking, phase-governed lane generation, full-track deal row, and generated-lane preselection in the wireless
+- [x] **LFB-403** (S) Ratings overlay in generation: favs lock, downs drop, similarity fills — `Triptych::Divination::RatingsOverlay` is the shared policy across tarot/hexagram/almanac generation (downs never enter, qualifying favs are locked in capped at half the selection, vacated slots fill by `TrackSimilarity` against the listener's favorites); each player surface carries an "honor ratings" toggle and lanes record overlay provenance
 - [x] **LFB-404** (M) Hexagram player: casting UI → `hexagram_state` → Dealer — first-pass **Hexagram Audio** at `/trip/hexagram`: procedural primary/transformed oracle plates, explicit 64-hexagram + changing-line tuning, random cast, tarot anchor selection, spread-template consequence panel, Dealer resolution through `AudioProfileResolver`, lane materialization with cast/spread/item provenance, and generated playlist visibility in radio
 - [x] **LFB-405** (M) Astrology/timewave player: UI over `CosmologicalClock#full_reading` → axes → lane — first-pass **Timewave Audio** at `/trip/almanac`: server-rendered timewave chart, date tuning, reading/axes panels, deterministic acoustic/semantic playlist preview, lane materialization with provenance, and generated-card display (TW/Virgo artwork is a fixed placeholder pending sign/card mapping). Uses a direct heuristic mapper while LFB-400/401 resolver/dealer adaptation remains open
 - [x] **LFB-406** (S) Dial transition: port the multiplex canonical effect (`engines/prj/multiplex`)
@@ -148,12 +150,16 @@ Depends on B1; lyric context gated by P0.
 
 Depends on B3 and v4.
 
-- [ ] **LFB-700** (M) `Radio::Writers.talk_short!(channel, premise)`: WR `Scene` on the station Project, run via `SceneDirector` (+ `SubtextBehaviorEngine`), `TranscriptExporter(:plain)` → Break `content`; store `wr_scene_id`
-- [ ] **LFB-701** (S) Premise sources: `Tarot::StaticStorylines` for tarot channels; song themes otherwise; arc phase midpoint/falling_action
-- [ ] **LFB-702** (M) Multi-voice voicing (per-character segments stitched into one asset)
-- [ ] **LFB-703** (S) Cost ledger: surface the WR scene cost (`_cost_ledger` partial exists) on the break
+- [x] **LFB-700** (M) `Radio::Writers.talk_short!(channel, premise)`: WR `Scene` on the station Project, run through the radio `SceneDirector` transport (+ `SubtextBehaviorEngine` when available), `TranscriptExporter(:plain)` → draft Break `content`; stores `wr_scene_id`, project id, participants, premise, model, cost, and call count
+- [x] **LFB-701** (S) Premise sources: explicit operator premise wins; `Tarot::StaticStorylines` for tarot/hexagram lanes; song themes otherwise; targeting prefers midpoint/falling_action items with deterministic rotation
+- [x] **LFB-702** (M) Multi-voice voicing: speaker-labeled transcript lines are voiced separately, HeyGen PCM segments are normalized, Fish is the per-segment fallback, and ffmpeg stitching produces one MP3 asset with cast/segment audit metadata
+- [x] **LFB-703** (S) Cost ledger: scene cost and LLM-call count persist on the break and surface in `/trip/radio/breaks` attachment metadata
+- [x] **LFB-704** (S) Quiet Between Us lore storage: optional handwritten `quiet-between-us` front-matter in `data/lyrics/<song_key>.md`; `SongLore` parses host/guest/anchor/truth/bridge fields and song premises prefer them when present
+- [x] **LFB-705** (S) Voice-audition tooling: `VAMP/scripts/audition_radio_voices.rb` renders HeyGen `bram/gareth/nadine/tabitha` plus Fish-default sample MP3s for ears-on persona voice assignment; script is manual and makes live free-tier OpenRouter calls only when the operator runs it
 
 ## B5 — Optional integrations
+
+*Spec closed out 2026-12-06 — see `LISTENER_FEEDBACK_CLOSEOUT_2026-12-06.md`. These optional items are unstarted and now tracked on `LISTENER_FEEDBACK_PUNCHLIST.md`.*
 
 - [ ] **LFB-800** (S) Blish file-drop publish of approved scripts (one `transcript` book per channel) using the `BlishPublishable` pattern, not `Blish::Client`
 - [ ] **LFB-801** (M) `Backbeat::ItemBridge` sibling (item + audio_profile sections); `EnergyDimension` trend → DJ tone hint. Bounded cache. Never the feedback store
@@ -191,6 +197,28 @@ Depends on B3 and v4.
 - `/trip/hexagram` is the first-pass **Hexagram Audio** player. It uses `IChingData` rather than duplicating hexagram data, supports random and explicit casts, displays procedural primary/transformed oracle plates, maps changing lines through `SpreadTemplates`, resolves the resulting spread through the existing `Divination::Dealer`, and materializes the sequence as a normal radio lane with provenance. `PlaylistLane` now shares lane materialization with the Timewave player.
 - Verification: focused hexagram suite `11 runs, 104 assertions, 0 failures`; full host triptych integration suite `60 runs, 356 assertions, 0 failures`. Impeccable detector found no new issue in the hexagram surface; it still reports the pre-existing arranger side-tab warning at `playlist_arranger.rb`.
 
+### 2026-12-05 B4 outcomes (LFB-700..703)
+
+- `Triptych::Radio::Writers.talk_short!` is implemented inside the permitted radio seam. It builds/reuses the station writers_room project, prepares the lane DJ plus a rotating station-appropriate guest roster, enables subtext on the project, executes a bounded six-turn scene, exports the plain transcript, extracts only speaker dialogue, and saves a human-review `draft` talk-short with scene provenance and cost/call metadata.
+- Scene LLM transport is explicitly **not** stock RubyLLM: `Triptych::Radio::Writers::SceneDirector` subclasses the WR director only for orchestration compatibility and routes speaker selection/dialog through `Triptych::LLM` / `SavvyOpenrouter`. The talk-short default is the operator-picked free dev script model `nvidia/nemotron-3-ultra-550b-a55b:free`; the general `Triptych::LLM::DEFAULT_MODEL` remains the smaller smoke-test default. Darkroom was re-evaluated and is not the scene-text transport; it remains the later production media/TTS tie-in under OD-2.
+- Premise resolution is centralized in `Triptych::Radio::Writers::Premise`: operator-supplied premise first, tarot/hexagram lane provenance through `Tarot::StaticStorylines` second, then song/theme context targeted at midpoint or falling_action. Scene setup is composed through `Triptych::Prompts::PromptBuilder` with the new `talk_short_scene` control preset.
+- `/trip/radio/breaks/generate` now queues `Triptych::Radio::TalkShortJob` for talk-shorts instead of blocking the request. The operator surface gained an optional premise field, separate simple-script/talk-short model badges, scene provenance, and cost/call display.
+- Voice-audition tooling now exists at `VAMP/scripts/audition_radio_voices.rb` for rendering the verified HeyGen voices plus Fish default into `public/audio/voice_auditions`; it is intentionally manual because it makes live OpenRouter audio calls.
+- Station bible context now enters both the scene setup and character system prompts: KMTM/WVDO/KROT receive distinct dusty-frontier, humid-noir, and paranoid-bunker behavioral frames instead of a generic network voice.
+- Multi-voice voicing uses the voice manifest stored on the break (`voice_cast` + `voice_segments`). HeyGen voices rotate through the verified free voices (`bram`, `gareth`, `nadine`, `tabitha`); each segment falls back to Fish if HeyGen fails; ffmpeg stitches the resulting MP3 segments into the single asset the scheduler/player already understands.
+- Host-compat repair documented: `WritersRoom::Project#title` now aliases `name` because the existing WR `TranscriptExporter` already expects `project.title`. This is a compatibility repair in the spirit of B1.5, not a new writers_room feature or behavior retarget.
+- Quiet Between Us lore storage is now decided and implemented without new tables: optional handwritten `quiet-between-us` front-matter lives in the existing per-song lyrics files, parsed by `Triptych::Radio::SongLore` and preferred over generic song-theme premises when present. Writing the actual per-song lore and expanding the full verbatim generator/casting remain content-layer follow-up.
+- Verification: final focused host talk-short suite green (`5 runs, 36 assertions, 0 failures`); focused regression selection green (`23 runs, 121 assertions, 0 failures` during implementation); focused engine suites green (`song_lore` 3 runs/14 assertions, `radio_breaks` 19 runs/36 assertions, `break_writer` 7 runs/25 assertions with 2 pre-existing skips). No live/paid API calls are committed in tests.
+
+### 2026-12-06 v4 outcomes (LFB-401/402/403) — v4 section complete
+
+- `/trip/tarot` is the first-pass **Tarot Audio** player. The draw surface offers four face-down cards per deck — standard major arcana plus the Meantime, Entropy & Atrophy, and Blind Love Atheist album decks rendered from real card artwork (`app/assets/images/cards/`). Daily draws are stable for the day and deck; practice draws carry a seed in the URL and never consume the day. Album-deck cards map songs to resonant arcana (`AlbumDeck::RESONANCE`: vultures→The Tower, gondolier→Death, eurydice→The Lovers, …) and lock the song card at the head of the lane.
+- Spread flow reuses the established divination spine: `Divination::Dealer` draws the anchor into a phase-structured spread, `SpreadRecorder` persists `triptych_spreads`/`triptych_spread_cards` with deck/offer provenance, and `TarotPlaylist` allocates tracks per phase card through `AudioProfileResolver` pool queries (energy/tempo/vocal constraints, marked relaxed-fit when card and phase caps conflict — the UI explains the conflict rather than hiding it).
+- `Triptych::Recommend::TrackDealer` is the full-track sibling of `Recommend::Dealer` (LFB-401): same four roles — deepen/shift/change/wild — over `AudioProfiler` rows, never dealing songs already on the lane or rated down, with empty slots labelled rather than faked. Deals append to the lane through the same `PlaylistLane.snapshot_for` provenance (`deal_role`, `divination_reason`). Ordering fix: `lane.items.to_a.last` because the COALESCE seq ordering is irreversible at the SQL layer.
+- `Triptych::Divination::RatingsOverlay` (LFB-403) is the single ratings policy shared by all three divination players: downs never enter a selection, qualifying favs are locked in (capped at half), vacated slots fill by deterministic `TrackSimilarity` (energy/tempo closeness + mood/genre overlap) against the listener's favorites. Almanac and hexagram surfaces gained the same honor-ratings toggle as tarot, plus cross-links to the tarot surface in the nav.
+- Live verification in dev: practice reading drawn on the E&A deck (vultures/The Tower anchor), 14-track lane generated across four phase cards (5/3/3/3), song card locked at seq 1 with score 1.0, ratings overlay honored (1 fav locked), deal appended at seq 15 with role provenance, and the lane appears preselected in the wireless at `/trip/radio?lane_id=…`. Desktop and mobile screenshots reviewed; energy-conflict copy, card-frame fit, and reading-header labels were polished after the first live pass.
+- Verification: combined divination/player suite green (`34 runs, 249 assertions, 0 failures` across tarot/almanac/hexagram/arranger integration tests). Tarot-focused suite `7 runs, 66 assertions, 0 failures` covers draw offers, album-deck arcana resonance, daily/practice semantics, song-card locking, overlay drop/lock behavior, the four deal roles, and overlay provenance on hexagram/almanac lanes.
+
 ## Decisions log
 
 | id | decision | status | date |
@@ -206,3 +234,7 @@ Depends on B3 and v4.
 | OD-4 | Dead drama routes: delete in B0 | decided (operator) | 2026-12-03 |
 | OD-5 | Cross-lane feedback pooling: YES — aggregate via audio_profile_id at query time | decided at v2 implementation | 2026-12-04 |
 | D-6 | Break feedback deferred to B2+ (no inventory yet; keys disabled during breaks) | decided at B1 | 2026-12-04 |
+| D-7 | Talk-short scene transport: `Triptych::LLM`/SavvyOpenrouter, not stock RubyLLM; darkroom remains production media/TTS upgrade, not scene-text transport | decided at B4 | 2026-12-05 |
+| D-8 | Quiet Between Us lore storage: handwritten `quiet-between-us` YAML front-matter in existing lyric files; no new table or obj type | decided at B4 polish | 2026-12-05 |
+| D-9 | Full-track dealer is a sibling (`Recommend::TrackDealer`), not a rewire of the seam-world `Recommend::Dealer` — mirrors the LFB-400 resolver-sibling precedent | decided at v4 close | 2026-12-06 |
+| D-10 | Album-deck station labels use the talk-short station fiction (KMTM/KROT/WVDO), consistent with `station_key_for`; the older WENA-style lane display names are a separate pre-existing convention | decided at v4 close | 2026-12-06 |

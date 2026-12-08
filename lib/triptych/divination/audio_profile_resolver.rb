@@ -23,6 +23,7 @@ module Triptych
         relaxed = candidates.empty?
         candidates = profiles.filter_map { |profile| candidate_for(profile, query, strict: false) } if relaxed
         candidates.sort_by { |row| [-row[:score], row[:title].to_s.downcase, row[:profile].id] }
+                  .uniq { |row| Triptych::Radio::SongKey.for_profile(row[:profile]) }
                   .first(limit)
                   .map { |row| format_track(row.merge(relaxed: relaxed)) }
       end

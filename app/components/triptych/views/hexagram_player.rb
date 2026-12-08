@@ -62,6 +62,7 @@ module Triptych
             a(href: "/trip/playlists") { "Arranger" }
             a(href: "/trip/radio") { "Wireless" }
             a(href: "/trip/readings") { "Readings" }
+            a(href: "/trip/tarot") { "Tarot" }
             a(href: "/trip/almanac") { "Almanac" }
             a(href: "/trip/hexagram", class: "active") { "Hexagram" }
           end
@@ -170,6 +171,11 @@ module Triptych
                 changing_lines.each do |line|
                   input(type: "hidden", name: "changing[]", value: line)
                 end
+                input(type: "hidden", name: "ratings", value: "0")
+                label(class: "ratings-toggle") do
+                  input(type: "checkbox", name: "ratings", value: "1", checked: true)
+                  span { "Honor ratings — favs lock, rejects drop" }
+                end
                 button(type: "submit", class: "generate-button") { "Generate playlist" }
               end
             end
@@ -209,6 +215,10 @@ module Triptych
             else
               strong { "waiting for cast" }
             end
+          end
+
+          if @generated_lane
+            render Triptych::Views::EmbeddedWireless.new(lane: @generated_lane, token: @token, generated_label: "the cast")
           end
 
           if @generated_lane
@@ -442,6 +452,8 @@ module Triptych
           .secondary-action { border: 1px solid rgba(232,244,255,.18); color: var(--cyc-white); background: transparent; }
           .generate-panel p { margin: 0 0 18px; color: rgba(232,244,255,.72); font-size: .76rem; line-height: 1.65; }
           .generate-button { width: 100%; }
+          .ratings-toggle { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; cursor: pointer; text-transform: none; letter-spacing: .02em; color: var(--cyc-white); font-size: .72rem; }
+          .ratings-toggle input { accent-color: var(--amber); margin: 0; }
           .lane-ready { display: grid; gap: 8px; }
           .lane-ready strong { font-size: .9rem; line-height: 1.4; }
           .lane-ready > span:not(.panel-label) { font-size: .75rem; color: rgba(232,244,255,.68); }

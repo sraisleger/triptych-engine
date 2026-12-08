@@ -38,10 +38,19 @@ module Triptych
     def generate
       lane = Triptych::Playlists::Lane.active.find(params[:lane_id])
       item = params[:item_id].present? ? lane.items.detect { |i| i.id.to_s == params[:item_id].to_s } : nil
-      brk = Triptych::Radio::BreakWriter.new(
-        lane: lane, kind: params[:kind].presence || "dj_intro", item: item
-      ).write!
-      redirect_to "/trip/radio/breaks", notice: "draft generated: #{brk.name} — review and approve to air"
+      kind = params[:kind].presence || "dj_intro"
+
+      if kind == "talk_short"
+        Triptych::Radio::TalkShortJob.perform_later(
+          lane_id: lane.id,
+          item_id: item&.id,
+          premise: params[:premise].presence
+        )
+        redirect_to "/trip/radio/breaks", notice: "talk-short generation queued — the scene draft will appear here when finished"
+      else
+        brk = Triptych::Radio::BreakWriter.new(lane: lane, kind: kind, item: item).write!
+        redirect_to "/trip/radio/breaks", notice: "draft generated: #{brk.name} — review and approve to air"
+      end
     rescue StandardError => e
       redirect_to "/trip/radio/breaks", notice: "generation failed: #{e.message}"
     end

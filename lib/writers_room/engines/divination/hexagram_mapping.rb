@@ -50,8 +50,8 @@ module WritersRoom
           end
         end
 
-        def novelty_hexagram_for_date(dt)
-          novelty = TimewaveData.novelty_for_date(dt)
+        def novelty_hexagram_for_date(dt, zero_date: nil)
+          novelty = TimewaveData.novelty_for_date(dt, zero_date: zero_date || TimewaveData::ZERO_POINT)
           return nil unless novelty
           hex = hexagram_for_timewave_index(novelty[:pos])
           {

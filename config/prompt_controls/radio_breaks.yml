@@ -64,3 +64,8 @@ presets:
     DjEnergy: 1
     SongReference: 0
     OnairPersona: on
+  talk_short_scene:
+    BreakLength: extended
+    DjEnergy: 3
+    SongReference: 6
+    OnairPersona: on

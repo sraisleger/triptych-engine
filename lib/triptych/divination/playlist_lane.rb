@@ -19,16 +19,14 @@ module Triptych
           lane.add_item!(
             file_path: track[:file_path] || profile.file_path,
             audio_profile_id: profile.id,
-            snapshot: track[:snapshot] || snapshot_for(profile, track)
+            snapshot: track[:snapshot] || self.class.snapshot_for(profile, track)
           )
         end
 
         lane
       end
 
-      private
-
-      def snapshot_for(profile, track)
+      def self.snapshot_for(profile, track = {})
         acoustic = profile.acoustic_data.to_h
         semantic = profile.semantic_data.to_h
         {
@@ -42,8 +40,12 @@ module Triptych
           "vocal_gender" => semantic.dig("vocal_profile", "gender"),
           "divination_score" => track[:score],
           "divination_reason" => track[:reason],
-          "matched_terms" => Array(track[:matched_terms])
-        }
+          "matched_terms" => Array(track[:matched_terms]),
+          "overlay" => track[:overlay],
+          "tarot_phase" => track[:tarot_phase],
+          "tarot_card" => track[:tarot_card],
+          "deal_role" => track[:deal_role]
+        }.compact
       end
     end
   end

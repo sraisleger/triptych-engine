@@ -44,7 +44,37 @@ module WritersRoom
         end
 
         def events_for_year(year)
-          all_events.select { |e| e[:year] == year }
+          year = year.to_i
+          all_events.select do |event|
+            year.between?(event[:year], event[:year_end] || event[:year])
+          end
+        end
+
+        # Fold a 0..383 timewave position into the available historical table.
+        # This is an interpretive resonance map, not an anniversary lookup: it
+        # gives modern dates a deterministic long-wave correspondence even
+        # though the local century table ends in 1900.
+        def resonant_events_for_position(position, limit: 3)
+          return { anchor_year: nil, events: [] } if all_events.empty?
+
+          anchor = resonance_anchor_year(position)
+          ranked = all_events.map do |event|
+            event.merge(resonance_distance: distance_from_year(anchor, event))
+          end.sort_by do |event|
+            [event[:resonance_distance], event[:year], event[:description].to_s]
+          end
+          near = ranked.select { |event| event[:resonance_distance] <= 24 }.first(limit)
+          near = (near + ranked).uniq.first(limit) if near.size < limit
+
+          { anchor_year: anchor, events: near }
+        end
+
+        def resonance_anchor_year(position)
+          range = year_range
+          return nil unless range
+
+          normalized = (position.to_i % 384) / 383.0
+          (range.first + ((range.last - range.first) * normalized)).round
         end
 
         def events_for_century(century_num)
@@ -100,16 +130,27 @@ module WritersRoom
 
         def parse_century_events(source, century_name)
           events = []
-          source.scan(/\[(\d{1,4}),\s*"([^"]+)"\]/).each do |match|
+          source.scan(/\[\s*(\d{1,4})(?:\s*\.\.\s*(\d{1,4}))?\s*,\s*"([^"]+)"\s*\]/).each do |match|
             year = match[0].to_i
-            description = match[1]
+            year_end = (match[1] || match[0]).to_i
+            description = match[2].to_s.gsub(/\[\d+\]/, "").gsub(/\s+/, " ").strip
             events << {
               year: year,
+              year_end: year_end,
               description: description,
               century: century_name
             }
           end
           events
+        end
+
+        def distance_from_year(year, event)
+          start_year = event[:year].to_i
+          end_year = (event[:year_end] || event[:year]).to_i
+          return 0 if year.between?(start_year, end_year)
+          return start_year - year if year < start_year
+
+          year - end_year
         end
 
         def century_summary(century_name)

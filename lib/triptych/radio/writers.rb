@@ -46,7 +46,7 @@ module Triptych
         lane.data_hash.dig("settings", "dj_name").presence || DEFAULT_DJ_NAME
       end
 
-      def ensure_personality_card(character)
+      def ensure_personality_card(character, voice_profile: {}, speech_patterns: nil, personality_traits: nil)
         existing_profile = ::WritersRoom::CharacterProfile.find_by(character: character)
         return if existing_profile&.personality_card.present?
 
@@ -60,9 +60,9 @@ module Triptych
             "speech_pace" => "slow and deliberate",
             "tts_model" => "fish-audio/s3-pro:free", # verified dev-free MP3 tier; production voices per MODEL_GUIDANCE
             "voice_id" => nil # Fish uses its provider default until voices are auditioned (B3)
-          },
-          speech_patterns: ["addresses the listener directly, as if one person is awake out there"],
-          personality_traits: { "curiosity" => 7, "wryness" => 6 }
+          }.merge(voice_profile.stringify_keys),
+          speech_patterns: speech_patterns.presence || ["addresses the listener directly, as if one person is awake out there"],
+          personality_traits: personality_traits.presence || { "curiosity" => 7, "wryness" => 6 }
         )
         profile.update!(personality_card: card)
       end
@@ -81,7 +81,16 @@ module Triptych
         {}
       end
 
-      # — future entry point (B4): talk_short!(channel, premise) → script —
+      def talk_short!(channel, premise = nil, item: nil, placement: "before", client: nil, director_model: nil)
+        TalkShort.new(
+          lane: channel,
+          premise: premise,
+          item: item,
+          placement: placement,
+          client: client,
+          director_model: director_model
+        ).call
+      end
     end
   end
 end

@@ -4,7 +4,8 @@ module WritersRoom
       class CosmologicalClock
         attr_reader :name, :scale, :current_date, :tick_count
 
-        def initialize(name: :cosmological, scale: :macro, start_date: nil)
+        def initialize(name: :cosmological, scale: :macro, start_date: nil, timewave_zero_date: nil)
+          @timewave_zero_date = timewave_zero_date
           @name = name
           @scale = scale.to_sym
           @current_date = if start_date
@@ -66,8 +67,8 @@ module WritersRoom
             year: @current_date.year,
             tropical_year: CycleData.earth_tropical_year,
             season: current_season,
-            timewave_value: TimewaveData.value_for_date(@current_date),
-            timewave_novelty: TimewaveData.novelty_for_date(@current_date)
+            timewave_value: TimewaveData.value_for_date(@current_date, zero_date: @timewave_zero_date || TimewaveData::ZERO_POINT),
+            timewave_novelty: TimewaveData.novelty_for_date(@current_date, zero_date: @timewave_zero_date || TimewaveData::ZERO_POINT)
           }
         end
 
@@ -76,20 +77,25 @@ module WritersRoom
             day_of_year: @current_date.yday,
             day_of_week: @current_date.wday,
             hexagram: HexagramMapping.hexagram_for_date(@current_date),
-            timewave_index: TimewaveData.index_by_date(@current_date)
+            timewave_index: TimewaveData.index_by_date(@current_date, zero_date: @timewave_zero_date || TimewaveData::ZERO_POINT)
           }
         end
 
         def historical_resonance
-          year = @current_date.year
-          events = HistoryData.events_for_year(year)
-          return { events: [], hexagram: nil } if events.empty?
+          novelty = TimewaveData.novelty_for_date(@current_date, zero_date: @timewave_zero_date || TimewaveData::ZERO_POINT)
+          position = novelty ? novelty[:pos] : TimewaveData.index_by_date(@current_date, zero_date: @timewave_zero_date || TimewaveData::ZERO_POINT) % 384
+          resonance = HistoryData.resonant_events_for_position(position)
+          events = resonance[:events]
+          return { events: [], hexagram: nil, anchor_year: resonance[:anchor_year], mapping: "timewave_position" } if events.empty?
 
           mapped = HexagramMapping.map_events_to_hexagrams(events)
           {
             events: mapped,
             hexagram: mapped.first&.dig(:hexagram_name),
-            event_count: mapped.size
+            event_count: mapped.size,
+            anchor_year: resonance[:anchor_year],
+            timewave_position: position,
+            mapping: "timewave_position"
           }
         end
 
@@ -101,7 +107,7 @@ module WritersRoom
             moderate: moderate_cycle,
             micro: micro_cycle,
             historical_resonance: historical_resonance,
-            novelty_hexagram: HexagramMapping.novelty_hexagram_for_date(@current_date)
+            novelty_hexagram: HexagramMapping.novelty_hexagram_for_date(@current_date, zero_date: @timewave_zero_date || TimewaveData::ZERO_POINT)
           }
         end
 

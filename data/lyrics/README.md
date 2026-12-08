@@ -29,6 +29,27 @@ One file per track — the canonical working copies for the revision/rewrite ses
 - `working-title` — original demo/generation title, if different
 - `notes` — origin story, rewrite flags, and other author-provided metadata
 
+## Quiet Between Us Lore (optional)
+
+Handwritten emotional-lore inputs for B4 talk-shorts may live in a nested
+`quiet-between-us` front-matter block. These fields are authorial subtext, not
+generated metadata; leave the block out until the operator has written real
+notes for the song.
+
+```yaml
+quiet-between-us:
+  host_name: Dr. Julian Mercer
+  guests_and_status: Elena, one estranged collaborator
+  physical_anchor: the blue enamel kettle
+  unspoken_truth: neither of them asked the other to stay
+  thematic_bridge: what is left unsaid becomes the song
+```
+
+`Triptych::Radio::SongLore` reads these fields when deriving a song-theme
+premise. Supported keys match the generator-prompt slots: `host_name`,
+`guests_and_status`, `physical_anchor`, `unspoken_truth`, and
+`thematic_bridge`.
+
 ## Section Markers
 
 - Square brackets only, Title Case: `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Bridge]`, `[Breakdown]`, `[Interlude]`, `[Outro]`, `[Instrumental]`, `[Break]`, `[Pause]`, `[Fade Out]`

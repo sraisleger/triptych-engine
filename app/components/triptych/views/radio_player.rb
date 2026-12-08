@@ -142,6 +142,7 @@ module Triptych
 
               div(class: "backlink") do
                 a(href: "/trip/playlists") { "◂ arranger" }
+                a(href: "/trip/tarot") { "tarot" }
                 a(href: "/trip/almanac") { "almanac" }
                 a(href: "/trip/hexagram") { "hexagram" }
               end
@@ -178,6 +179,10 @@ module Triptych
             bpm: slot[:bpm],
             key: slot[:key],
             genres: slot[:genres],
+            energy: slot[:energy],
+            moods: slot[:moods],
+            score: slot[:score],
+            reason: slot[:reason],
             kind: slot[:kind],
             break_kind: slot[:break_kind],
             song_key: slot[:song_key]

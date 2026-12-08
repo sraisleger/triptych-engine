@@ -44,7 +44,8 @@ module Triptych
       Triptych::Divination::CosmologicalTrackset.new(
         date: date,
         profiles: profile_pool,
-        limit: params[:limit].presence || Triptych::Divination::CosmologicalTrackset::DEFAULT_LIMIT
+        limit: params[:limit].presence || Triptych::Divination::CosmologicalTrackset::DEFAULT_LIMIT,
+        overlay: (params[:ratings].to_s == "0" ? nil : Triptych::Divination::RatingsOverlay.from_feedback)
       ).call
     end
 
@@ -67,6 +68,7 @@ module Triptych
 
     def materialize_lane!(result, date)
       reading = result[:reading]
+      resonance = Triptych::Divination::ResonanceNarrative.new(reading: reading, axes: result[:axes], date: date).call
       tracks = result[:selections].map do |selection|
         selection.merge(snapshot: snapshot_for(selection[:profile], selection))
       end
@@ -81,13 +83,18 @@ module Triptych
           "axes" => result[:axes].transform_keys(&:to_s),
           "novelty_hexagram" => reading[:novelty_hexagram],
           "astrological_age" => reading.dig(:macro, :astrological_age),
-          "season" => reading.dig(:moderate, :season).to_s
+          "season" => reading.dig(:moderate, :season).to_s,
+          "resonance_interpretation" => resonance[:interpretation],
+          "resonance_backstory" => resonance[:playlist_backstory],
+          "historical_anchor_year" => reading.dig(:historical_resonance, :anchor_year),
+          "historical_event_count" => reading.dig(:historical_resonance, :event_count),
+          "ratings_overlay" => result[:overlay]
         }
       )
     end
 
     def lane_name(date)
-      "Timewave Audio #{date.strftime('%Y-%m-%d')}"
+      "Timewave Audio #{date.strftime('%Y-%m-%d')} (KTWV)"
     end
 
     def snapshot_for(profile, selection)
@@ -103,8 +110,9 @@ module Triptych
         "moods" => Array(semantic["moods"]).first(4),
         "vocal_gender" => semantic.dig("vocal_profile", "gender"),
         "almanac_score" => selection[:score],
-        "almanac_reason" => selection[:reason]
-      }
+        "almanac_reason" => selection[:reason],
+        "overlay" => selection[:overlay]
+      }.compact
     end
   end
 end

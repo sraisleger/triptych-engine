@@ -65,40 +65,9 @@ module Triptych
     end
 
     def persist_spread(result)
-      spread = Triptych::Spread.create!(
-        listener: current_listener,
-        anchor_card_name: result[:anchor_card]&.dig(:card_name) || params[:card_name],
-        alignment: result[:alignment].to_s,
-        template_name: result[:template][:name],
-        spread_data: {
-          phases: result[:spread][:phases].map(&:to_s),
-          all_cards: result[:spread][:all_cards].map { |c| serialize_card(c) },
-          alignment: result[:alignment].to_s,
-          summary: result[:summary]
-        },
-        axes: result[:axes],
-        pool_query: result[:pool_query],
-        phase_mapping: result[:phase_mapping].transform_keys(&:to_s),
-        drawn_at: Time.current,
-        expires_at: Time.current + 24.hours
+      Triptych::Divination::SpreadRecorder.new(dealer: @dealer).call(
+        result, listener: current_listener, mode: "daily", anchor_name: params[:card_name]
       )
-
-      result[:phase_mapping].each_with_index do |(phase, card), idx|
-        axis = result[:axes].find { |a| a[:card_name] == card[:name] } || {}
-        phase_q = @dealer.axis_mapper.phase_query(result[:pool_query], phase)
-        spread.cards.create!(
-          position: idx,
-          phase: phase.to_s,
-          card_name: card[:name],
-          card_type: axis[:card_type] || 'major',
-          suit: axis[:suit],
-          reversed: card[:reversed] || false,
-          axis_data: axis,
-          phase_query: phase_q
-        )
-      end
-
-      spread.reload
     end
 
     def spread_json
@@ -113,17 +82,6 @@ module Triptych
         pool_query: @spread.pool_query,
         drawn_at: @spread.drawn_at,
         expires_at: @spread.expires_at
-      }
-    end
-
-    def serialize_card(card)
-      {
-        name: card[:name],
-        suit: card[:suit],
-        rank: card[:rank],
-        reversed: card[:reversed],
-        upright_meanings: card[:upright_meanings],
-        reversed_meanings: card[:reversed_meanings]
       }
     end
 

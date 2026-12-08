@@ -469,6 +469,26 @@ module WritersRoom
           x / powers[i.floor]
         end
 
+        # The source table stores the forward and reverse line/trigram/hexagram
+        # terms before the final absolute-value fold. For display, expose the
+        # magnitude of activity at each scale rather than inventing a signed sum.
+        def waveform_components(idx)
+          row = DATASET[idx]
+          return nil unless row
+
+          {
+            pos: row[0],
+            line: row[1].abs + row[5].abs,
+            trigram: row[2].abs + row[6].abs,
+            hexagram: row[3].abs + row[7].abs,
+            total: row[9]
+          }
+        end
+
+        def components_for_date(dt, zero_date: ZERO_POINT)
+          waveform_components(index_by_date(dt, zero_date: zero_date) % DATASET.size)
+        end
+
         def dataset_hash(idx)
           row = DATASET[idx]
           return nil unless row
@@ -495,18 +515,19 @@ module WritersRoom
           DATASET.select { |row| (floor..ceiling).cover?(row.last) }
         end
 
-        def index_by_date(dt)
+        def index_by_date(dt, zero_date: ZERO_POINT)
           date = dt.respond_to?(:to_date) ? dt.to_date : Date.parse(dt.to_s)
-          ((ZERO_POINT.to_date - date).to_i).abs
+          zero = zero_date.respond_to?(:to_date) ? zero_date.to_date : Date.parse(zero_date.to_s)
+          ((zero - date).to_i).abs
         end
 
-        def value_for_date(dt)
-          idx = index_by_date(dt)
+        def value_for_date(dt, zero_date: ZERO_POINT)
+          idx = index_by_date(dt, zero_date: zero_date)
           value_on_day(idx)
         end
 
-        def score_for_date(dt)
-          idx = index_by_date(dt) % DATASET.size
+        def score_for_date(dt, zero_date: ZERO_POINT)
+          idx = index_by_date(dt, zero_date: zero_date) % DATASET.size
           dataset_hash(idx)
         end
         alias novelty_for_date score_for_date
