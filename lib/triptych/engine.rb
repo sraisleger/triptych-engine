@@ -140,6 +140,7 @@ module Triptych
       post  "storyboard/frames/:frame_id/plates", to: "storyboard#upload_plate", as: :storyboard_upload_plate
       post  "storyboard/plates/:plate_id/activate", to: "storyboard#activate_plate", as: :storyboard_activate_plate
       patch "storyboard/frames/:frame_id",    to: "storyboard#update_frame", as: :storyboard_update_frame
+      post  "storyboard/frames/:frame_id/split",  to: "storyboard#split_frame", as: :storyboard_split_frame
 
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings

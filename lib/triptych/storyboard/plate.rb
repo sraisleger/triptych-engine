@@ -22,6 +22,8 @@ module Triptych
 
       data_attr :file_path
       data_attr :thumb_path
+      data_attr :width
+      data_attr :height
       data_attr :prompt
       data_attr :negative_prompt
       data_attr :model
@@ -49,6 +51,17 @@ module Triptych
       end
 
       def ready? = status == "ready"
+
+      def thumb_url
+        return nil unless thumb_path.present?
+
+        path = thumb_path.to_s.sub(%r{\Apublic/}, "")
+        "/" + path.split("/").map { |seg| ERB::Util.url_encode(seg) }.join("/")
+      end
+
+      def thumb_url_or_stream
+        thumb_url || stream_url
+      end
 
       def stream_url
         return nil unless file_path.present?
