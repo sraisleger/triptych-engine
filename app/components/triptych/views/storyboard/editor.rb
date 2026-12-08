@@ -12,12 +12,14 @@ module Triptych
           "entropy_and_atrophy" => "entropy"
         }.freeze
 
-        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil, batch: nil, timing_changed: false, triptych: nil, shuffle: false)
+        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil, batch: nil, timing_changed: false, triptych: nil, shuffle: false, projection: nil, export_state: nil)
           @board, @scene, @item, @timing, @waveform_url, @batch = board, scene, item, timing, waveform_url, batch
           @token, @notice = token, notice
           @timing_changed = timing_changed
           @triptych = triptych
           @shuffle = shuffle
+          @projection = projection
+          @export_state = export_state
         end
 
         def view_template
@@ -74,7 +76,8 @@ module Triptych
               span(class: "coverage") { coverage_text }
               a(class: "triptych-link", href: "/trip/storyboard/#{@board.realm}?shuffle=1") { "shuffle-5" }
             end
-render_batch_panel if @batch
+render_sequence if @projection
+            render_batch_panel if @batch
             div(class: "grid") do
               @board.scenes.sort_by(&:song_key).each { |scene| render_scene_card(scene) }
             end
@@ -151,7 +154,7 @@ end
         def render_scene
           return render_triptych_row if @triptych
 
-          section(class: "scene", data: { controller: "triptych--storyboard-timeline", "triptych--storyboard-timeline-audio-url-value": @item&.stream_url.to_s, "triptych--storyboard-timeline-pending-value": scene_has_pending? }) do
+          section(class: "scene", data: { controller: "triptych--storyboard-timeline", "triptych--storyboard-timeline-audio-url-value": @item&.stream_url.to_s, "triptych--storyboard-timeline-pending-value": scene_has_pending? || @export_state&.dig("state") == "rendering" }) do
             div(class: "scenerow") do
               a(href: "/trip/storyboard/#{@board.realm}") { "← board" }
               h2 { @scene.name }
@@ -164,6 +167,7 @@ end
             render_timeline
             div(class: "editor") do
               div(class: "frames-col") do
+                render_export_panel
                 @scene.frames.select { |f| f.status != "retired" }.each { |f| render_frame(f) }
                 form(action: "/trip/storyboard/scenes/#{@scene.id}/draft_structure", method: "post") do
                   input(type: "hidden", name: "authenticity_token", value: @token)
@@ -369,6 +373,46 @@ end
           end
         end
 
+        # SB-501: sequence projection of the board over the lane's current
+        # order — never stored, recomputed per render. Blocks jump to editors.
+        def render_sequence
+          return if @projection[:segments].empty?
+          total = @projection[:total_ms].to_i
+          div(class: "sequence") do
+            h3 { "sequence — current lane order projection" }
+            div(class: "seqstrip") do
+              @projection[:segments].each do |seg|
+                width = total.positive? ? (seg.duration_ms.to_f / total * 100).round(2) : 5
+                approved = seg.frames.size
+                cls = seg.scene.nil? ? "missing" : (approved.positive? ? "approved" : "draft")
+                a(class: "seqblock #{cls}", style: "width:#{[width, 3].max}%", href: seg.scene ? "/trip/storyboard/#{@board.realm}/#{seg.song_key}" : "#", title: "#{seg.song_key} — #{approved} approved frames") do
+                  span { seg.song_key.tr("-", " ")[0, 18] }
+                end
+              end
+            end
+          end
+        end
+
+        def render_export_panel
+          approved = @scene.frames.approved.count
+          div(class: "batch-panel export") do
+            strong { "animatic export" }
+            span { " #{approved} approved frame#{approved == 1 ? '' : 's'} renderable" }
+            if @export_state
+              span { " · status: #{@export_state['state']}#{@export_state['progress'].to_f < 1 && @export_state['state'] == 'rendering' ? " #{(@export_state['progress'] * 100).round}%" : ''}" }
+              if @export_state["file"]
+                a(href: "/" + @export_state["file"].sub(%r{\Apublic/}, ""), style: "margin-left:8px") { "▶ download mp4" }
+              end
+            end
+            if approved.positive?
+              form(action: "/trip/storyboard/scenes/#{@scene.id}/export", method: "post", style: "display:inline") do
+                input(type: "hidden", name: "authenticity_token", value: @token)
+                button { @export_state&.dig("file") ? "re-render mp4" : "export mp4" }
+              end
+            end
+          end
+        end
+
         def render_notes_panel
 
 
@@ -537,7 +581,16 @@ end
             .lintflag{font-size:.62rem;color:var(--amber,#ffb45e);margin-left:8px}
             .lintchip{color:var(--amber,#ffb45e)}
             .triptych-link{font-size:.68rem;margin-left:12px}
+            .sequence{margin:14px 0}
+            .sequence h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}
+            .seqstrip{display:flex;height:44px;border:1px solid var(--cobalt,#6e351a)}
+            .seqblock{display:flex;align-items:center;justify-content:center;overflow:hidden;border-right:1px solid var(--cyc-black,#140d09);font-size:.6rem;text-decoration:none;color:inherit;background:var(--cyc-black-2,#1f140e)}
+            .seqblock.approved{background:rgba(155,226,155,.15)}
+            .seqblock.draft{background:rgba(255,180,94,.08)}
+            .seqblock.missing{opacity:.4}
+            .batch-panel.export{margin-bottom:10px}
             @media(max-width:1100px){.editor{grid-template-columns:1fr}.triptych-cols{grid-template-columns:1fr}}
+
 
 
           CSS

@@ -144,6 +144,8 @@ module Triptych
       post  "storyboard/frames/:frame_id/generate", to: "storyboard#generate_plate", as: :storyboard_generate_plate
       post  "storyboard/boards/:board_id/canary",   to: "storyboard#generate_canary", as: :storyboard_canary
       post  "storyboard/boards/:board_id/batch",    to: "storyboard#generate_batch", as: :storyboard_batch
+      post  "storyboard/scenes/:scene_id/export",   to: "storyboard#export_animatic", as: :storyboard_export
+      get   "storyboard/scenes/:scene_id/export_status", to: "storyboard#export_status", as: :storyboard_export_status
 
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings

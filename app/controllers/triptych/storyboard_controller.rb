@@ -10,6 +10,11 @@ module Triptych
       timing = scene && Triptych::Storyboard::TimingSource.for_item(item)
       waveform_url = item&.live_profile ? "/trip/playlists/waveforms/#{item.live_profile.id}" : nil
       batch = scene.nil? ? Triptych::Storyboard::BatchPlan.new(board).reconcile! : nil
+      projection = Triptych::Storyboard::Projection.call(board:) if scene.nil?
+      export_state = scene && begin
+        sf = Triptych::Storyboard::AnimaticExportJob.status_file(scene)
+        File.exist?(sf) ? JSON.parse(File.read(sf)) : nil
+      end
       timing_changed = scene && scene.timing_changed?(timing)
       triptych = nil
       if scene && params[:view] == "triptych"
@@ -23,7 +28,7 @@ module Triptych
       end
       render html: Views::Storyboard::Editor.new(
         board:, scene:, item:, timing:, waveform_url:, batch:, timing_changed:, triptych:,
-          shuffle: params[:shuffle].presence,
+          shuffle: params[:shuffle].presence, projection:, export_state:,
         token: form_authenticity_token, notice: flash[:notice]
       ).render_in(view_context), layout: false
     end
