@@ -79,7 +79,7 @@ module Triptych
         raise Triptych::Error, "no output image available for prediction" unless src
 
         scene = plate.frame.scene
-        rel_dir = "public/storyboard/#{scene.board.realm}/#{scene.song_key}"
+        rel_dir = Triptych::Storyboard.storage_dir(scene.board.realm, scene.song_key)
         base = "gen-#{plate.id.first(8)}"
         image = PlateImage.convert_file(src, dest_dir_relative: rel_dir, base_name: base)
 

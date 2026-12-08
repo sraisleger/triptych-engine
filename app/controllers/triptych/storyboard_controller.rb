@@ -44,7 +44,7 @@ module Triptych
 
       scene = frame.scene
       board = scene.board
-      rel_dir = "public/storyboard/#{board.realm}/#{scene.song_key}"
+      rel_dir = Triptych::Storyboard.storage_dir(board.realm, scene.song_key)
       image = Triptych::Storyboard::PlateImage.process(
         upload, original_filename: upload.original_filename, dest_dir_relative: rel_dir
       )
