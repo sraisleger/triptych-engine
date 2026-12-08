@@ -9,8 +9,9 @@ module Triptych
       item = scene && board.lane&.items&.detect { |i| Triptych::Radio::SongKey.for(i) == scene.song_key }
       timing = scene && Triptych::Storyboard::TimingSource.for_item(item)
       waveform_url = item&.live_profile ? "/trip/playlists/waveforms/#{item.live_profile.id}" : nil
+      batch = scene.nil? ? Triptych::Storyboard::BatchPlan.new(board).reconcile! : nil
       render html: Views::Storyboard::Editor.new(
-        board:, scene:, item:, timing:, waveform_url:,
+        board:, scene:, item:, timing:, waveform_url:, batch:,
         token: form_authenticity_token, notice: flash[:notice]
       ).render_in(view_context), layout: false
     end
@@ -72,6 +73,30 @@ module Triptych
     rescue ActiveRecord::RecordInvalid => e
       redirect_to scene_path_for(frame.scene), notice: "frame error: #{e.record.errors.full_messages.to_sentence}"
     end
+
+def generate_plate
+  frame = Triptych::Storyboard::Frame.active.find(params[:frame_id])
+  Triptych::Storyboard::GeneratePlateJob.perform_later(frame.id)
+  redirect_to scene_path_for(frame.scene), notice: "plate generation queued"
+rescue => e
+  redirect_to scene_path_for(frame.scene), notice: "generation failed: #{e.message}"
+end
+
+def generate_canary
+  board = Triptych::Storyboard::Board.active.find(params[:board_id])
+  Triptych::Storyboard::BatchPlan.new(board).launch_canary!
+  redirect_to "/trip/storyboard/#\{board.realm}", notice: "canary generation queued — review and approve it to unlock batching"
+rescue => e
+  redirect_to "/trip/storyboard/#\{board.realm}", notice: "canary failed: #{e.message}"
+end
+
+def generate_batch
+  board = Triptych::Storyboard::Board.active.find(params[:board_id])
+  count = Triptych::Storyboard::BatchPlan.new(board).launch_batch!
+  redirect_to "/trip/storyboard/#\{board.realm}", notice: "batch queued: #{count} plates"
+rescue => e
+  redirect_to "/trip/storyboard/#\{board.realm}", notice: "batch failed: #{e.message}"
+end
 
     def split_frame
       frame = Triptych::Storyboard::Frame.active.find(params[:frame_id])

@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 // only fills split timestamps and drives the preview audio.
 export default class extends Controller {
   static targets = ["lane", "scrubber", "playhead", "clock", "splitms"]
-  static values = { audioUrl: String }
+  static values = { audioUrl: String, pending: Boolean }
 
   connect() {
     this.audio = null
@@ -17,9 +17,17 @@ export default class extends Controller {
     }
     this.boundKeys = this.onKeydown.bind(this)
     document.addEventListener("keydown", this.boundKeys)
+
+    // Short polling fallback (no ActionCable in VAMP): while generated
+    // plates are pending, reload the scene every few seconds so their
+    // status/final images appear without manual refresh.
+    if (this.pendingValue) {
+      this.reloadTimer = setTimeout(() => window.location.reload(), 5000)
+    }
   }
 
   disconnect() {
+    if (this.reloadTimer) clearTimeout(this.reloadTimer)
     document.removeEventListener("keydown", this.boundKeys)
     if (this.audio) {
       this.audio.removeEventListener("timeupdate", this.boundTick)

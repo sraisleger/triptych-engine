@@ -141,6 +141,9 @@ module Triptych
       post  "storyboard/plates/:plate_id/activate", to: "storyboard#activate_plate", as: :storyboard_activate_plate
       patch "storyboard/frames/:frame_id",    to: "storyboard#update_frame", as: :storyboard_update_frame
       post  "storyboard/frames/:frame_id/split",  to: "storyboard#split_frame", as: :storyboard_split_frame
+      post  "storyboard/frames/:frame_id/generate", to: "storyboard#generate_plate", as: :storyboard_generate_plate
+      post  "storyboard/boards/:board_id/canary",   to: "storyboard#generate_canary", as: :storyboard_canary
+      post  "storyboard/boards/:board_id/batch",    to: "storyboard#generate_batch", as: :storyboard_batch
 
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings

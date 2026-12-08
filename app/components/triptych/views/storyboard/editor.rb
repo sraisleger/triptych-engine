@@ -12,8 +12,8 @@ module Triptych
           "entropy_and_atrophy" => "entropy"
         }.freeze
 
-        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil)
-          @board, @scene, @item, @timing, @waveform_url = board, scene, item, timing, waveform_url
+        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil, batch: nil)
+          @board, @scene, @item, @timing, @waveform_url, @batch = board, scene, item, timing, waveform_url, batch
           @token, @notice = token, notice
         end
 
@@ -65,6 +65,7 @@ module Triptych
               h2 { "seventeen dreams — alphabetical, not ordered" }
               span(class: "coverage") { coverage_text }
             end
+render_batch_panel if @batch
             div(class: "grid") do
               @board.scenes.sort_by(&:song_key).each { |scene| render_scene_card(scene) }
             end
@@ -78,6 +79,28 @@ module Triptych
           have_audio = scenes.count { |s| lane_keys.include?(s.song_key) }
           "#{approved}/#{scenes.size} scenes with approved frames · #{have_audio}/#{scenes.size} songs in soundtrack lane"
         end
+
+def render_batch_panel
+  div(class: "batch-panel") do
+    strong { "generation" }
+    span { " #{@batch[:missing]} missing · #{@batch[:pending]} generating · canary: #{@batch[:canary_state]}#{@batch[:unlocked] ? ' · batch unlocked' : ''}" }
+    if @batch[:canary_state] == "not_started"
+      form(action: "/trip/storyboard/boards/#{@board.id}/canary", method: "post") do
+        input(type: "hidden", name: "authenticity_token", value: @token)
+        button { "generate canary plate" }
+      end
+    end
+    if @batch[:unlocked] && @batch[:missing].positive?
+      form(action: "/trip/storyboard/boards/#{@board.id}/batch", method: "post") do
+        input(type: "hidden", name: "authenticity_token", value: @token)
+        button { "generate missing batch (#{@batch[:missing]})" }
+      end
+    end
+    if @batch[:canary_plate]&.ready? && !@batch[:unlocked]
+      span(class: "hint") { " approve the canary frame to unlock batch generation" }
+    end
+  end
+end
 
         def render_scene_card(scene)
           live = scene.frames.select { |f| f.status != "retired" }
@@ -98,7 +121,7 @@ module Triptych
         # ── Scene editor ─────────────────────────────────────────────────────
 
         def render_scene
-          section(class: "scene", data: { controller: "storyboard-timeline", "storyboard-timeline-audio-url-value": @item&.stream_url.to_s }) do
+          section(class: "scene", data: { controller: "storyboard-timeline", "storyboard-timeline-audio-url-value": @item&.stream_url.to_s, "storyboard-timeline-pending-value": scene_has_pending? }) do
             div(class: "scenerow") do
               a(href: "/trip/storyboard/#{@board.realm}") { "← board" }
               h2 { @scene.name }
@@ -126,6 +149,10 @@ module Triptych
           label += " #{(cov * 100).round}%" if cov && q == "measured"
           span(class: "badge #{q}", title: @timing&.warnings&.join("; ")) { label }
         end
+
+def scene_has_pending?
+  @scene.frames.any? { |f| f.plates.any? { |p| p.status == "pending" } }
+end
 
         def render_timeline
           return unless @item && @timing&.duration_ms.to_i.positive?
@@ -186,6 +213,12 @@ module Triptych
                 end
               end
             end
+div(class: "genrow") do
+  form(action: "/trip/storyboard/frames/#\{frame.id}/generate", method: "post") do
+    input(type: "hidden", name: "authenticity_token", value: @token)
+    button { "generate plate" }
+  end
+end
             div(class: "frameforms") do
               form(action: "/trip/storyboard/frames/#{frame.id}/plates", method: "post", enctype: "multipart/form-data") do
                 input(type: "hidden", name: "authenticity_token", value: @token)
@@ -260,6 +293,8 @@ module Triptych
             .notes span{display:block;opacity:.7;text-transform:uppercase;font-size:.65rem;letter-spacing:.1em}
             button{cursor:pointer;color:var(--amber,#ffb45e)}
             .struct{margin-top:6px}
+            .batch-panel{border:1px solid var(--cobalt,#6e351a);padding:10px 14px;margin-bottom:16px;font-size:.8rem}.batch-panel form{display:inline}.batch-panel .hint{opacity:.7}
+            .genrow{margin-bottom:6px}
             @media(max-width:900px){.editor{grid-template-columns:1fr}}
           CSS
           styleset ? "#{styleset.root_css}\n#{base}" : base

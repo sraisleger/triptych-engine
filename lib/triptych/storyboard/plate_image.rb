@@ -18,6 +18,23 @@ module Triptych
         new(upload_io, original_filename:, dest_dir_relative:, root:).call
       end
 
+# Converts an existing local image file into the storyboard WebP+thumb pair.
+# Used by plate finalization when the source already exists on disk
+# (e.g. Darkroom's locally-downloaded output asset).
+def self.convert_file(src_path, dest_dir_relative:, base_name:, root: Rails.root)
+  dir = Pathname(root).join(dest_dir_relative)
+  FileUtils.mkdir_p(dir)
+  webp_rel = "#{dest_dir_relative}/#{base_name}.webp"
+  thumb_rel = "#{dest_dir_relative}/#{base_name}.thumb.webp"
+  webp_abs = Pathname(root).join(webp_rel)
+  thumb_abs = Pathname(root).join(thumb_rel)
+  instance = allocate
+  instance.send(:convert, src_path.to_s, webp_abs, MAX_LONG_EDGE)
+  instance.send(:convert, src_path.to_s, thumb_abs, THUMB_LONG_EDGE)
+  width, height = instance.send(:dimensions, webp_abs)
+  Result.new(file_path: webp_rel, thumb_path: thumb_rel, width:, height:)
+end
+
       def initialize(upload_io, original_filename:, dest_dir_relative:, root:)
         @upload_io = upload_io
         @original_filename = original_filename.to_s

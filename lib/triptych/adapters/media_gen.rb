@@ -79,6 +79,14 @@ module Triptych
           raise Triptych::Error, "Darkroom is not available"
         end
 
+def prediction_status(prediction_id)
+  return backend.prediction_status(prediction_id) if backend.respond_to?(:prediction_status)
+  return ::Darkroom::PublicApi.prediction_status(prediction_id) if defined?(::Darkroom::PublicApi)
+  return http_get("/api/v1/predictions/#{prediction_id}") if http_base_url
+
+  raise Triptych::Error, "Darkroom is not available"
+end
+
         private
 
         def http_get(path)
