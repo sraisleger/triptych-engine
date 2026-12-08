@@ -16,9 +16,10 @@ module Triptych
         end
       end
 
-      def initialize(profile:, item: nil)
+      def initialize(profile:, item: nil, song_key: nil)
         @profile = profile
         @item = item
+        @song_key = song_key
       end
 
       def song_timing
@@ -31,6 +32,13 @@ module Triptych
         sections = normalize_sections(sections_data["sections"] || [])
         beats = Array(acoustic_data["beat_times"]).filter_map { |v| ms(v) }.sort
         duration = ms(source_meta["duration_sec"]) || infer_duration(sections, lines, beats)
+        if sections.empty? && lines.empty? && duration.to_i.positive?
+          fallback = structure_fallback(beats)
+          if fallback
+            sections = fallback["sections"]
+            lines = fallback["lines"]
+          end
+        end
         warnings = []
         warnings << "low lyric-alignment coverage" if coverage(sections_data).present? && coverage(sections_data).to_f < 0.6
         warnings << "sections missing despite aligned lines" if sections.empty? && lines.any?
@@ -43,6 +51,7 @@ module Triptych
           beats_ms: beats,
           coverage: coverage(sections_data),
           quality: quality_for(sections, lines),
+
           stage_versions: profile.stage_versions.to_h,
           delivery: sections_data["delivery"].to_h,
           source: {
@@ -59,7 +68,7 @@ module Triptych
 
       private
 
-      attr_reader :profile, :item
+      attr_reader :profile, :item, :song_key
 
       def normalize_sections(raw_sections)
         Array(raw_sections).each_with_index.filter_map do |section, idx|
@@ -99,10 +108,12 @@ module Triptych
       end
 
       def quality_for(sections, lines)
+        return "none" if lines.empty? && sections.empty?
+        estimated = lines.any? { |l| l["estimated"] } || sections.any? { |s| s["estimated"] }
+        return "estimated" if estimated
         return "measured" if lines.any?
-        return "estimated" if sections.any?
 
-        "none"
+        "estimated"
       end
 
       def coverage(sections_data)
@@ -116,6 +127,18 @@ module Triptych
         candidates << lines.map { |l| l["end_ms"] }.max if lines.any?
         candidates << beats.max if beats.any?
         candidates.compact.max
+      end
+
+      def structure_fallback(beats)
+        return nil unless song_key
+
+        lyrics = LyricsReference.for(song_key)
+        return nil unless lyrics&.lines&.any?
+
+        duration = ms(profile.source_meta.to_h["duration_sec"])
+        return nil unless duration.to_i.positive?
+
+        StructureAligner.call(lyrics:, duration_ms: duration, beats_ms: beats)
       end
 
       def ms(value)

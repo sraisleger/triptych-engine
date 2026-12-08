@@ -25,13 +25,44 @@ module Triptych
       data_attr :motion_note
       data_attr :lyric_influence
       data_attr :timing_snapshot, default: {}
+      data_attr :intertitle_in_ms
+      data_attr :intertitle_out_ms
 
       validate :song_key_present
       validate :lyric_influence_in_vocabulary
 
       scope :for_song, ->(key) { active.where("json_extract(data, '$.song_key') = ?", key.to_s) }
 
+      # Capture the timing provenance the scene's frames were placed against.
+      # Called when structure is drafted and when a frame is approved.
+      def capture_timing_snapshot!(timing)
+        return if timing.nil?
+
+        self.timing_snapshot = {
+          "quality" => timing.quality,
+          "duration_ms" => timing.duration_ms,
+          "stage_versions" => timing.stage_versions,
+          "audio_profile_id" => timing.source["audio_profile_id"],
+          "captured_at" => Time.current.iso8601
+        }
+        save!
+      end
+
+      # True when re-profiling has changed the underlying data since the
+      # snapshot was captured. The editor surfaces this as "timing changed —
+      # review"; approved frames are never moved silently.
+      def timing_changed?(timing)
+        return false if timing.nil? || timing_snapshot.blank?
+
+        stored = timing_snapshot["stage_versions"].to_h
+        current = timing.stage_versions.to_h
+        return false if stored.empty? && current.empty?
+
+        stored != current || timing_snapshot["audio_profile_id"] != timing.source["audio_profile_id"]
+      end
+
       def board
+
         Board.find_by(id: parent_id) if parent_id.present?
       end
 

@@ -10,15 +10,16 @@ module Triptych
       timing = scene && Triptych::Storyboard::TimingSource.for_item(item)
       waveform_url = item&.live_profile ? "/trip/playlists/waveforms/#{item.live_profile.id}" : nil
       batch = scene.nil? ? Triptych::Storyboard::BatchPlan.new(board).reconcile! : nil
+      timing_changed = scene && scene.timing_changed?(timing)
       render html: Views::Storyboard::Editor.new(
-        board:, scene:, item:, timing:, waveform_url:, batch:,
+        board:, scene:, item:, timing:, waveform_url:, batch:, timing_changed:,
         token: form_authenticity_token, notice: flash[:notice]
       ).render_in(view_context), layout: false
     end
 
     def update_scene
       scene = Triptych::Storyboard::Scene.active.find(params[:scene_id])
-      %w[intertitle motif elsewhere transition motion_note lyric_influence].each do |key|
+      %w[intertitle motif elsewhere transition motion_note lyric_influence intertitle_in_ms intertitle_out_ms].each do |key|
         scene.public_send("#{key}=", params[key]) if params.key?(key)
       end
       scene.save!
@@ -60,12 +61,24 @@ module Triptych
     def update_frame
       frame = Triptych::Storyboard::Frame.active.find(params[:frame_id])
       case params[:commit]
-      when "approve" then frame.approve!
+      when "approve"
+        frame.approve!
+        item = frame.scene&.board&.lane&.items&.detect { |i| Triptych::Radio::SongKey.for(i) == frame.scene.song_key }
+        frame.scene&.capture_timing_snapshot!(Triptych::Storyboard::TimingSource.for_item(item))
       when "retire" then frame.update!(status: "retired")
       when "redraft" then frame.update!(status: "draft")
+      when "snap_in_line", "snap_in_section", "snap_out_line", "snap_out_section"
+        apply_snap(frame, params[:commit])
       else
         frame.in_ms = params[:in_ms].to_i if params.key?(:in_ms)
         frame.out_ms = params[:out_ms].to_i if params.key?(:out_ms)
+        if params[:snap_json].present?
+          begin
+            frame.snap = JSON.parse(params[:snap_json])
+          rescue JSON::ParserError
+            nil
+          end
+        end
         frame.caption = params[:caption] if params.key?(:caption)
         frame.save!
       end
@@ -85,17 +98,17 @@ end
 def generate_canary
   board = Triptych::Storyboard::Board.active.find(params[:board_id])
   Triptych::Storyboard::BatchPlan.new(board).launch_canary!
-  redirect_to "/trip/storyboard/#\{board.realm}", notice: "canary generation queued — review and approve it to unlock batching"
+  redirect_to "/trip/storyboard/#{board.realm}", notice: "canary generation queued — review and approve it to unlock batching"
 rescue => e
-  redirect_to "/trip/storyboard/#\{board.realm}", notice: "canary failed: #{e.message}"
+  redirect_to "/trip/storyboard/#{board.realm}", notice: "canary failed: #{e.message}"
 end
 
 def generate_batch
   board = Triptych::Storyboard::Board.active.find(params[:board_id])
   count = Triptych::Storyboard::BatchPlan.new(board).launch_batch!
-  redirect_to "/trip/storyboard/#\{board.realm}", notice: "batch queued: #{count} plates"
+  redirect_to "/trip/storyboard/#{board.realm}", notice: "batch queued: #{count} plates"
 rescue => e
-  redirect_to "/trip/storyboard/#\{board.realm}", notice: "batch failed: #{e.message}"
+  redirect_to "/trip/storyboard/#{board.realm}", notice: "batch failed: #{e.message}"
 end
 
     def split_frame
@@ -110,9 +123,32 @@ end
       scene = Triptych::Storyboard::Scene.active.find(params[:scene_id])
       item = scene.board&.lane&.items&.detect { |i| Triptych::Radio::SongKey.for(i) == scene.song_key }
       result = Triptych::Storyboard::Skeleton.call(scene:, item:, replace: true)
+      scene.capture_timing_snapshot!(Triptych::Storyboard::TimingSource.for_item(item))
       redirect_to scene_path_for(scene), notice: "structure drafted: #{result[:created]} frames (#{result[:quality]})"
     rescue => e
       redirect_to scene_path_for(scene), notice: "structure draft failed: #{e.message}"
+    end
+
+    # Snap frame edges to the nearest structural boundary of the requested
+    # kind. Ordinal-addressed snap metadata is recorded on the frame so the
+    # placement can be re-resolved against other renditions.
+    def apply_snap(frame, commit)
+      scene = frame.scene
+      item = scene&.board&.lane&.items&.detect { |i| Triptych::Radio::SongKey.for(i) == scene.song_key }
+      timing = Triptych::Storyboard::TimingSource.for_item(item)
+      kind = commit.end_with?("line") ? "line" : "section"
+      edge = commit.include?("in") ? "in" : "out"
+      ms_field = edge == "in" ? :in_ms : :out_ms
+      current = frame.public_send(ms_field).to_i
+      candidates = timing.snap_targets.select { |t| t["kind"] == kind && t["edge"] == "start" }
+      nearest = candidates.min_by { |t| (t["ms"] - current).abs }
+      raise ArgumentError, "no #{kind} boundaries available for this timing" unless nearest
+
+      frame.public_send("#{ms_field}=", nearest["ms"])
+      snap = frame.snap.to_h
+      snap[edge] = { "kind" => kind, "ordinal" => nearest["ordinal"], "edge" => "start" }
+      frame.snap = snap
+      frame.save!
     end
 
     private

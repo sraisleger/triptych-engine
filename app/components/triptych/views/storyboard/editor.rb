@@ -12,9 +12,10 @@ module Triptych
           "entropy_and_atrophy" => "entropy"
         }.freeze
 
-        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil, batch: nil)
+        def initialize(board:, scene:, item:, timing:, waveform_url:, token:, notice: nil, batch: nil, timing_changed: false)
           @board, @scene, @item, @timing, @waveform_url, @batch = board, scene, item, timing, waveform_url, batch
           @token, @notice = token, notice
+          @timing_changed = timing_changed
         end
 
         def view_template
@@ -43,6 +44,9 @@ module Triptych
                 nav { Triptych::Storyboard::Board::REALMS.each { |r| a(class: r == @board.realm ? "on" : "", href: "/trip/storyboard/#{r}") { r.tr("_", " ") } } }
               end
               p(class: "notice", role: "status") { @notice } if @notice
+              if @timing_changed
+                div(class: "timing-warning", role: "alert") { "timing changed since frames were placed — re-profiling detected. approved frames were not moved; review placements." }
+              end
               if @scene then render_scene else render_board end
             end
           end
@@ -137,6 +141,7 @@ end
                 end
               end
               render_notes_panel
+              render_lyrics_rail
             end
           end
         end
@@ -157,28 +162,111 @@ end
         def render_timeline
           return unless @item && @timing&.duration_ms.to_i.positive?
           duration = @timing.duration_ms
-          div(class: "timeline", data: { "storyboard-timeline-target": "lane", duration_ms: duration }) do
+          snap_json = JSON.generate(@timing.snap_targets)
+          div(class: "timeline", data: { "storyboard-timeline-target": "lane", duration_ms: duration, snap_targets: snap_json }) do
             div(class: "tl-wave", data: { "storyboard-timeline-target": "scrubber", action: "click->storyboard-timeline#scrub" }) do
               img(src: @waveform_url, alt: "waveform", draggable: false) if @waveform_url
               @scene.frames.select { |f| f.status != "retired" && f.in_ms && f.out_ms }.each do |f|
                 left = (f.in_ms.to_f / duration * 100).round(3)
                 width = ((f.out_ms - f.in_ms).to_f / duration * 100).round(3)
-                div(class: "tl-frame #{f.status}", style: "left:#{left}%;width:#{width}%", title: "#{f.name} #{f.in_ms}–#{f.out_ms}") { "" }
+                div(class: "tl-frame #{f.status}", style: "left:#{left}%;width:#{width}%", title: "#{f.name} #{f.in_ms}–#{f.out_ms} — drag to move, edges to resize",
+                    data: { frame_id: f.id, in_ms: f.in_ms, out_ms: f.out_ms, action: "pointerdown->storyboard-timeline#startDrag" }) do
+                  div(class: "tl-edge l", data: { edge: "left" }) { "" }
+                  div(class: "tl-edge r", data: { edge: "right" }) { "" }
+                end
               end
               div(class: "tl-playhead", data: { "storyboard-timeline-target": "playhead" }) { "" }
             end
+            render_section_row(duration)
+            render_lines_row(duration)
+            render_beats_row(duration)
             div(class: "tl-transport") do
               button(type: "button", data: { action: "storyboard-timeline#toggle" }) { "play / pause" }
               span(data: { "storyboard-timeline-target": "clock" }) { "0:00" }
+              button(type: "button", class: "layerbtn", data: { action: "storyboard-timeline#toggleLines" }) { "L lines" }
+              button(type: "button", class: "layerbtn", data: { action: "storyboard-timeline#toggleBeats" }) { "B beats" }
+              span(class: "tl-hint") { "space play · ←/→ seek · L/B layers · drag frames to move, edges to resize (snap: sections/lines, +beats when visible)" }
             end
           end
         end
 
+        def render_section_row(duration)
+          return if @timing.sections.empty?
+          div(class: "tl-row sections") do
+            @timing.sections.each do |sec|
+              left = (sec["start_ms"].to_f / duration * 100).round(3)
+              width = ((sec["end_ms"] - sec["start_ms"]).to_f / duration * 100).round(3)
+              div(class: "tl-section#{' est' if sec['estimated']}", style: "left:#{left}%;width:#{width}%", title: "#{sec['label']} #{sec['start_ms']}–#{sec['end_ms']}") { sec["label"].to_s[0, 18] }
+            end
+          end
+        end
+
+        def render_lines_row(duration)
+          return if @timing.lines.empty?
+          div(class: "tl-row lines", style: "display:none", data: { "storyboard-timeline-target": "linesLayer" }) do
+            @timing.lines.each do |line|
+              left = (line["start_ms"].to_f / duration * 100).round(3)
+              width = [((line["end_ms"] - line["start_ms"]).to_f / duration * 100).round(3), 0.3].max
+              div(class: "tl-line", style: "left:#{left}%;width:#{width}%", title: line["text"].to_s) { "" }
+            end
+          end
+        end
+
+        def render_beats_row(duration)
+          return if @timing.beats_ms.empty?
+          div(class: "tl-row beats", style: "display:none", data: { "storyboard-timeline-target": "beatsLayer" }) do
+            @timing.beats_ms.each do |b|
+              left = (b.to_f / duration * 100).round(3)
+              div(class: "tl-beat", style: "left:#{left}%") { "" }
+            end
+          end
+        end
+
+        def render_lyrics_rail
+          return unless @timing&.lines&.any?
+          div(class: "lyrics-rail") do
+            h3 { "lyrics reference" }
+            if @timing.estimated?
+              p(class: "rail-note") { "estimated alignment — distributed from lyric sheet structure, not measured" }
+            end
+            p(class: "rail-note") { "reference only — lyric content enters prompts only via lyric influence settings" }
+            @timing.lines.each do |line|
+              div(class: "lyric-line", data: { ms: line["start_ms"], start_ms: line["start_ms"], end_ms: line["end_ms"], "storyboard-timeline-target": "lyricLine", action: "click->storyboard-timeline#seek" }) do
+                span(class: "lt") { format_ms(line["start_ms"]) }
+                span(class: "lx") { line["text"].to_s }
+              end
+            end
+          end
+        end
+
+        def format_ms(ms)
+          total = ms.to_i / 1000
+          "#{total / 60}:#{(total % 60).to_s.rjust(2, '0')}"
+        end
+
+        # SB-307: heuristic transition/motion suggestions from measured
+        # structure. Visible suggestions only — never auto-applied.
+        def render_suggestions
+          return unless @timing&.sections&.any?
+          kinds = @timing.sections.map { |sec| sec["label"].to_s.downcase }
+          hints = []
+          hints << "vocal sections present — consider holds/slow push-ins over lyric lines" if kinds.any? { |k| k =~ /verse|chorus|hook/ }
+          hints << "instrumental passages — candidates for cuts, pans, or elsewhere dips" if kinds.any? { |k| k =~ /intro|outro|instrumental|bridge|break/ }
+          return if hints.empty?
+          div(class: "suggestions") do
+            strong { "suggestions" }
+            hints.each { |h| p { h } }
+          end
+        end
+
         def render_notes_panel
+
+
           form(class: "notes", action: "/trip/storyboard/scenes/#{@scene.id}", method: "post", data: { action: "focusin->storyboard-timeline#snapshot focusout->storyboard-timeline#autosubmit" }) do
             input(type: "hidden", name: "authenticity_token", value: @token)
             input(type: "hidden", name: "_method", value: "patch")
             h3 { "prompt & notes" }
+            render_suggestions
             %w[intertitle motif elsewhere transition motion_note].each do |f|
               label do
                 span { f.tr("_", " ") }
@@ -225,15 +313,22 @@ end
                 input(type: "file", name: "image", accept: "image/*", required: true)
                 button { "upload plate" }
               end
-              form(action: "/trip/storyboard/frames/#{frame.id}", method: "post") do
+              form(action: "/trip/storyboard/frames/#{frame.id}", method: "post", data: { frame_form: frame.id }) do
                 input(type: "hidden", name: "authenticity_token", value: @token)
                 input(type: "hidden", name: "_method", value: "patch")
+                input(type: "hidden", name: "snap_json", value: "")
                 input(type: "number", name: "in_ms", value: frame.in_ms, size: 8)
                 input(type: "number", name: "out_ms", value: frame.out_ms, size: 8)
                 input(type: "text", name: "caption", value: frame.caption, placeholder: "caption / intertitle")
                 button(name: "commit", value: "save") { "save" }
                 button(name: "commit", value: "approve") { "approve" }
                 button(name: "commit", value: "retire") { "retire" }
+                span(class: "snapbtns") do
+                  button(name: "commit", value: "snap_in_section", title: "snap frame start to nearest section boundary") { "in⇢section" }
+                  button(name: "commit", value: "snap_in_line", title: "snap frame start to nearest lyric line") { "in⇢line" }
+                  button(name: "commit", value: "snap_out_section", title: "snap frame end to nearest section boundary") { "out⇢section" }
+                  button(name: "commit", value: "snap_out_line", title: "snap frame end to nearest lyric line") { "out⇢line" }
+                end
               end
               form(action: "/trip/storyboard/frames/#{frame.id}/split", method: "post") do
                 input(type: "hidden", name: "authenticity_token", value: @token)
@@ -278,7 +373,7 @@ end
             .tl-playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--cyc-white,#f4e8d1);left:0;pointer-events:none}
             .tl-transport{display:flex;gap:14px;align-items:center;margin-top:6px}
             .splitform{display:inline}
-            .editor{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:18px}
+            .editor{display:grid;grid-template-columns:1fr 340px 260px;gap:24px;margin-top:18px}
             .frame{border:1px solid var(--cobalt,#6e351a);margin-bottom:16px;padding:12px}
             .frame.approved{border-color:#9be29b}
             .plates{display:grid;grid-template-columns:repeat(auto-fill,110px);gap:10px;margin-bottom:10px}
@@ -295,7 +390,30 @@ end
             .struct{margin-top:6px}
             .batch-panel{border:1px solid var(--cobalt,#6e351a);padding:10px 14px;margin-bottom:16px;font-size:.8rem}.batch-panel form{display:inline}.batch-panel .hint{opacity:.7}
             .genrow{margin-bottom:6px}
-            @media(max-width:900px){.editor{grid-template-columns:1fr}}
+            .tl-row{position:relative;height:22px;margin-top:2px;font-size:.6rem}
+            .tl-section{position:absolute;top:0;height:100%;border-left:1px solid var(--cobalt,#6e351a);padding-left:3px;opacity:.8;overflow:hidden;white-space:nowrap;color:var(--rose-light,#d9a05b)}
+            .tl-section.est{border-left-style:dashed;opacity:.55}
+            .tl-line{position:absolute;top:6px;height:8px;background:var(--rose-light,#d9a05b);opacity:.45}
+            .tl-beat{position:absolute;top:2px;width:1px;height:16px;background:var(--amber,#ff6b2b);opacity:.35}
+            .tl-frame{pointer-events:auto;cursor:grab}
+            .tl-edge{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize}
+            .tl-edge.l{left:0;border-left:2px solid rgba(255,180,94,.6)}
+            .tl-edge.r{right:0;border-right:2px solid rgba(255,180,94,.6)}
+            .tl-hint{font-size:.62rem;opacity:.55;margin-left:auto}
+            .layerbtn{font-size:.65rem}
+            .timing-warning{margin:12px 24px;padding:10px 14px;border:1px solid var(--amber,#ff6b2b);color:var(--amber,#ff6b2b)}
+            .lyrics-rail h3{margin-top:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+            .rail-note{font-size:.62rem;opacity:.6;font-style:italic}
+            .lyric-line{display:flex;gap:8px;font-size:.7rem;padding:2px 4px;cursor:pointer;line-height:1.5}
+            .lyric-line:hover{background:rgba(255,180,94,.08)}
+            .lyric-line.active{background:rgba(255,180,94,.18);color:var(--amber,#ffb45e)}
+            .lyric-line .lt{opacity:.5;min-width:34px}
+            .snapbtns button{font-size:.62rem;padding:4px 6px}
+            .suggestions{font-size:.65rem;opacity:.75;border:1px dashed var(--cobalt,#6e351a);padding:8px;margin-bottom:10px}
+            .suggestions p{margin:4px 0}
+            .suggestions strong{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em}
+            @media(max-width:1100px){.editor{grid-template-columns:1fr}}
+
           CSS
           styleset ? "#{styleset.root_css}\n#{base}" : base
         end
