@@ -167,12 +167,13 @@ end
             render_timeline
             div(class: "editor") do
               div(class: "frames-col") do
-                render_export_panel
+                render_workflow_help
                 @scene.frames.select { |f| f.status != "retired" }.each { |f| render_frame(f) }
                 form(action: "/trip/storyboard/scenes/#{@scene.id}/draft_structure", method: "post") do
                   input(type: "hidden", name: "authenticity_token", value: @token)
                   button(class: "struct") { "Draft from structure (replaces draft frames)" }
                 end
+                render_export_panel
               end
               render_notes_panel
               render_lyrics_rail
@@ -393,21 +394,79 @@ end
           end
         end
 
+        # Export renders only APPROVED frames with images into the mp4 —
+        # everything else is excluded. Lives at the bottom of the frames
+        # column because it is the last step of the workflow, not the first.
         def render_export_panel
           approved = @scene.frames.approved.count
-          div(class: "batch-panel export") do
-            strong { "animatic export" }
-            span { " #{approved} approved frame#{approved == 1 ? '' : 's'} renderable" }
-            if @export_state
-              span { " · status: #{@export_state['state']}#{@export_state['progress'].to_f < 1 && @export_state['state'] == 'rendering' ? " #{(@export_state['progress'] * 100).round}%" : ''}" }
-              if @export_state["file"]
-                a(href: "/" + @export_state["file"].sub(%r{\Apublic/}, ""), style: "margin-left:8px") { "▶ download mp4" }
+          # Renderable means approved AND an active plate with an actual
+          # image — an approved frame holding only the intertitle stub is
+          # not enough, and saying otherwise is what made this panel
+          # confusing.
+          renderable = @scene.frames.approved.count do |f|
+            f.active_plate&.ready? && f.active_plate.file_path.present?
+          end
+          div(class: "export-panel") do
+            if renderable.zero?
+              strong { "animatic export" }
+              note = if approved.positive?
+                " — #{approved} frame#{approved == 1 ? ' is' : 's are'} approved but #{approved == 1 ? 'it has' : 'they have'} no imagery yet. Generate or upload a plate and activate it first (steps 2–3 above)."
+              else
+                " — nothing to render yet. Export uses only approved frames that have imagery; work through steps 1–4 above first."
               end
-            end
-            if approved.positive?
-              form(action: "/trip/storyboard/scenes/#{@scene.id}/export", method: "post", style: "display:inline") do
+              span(class: "export-note") { note }
+            else
+              strong { "animatic export" }
+              span { " — will render #{renderable} frame#{renderable == 1 ? '' : 's'} to mp4 with audio and intertitles" }
+              if renderable < approved
+                span(class: "export-note") { " (#{approved - renderable} other approved frame#{approved - renderable == 1 ? ' is' : 's are'} skipped — no active plate imagery)" }
+              end
+              if @export_state
+                div(class: "export-status") do
+                  span { "status: #{@export_state['state']}#{@export_state['progress'].to_f < 1 && @export_state['state'] == 'rendering' ? " #{(@export_state['progress'] * 100).round}%" : ''}" }
+                  if @export_state["file"]
+                    a(href: "/" + @export_state["file"].sub(%r{\Apublic/}, ""), style: "margin-left:10px") { "▶ download mp4" }
+                  end
+                end
+              end
+              form(action: "/trip/storyboard/scenes/#{@scene.id}/export", method: "post") do
                 input(type: "hidden", name: "authenticity_token", value: @token)
                 button { @export_state&.dig("file") ? "re-render mp4" : "export mp4" }
+              end
+            end
+          end
+        end
+
+        # Expandable workflow guide — the editor surface is dense and the
+        # frame→plate→approval pipeline is not obvious on first contact.
+        # Kept honest with the actual control names rendered below.
+        def render_workflow_help
+          details(class: "workflow-help") do
+            summary { "how this editor works — the frame → plate → approval pipeline" }
+            ol do
+              li do
+                strong { "1 · Shape the scene's imagery. " }
+                span { "Edit motif / elsewhere / intertitle in the prompt & notes panel on the right — these feed the generation prompt for every plate in this scene. Changes save automatically when you click out of a field." }
+              end
+              li do
+                strong { "2 · Get imagery onto a frame. " }
+                span { "Each frame below has a generate plate button (uses the scene's prompt, costs a few cents) or upload plate for your own image. You can stack several plates on one frame and compare them." }
+              end
+              li do
+                strong { "3 · Pick the winner. " }
+                span { "Click activate on the plate you want the frame to use. Only the active plate is ever rendered or shown." }
+              end
+              li do
+                strong { "4 · Time it, then approve it. " }
+                span { "Drag the frame on the timeline (edges resize, snaps to section/line boundaries) or use the numeric in/out fields. When the frame looks right, hit approve — approval is what makes a frame renderable. Note: activating a different plate on an approved frame drops it back to draft, so approve after choosing imagery." }
+              end
+              li do
+                strong { "5 · Split frames for visual variety. " }
+                span { "One frame per song is a slideshow. Scrub the playhead and use split at playhead to cut a frame in two, then give each half its own imagery." }
+              end
+              li do
+                strong { "6 · Export. " }
+                span { "The export panel at the bottom renders approved frames to an mp4 animatic with the song's audio and intertitle cards." }
               end
             end
           end
@@ -588,6 +647,14 @@ end
             .seqblock.approved{background:rgba(155,226,155,.15)}
             .seqblock.draft{background:rgba(255,180,94,.08)}
             .seqblock.missing{opacity:.4}
+            .workflow-help{border:1px dashed var(--cobalt,#6e351a);padding:10px 14px;margin-bottom:14px;font-size:.8rem}
+            .workflow-help summary{cursor:pointer;color:var(--amber,#ff6b2b);text-transform:uppercase;font-size:.7rem;letter-spacing:.1em}
+            .workflow-help ol{margin:10px 0 4px;padding-left:20px}
+            .workflow-help li{margin-bottom:8px;line-height:1.45}
+            .workflow-help strong{color:var(--amber,#ff6b2b)}
+            .export-panel{border:1px solid var(--cobalt,#6e351a);padding:12px 14px;margin-top:16px;font-size:.85rem}
+            .export-note{opacity:.75}
+            .export-status{margin:6px 0}
             .batch-panel.export{margin-bottom:10px}
             @media(max-width:1100px){.editor{grid-template-columns:1fr}.triptych-cols{grid-template-columns:1fr}}
 
