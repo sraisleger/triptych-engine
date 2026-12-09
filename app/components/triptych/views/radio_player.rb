@@ -42,6 +42,7 @@ module Triptych
               audio(data_radio_player_target: "audio deckA", preload: "metadata")
               audio(data_radio_player_target: "deckB", preload: "metadata")
 
+              div(class: "radio-deck") do
               # ---------- cabinet ----------
               div(class: "cabinet") do
                 div(class: "nameplate") { "Triptych Wireless" }
@@ -159,6 +160,8 @@ module Triptych
                 ul(class: "log-list", data_radio_player_target: "log")
               end
 
+              end
+
               div(class: "backlink") do
                 a(href: "/trip/playlists") { "◂ arranger" }
                 a(href: "/trip/tarot") { "tarot" }
@@ -228,6 +231,15 @@ module Triptych
             display: flex; justify-content: center;
           }
           .radio-page { width: 100%; max-width: 480px; padding: 28px 14px 60px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+          .radio-deck { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; }
+          @media (min-width: 1240px) {
+            .radio-page { max-width: 1400px; }
+            .radio-deck { flex-direction: row; align-items: flex-start; justify-content: center; gap: 28px; }
+            .radio-deck .cabinet { flex: 0 0 460px; margin-top: 0; }
+            .radio-deck .sb-stage { flex: 0 0 360px; margin-top: 0; }
+            .radio-deck .logbook { flex: 0 0 400px; margin-top: 0; max-height: none; }
+            .radio-deck .log-list { max-height: 640px; }
+          }
 
           /* ---------- cathedral cabinet ---------- */
           .cabinet {
@@ -398,7 +410,7 @@ module Triptych
           .grille-glow.on { background: radial-gradient(ellipse 60% 80% at 50% 60%, rgba(255,180,80,0.10), transparent 70%); }
 
           /* ---------- storyboard stage ---------- */
-          .sb-stage { width: 100%; max-width: 460px; margin-top: 16px; }
+          .sb-stage { width: 100%; max-width: 460px; margin-top: 16px; flex-shrink: 0; }
           .sb-viewport { position: relative; width: 100%; aspect-ratio: 9/16; max-height: 520px; overflow: hidden; border: 2px solid #0d0804; border-radius: 6px; background: linear-gradient(180deg, #241705, #120a04); }
           .sb-layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.9s ease; display: flex; align-items: center; justify-content: center; }
           .sb-layer.visible { opacity: 1; }
