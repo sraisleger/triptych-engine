@@ -28,8 +28,8 @@ module Triptych
       private
 
       def seed_realm(realm)
-        path = @seed_dir.join("#{realm}.yml")
-        raise ArgumentError, "missing storyboard seed file: #{path}" unless path.exist?
+        path = seed_path_for(realm)
+        raise ArgumentError, "missing storyboard seed file for realm '#{realm}' in #{@seed_dir}" unless path
 
         data = YAML.safe_load(path.read, permitted_classes: [Symbol], aliases: false)
         board_data = data.fetch("board")
@@ -51,6 +51,17 @@ module Triptych
         seed_anchors(board, data.fetch("anchors", []))
         seed_scenes(board, data.fetch("scenes", []), lane)
         validate_lane_coverage(board, lane)
+      end
+
+      # Resolves the seed file for a realm tolerantly: accepts .yml/.yaml and
+      # hyphenated or underscored separators (blind_love_atheist.yml,
+      # blind-love-atheist.yaml, etc).
+      def seed_path_for(realm)
+        normalized = realm.to_s.tr("-", "_")
+        @seed_dir.children.detect do |child|
+          next false unless %w[.yml .yaml].include?(child.extname)
+          child.basename(child.extname).to_s.tr("-", "_") == normalized
+        end
       end
 
       def seed_anchors(board, anchors)

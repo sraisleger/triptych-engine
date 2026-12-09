@@ -1,0 +1,246 @@
+---
+board:
+  realm: meantime
+  name: Meantime
+  lane_name: Meantime
+  aspect: '9:16'
+  lyric_influence: 'themes'
+  key_art_path: assets/LAB/meantime.png
+anchors:
+- name: Drifter
+  kind: figure
+  locked: true
+  prompt_fragment: the drifter
+- name: Brass Ticket
+  kind: object
+  locked: true
+  prompt_fragment: the brass ticket, punched once
+- name: Backwards Pocket Watch
+  kind: object
+  locked: true
+  prompt_fragment: the backwards pocket watch
+- name: Sun That Never Finishes Setting
+  kind: object
+  locked: true
+  prompt_fragment: the sun that never finishes setting
+- name: Bone
+  kind: object
+  locked: true
+  prompt_fragment: bone, sepia and amber (#ff6b2b) on dark brown
+scenes:
+- song_key: distancing
+  title: Distancing
+  theme: PREVIEW / OPENING CREDITS
+  intertitle: "[No words. The distance says it.]"
+  motif: "Opening credits version of Meantime. Two figures at opposite ends of a desert platform, facing away. A steam train passes between them without stopping, and when the steam clears the platform is longer than it was. Hold the still; let the song do the moving."
+  motif_tags:
+  - PLATFORM
+  - TRAIN
+  - WIDENING SPACE
+  elsewhere: "Elsewhere, a procession crosses a bridge away from her; in the labyrinth, a mail cart passes between two figures."
+  transition: cut
+  motion_note: still first
+- song_key: are-we-larping
+  title: Are We LARPing?
+  theme: HOLD-UP / DRINKS, NOT MONEY
+  intertitle: "Reach for the sky. Nobody pull no alarms."
+  motif: "From the outlaw's shoulder. He demands drinks, not money, from the barmaid in a frozen saloon hold-up: hands raised, smiles held too long, a brass automaton teller with palms up. She stands frozen, bottle raised like a hostage. In the background the glasses on the bar refill themselves, very slowly."
+  motif_tags:
+  - SALOON
+  - OUTLAW
+  - BARMAID
+  elsewhere: "Elsewhere, she is the barmaid, umbrella pointed at the door; in the labyrinth, the mirror behind the bar tells it the other way round."
+  transition: cut
+  motion_note: still first
+- song_key: rumination-blues
+  title: Rumination Blues
+  theme: HYPNOSIS / THE SWINGING WATCH
+  intertitle: "I'm so tired of all the dreams."
+  motif: "Main hypnosis version. In a saloon at dusk, a faceless hypnotist in a black coat and wide-brim hat, no face at all, swings a gold pocket watch on a chain. The drifter sits in a chair, eyes following it, trying not to sleep. Behind him, translucent doubles of the same night creep in and lie down beside a woman who is not there. In the background the saloon clock runs backwards and a piano plays itself."
+  motif_tags:
+  - HYPNOTIST
+  - GOLD WATCH
+  - DOUBLES
+  elsewhere: "Elsewhere, she refuses the watch in the mirror; in the labyrinth, a mannequin swings it over a mattress in an empty mall."
+  transition: cut
+  motion_note: still first
+- song_key: mood-im-in
+  title: Mood I'm In
+  theme: MORNING AFTER / LOCKED OUT
+  intertitle: "I got nothing to lose except the mood I'm in."
+  motif: "Dawn, or something like it. The drifter sits on a motel porch with his hat over his face, boots in the dust, an apology nailed to the door behind him. The road south shimmers. A curtain moves in a window nobody is standing at."
+  motif_tags:
+  - DOOR
+  - PORCH
+  - ROAD SOUTH
+  elsewhere: "Elsewhere, she waits beside the door she locked; in the labyrinth, he sits on a bench in an empty shopping center."
+  transition: cut
+  motion_note: still first
+- song_key: suckerpunch
+  title: Suckerpunch
+  theme: FALL / HAUNTING
+  intertitle: "Tonight I'll fall, face down, in love with you."
+  motif: "The drifter lies face down in the dust of the main street at sunset, hat beside him, one hand still reaching. His own long shadow stands upright over him, patient as a ghost that has promised to stay."
+  motif_tags:
+  - DUST
+  - SHADOW
+  - SUNSET
+  elsewhere: "Elsewhere, she dips low in a second-line, and rises; in the labyrinth, he falls on cracked asphalt between fences."
+  transition: cut
+  motion_note: still first
+- song_key: contrition
+  title: Contrition
+  theme: PENANCE / THE RING
+  intertitle: "You sold your soul for a diamond ring."
+  motif: "A diamond ring rests on a train rail, throwing a hard white spark in the sepia dust. Behind it, a doorway is painted dark red and two portrait frames hang crooked - one woman, one empty. A pawn ticket flutters, unsigned."
+  motif_tags:
+  - RING
+  - DOORWAY
+  - TICKET
+  elsewhere: "Elsewhere, she holds the ring over floodwater and cannot open her hand; in the labyrinth, the ring hangs on chain-link."
+  transition: cut
+  motion_note: still first
+- song_key: the-vacuum-of-your-love
+  title: The Vacuum of Your Love
+  theme: HOLLOWING / PULL
+  intertitle: "Into the vacuum of your love."
+  motif: "A dust whirlpool turns slowly in the middle of the street, dragging hats, cards and a small desert ship toward its centre. At its heart, an empty ring stands upright in the sand, and everything bends toward the hole in it."
+  motif_tags:
+  - WHIRLPOOL
+  - RING
+  - SHIP
+  elsewhere: "Elsewhere, the whirlpool is made of floodwater; in the labyrinth, it turns in a drained mall fountain."
+  transition: cut
+  motion_note: still first
+- song_key: blind-love-atheist
+  title: Blind Love Atheist
+  theme: UNBELIEF / APPARITION
+  intertitle: "All love's an apparition."
+  motif: "Two chairs at a bare table in a sun-bleached room. One is empty, yet the window glass reflects a woman sitting in it, looking away. Outside, stray dogs cross the street in single file and do not look up."
+  motif_tags:
+  - EMPTY CHAIR
+  - REFLECTION
+  - STRAYS
+  elsewhere: "Elsewhere, she lays The Lovers face down beside a watch that ticks only when she looks away; in the labyrinth, she is in funhouse mirrors, and in the room she is not."
+  transition: cut
+  motion_note: still first
+- song_key: meantime
+  title: Meantime
+  theme: THE MEANTIME / THE WAITING BETWEEN
+  intertitle: "[No words. The meantime.]"
+  motif: "Instrumental title track, midpoint pivot and opening preview. The drifter alone mid-road under the sun that never finishes setting, brass ticket punched once in one hand, backwards pocket watch in the other, shadow stretching both ways with no destination in frame. The road itself is the meantime."
+  motif_tags:
+  - ROAD
+  - TICKET
+  - WATCH
+  elsewhere: "Elsewhere, she waits on a rain-slicked street, umbrella closed; in the labyrinth, an empty parking lot at dusk, nobody in frame."
+  transition: cut
+  motion_note: still first
+- song_key: eurydice
+  title: Eurydice
+  theme: MYTH / DISAPPEARANCE
+  intertitle: "I still love her like Eurydice."
+  motif: "The drifter climbs a canyon stair out of shadow, a woman's translucent figure three paces behind him, rosary beads trailing from her hand into the dust. Two pennies glint on a flat stone. He is mid-turn. She is already fading."
+  motif_tags:
+  - STAIR
+  - ROSARY
+  - PENNIES
+  elsewhere: "Elsewhere, she climbs a crypt stair and does not turn; in the labyrinth, she is a ghost at the edge of vision in a brutalist stairwell."
+  transition: cut
+  motion_note: still first
+- song_key: a-long-and-dead-end-road
+  title: A Long and Dead End Road
+  theme: ESCAPE / STRINGS
+  intertitle: "On a long and dead end road."
+  motif: "The drifter stands in a dusty intersection, thin marionette strings running from his wrists up to the backwards clock tower. A crowned woman's shadow fills a saloon window. Every road sign points back into town. Still first: one wide shot, strings catching amber light."
+  motif_tags:
+  - STRINGS
+  - QUEEN
+  - ROAD
+  elsewhere: "Elsewhere, she stands in a paper crown on a mansion balcony; in the labyrinth, a dead-end alley fenced on both sides."
+  transition: cut
+  motion_note: still first
+- song_key: whiskey-sour
+  title: Whiskey Sour
+  theme: MEETING / FIRST FALL
+  intertitle: "Should've known you was trouble when you ordered that whiskey sour."
+  motif: "A saloon bar in amber light: a double whiskey sour, a woman's gloved hand setting down no money at all, a snake coiled in the brass foot-rail and a bitten apple on the counter. Freeze on the wink. End abruptly."
+  motif_tags:
+  - BAR
+  - SNAKE
+  - APPLE
+  elsewhere: "Elsewhere, she sets down an empty glass, the stool beside her still warm; in the labyrinth, the same bar is boarded up in an amusement park."
+  transition: cut
+  motion_note: still first
+- song_key: next-moves-on-you
+  title: Next Move's On You
+  theme: ULTIMATUM / STALEMATE
+  intertitle: "Next move's on you."
+  motif: "A checkers board on a saloon table, one side swept into ash, a lit fuse curling toward the remaining pieces. Across the table a figure sits frozen, hand hovering. The drifter's chair is empty and still rocking."
+  motif_tags:
+  - BOARD
+  - FUSE
+  - EMPTY CHAIR
+  elsewhere: "Elsewhere, a chessboard in a shuttered speakeasy, his side empty; in the labyrinth, a board game on a picnic table behind chain-link."
+  transition: cut
+  motion_note: still first
+- song_key: diminishing-returns
+  title: Diminishing Returns
+  theme: DEPENDENCY / THE MINE
+  intertitle: "My addictions ain't cheap, but your thrills come so easy."
+  motif: "A collapsing star hangs low over a mine headframe, folding inward. Below, the drifter holds a rough diamond up to it; each facet shows the same woman, smaller every time. A row of bottles on the sill is full, half, empty, gone."
+  motif_tags:
+  - STAR
+  - DIAMOND
+  - BOTTLES
+  elsewhere: "Elsewhere, she sets a diamond on the sill where the rain can reach it; in the labyrinth, a vending machine hums in an empty mall."
+  transition: cut
+  motion_note: still first
+- song_key: absolution
+  title: Absolution
+  theme: DEVOTION / BAPTISM
+  intertitle: "I went searching through the desert when I was thirsty for you."
+  motif: "A narrow irrigation channel cuts through cracked desert like a river that should not be there. The drifter kneels in it, head bowed under unseen hands, while an empty house watches from the bank and a woman's silhouette ascends into the melting sun."
+  motif_tags:
+  - RIVER
+  - EMPTY HOUSE
+  - ASCENSION
+  elsewhere: "Elsewhere, she descends with dark wine past a jury of empty chairs; in the labyrinth, he kneels in rainwater in a drained fountain."
+  transition: cut
+  motion_note: still first
+- song_key: the-gondolier
+  title: The Gondolier
+  theme: VERDICT / CONTRACT
+  intertitle: "You did this to yourself."
+  motif: "A ferryman poles a flat boat across a dry riverbed, coins and punched tickets heaped in the hull. He holds out a contract whose fine print is a map of the town. The drifter's signature is already on it, in his own hand."
+  motif_tags:
+  - FERRYMAN
+  - CONTRACT
+  - TICKET
+  elsewhere: "Elsewhere, she reads the contract standing in the water and does not board; in the labyrinth, the boat crosses a drained fountain in an empty mall."
+  transition: cut
+  motion_note: still first
+- song_key: vultures
+  title: Vultures
+  theme: CIRCLING / LOCKED HEAVEN
+  intertitle: "Heaven don't want me, darling. They've locked me outside."
+  motif: "Vultures circle a dry well under a white, exhausted sky. A gate stands in the desert with no fence attached, chained shut, a keyhole full of sand. The drifter looks up; the birds look down; nobody is in a hurry."
+  motif_tags:
+  - VULTURES
+  - WELL
+  - GATE
+  elsewhere: "Elsewhere, vultures settle on whitewashed crypts in a flooded graveyard; in the labyrinth, they perch on a brutalist roof."
+  transition: cut
+  motion_note: still first
+- song_key: outlandish
+  title: Outlandish
+  theme: APOCALYPSE / COMEDY
+  intertitle: "I was stranded somewhere between Hell and Highwater."
+  motif: "Inside a fortune-teller's tent, a crystal ball shows a beehive-shaped dive bar full of sad, trapped drinkers, one window already glowing. Outside the tent flap, a gambler's wheel spins on its own and a butcher sharpens a knife, weeping politely."
+  motif_tags:
+  - CRYSTAL BALL
+  - DIVE BAR
+  - WHEEL
+  elsewhere: "Elsewhere, the same bar fills with water instead of flame; in the labyrinth, a crystal ball in a shuttered arcade shows the same bar, then flame."
+  transition: cut
+  motion_note: still first

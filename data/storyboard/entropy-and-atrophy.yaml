@@ -1,0 +1,254 @@
+---
+board:
+  realm: entropy_and_atrophy
+  name: Entropy and Atrophy
+  lane_name: Entropy & Atrophy (WENA)
+  aspect: '9:16'
+  lyric_influence: 'themes'
+  key_art_path: assets/LAB/entropy_and_atrophy.png
+anchors:
+- name: The Searcher
+  kind: figure
+  locked: true
+  prompt_fragment: the searcher in the labyrinth
+- name: The Eye In The Background
+  kind: object
+  locked: true
+  prompt_fragment: the eye in the background, like the sun, never the focal point
+- name: Chain-link Fencing
+  kind: object
+  locked: true
+  prompt_fragment: chain-link fencing everywhere, absurdly, with nothing to protect
+- name: Boarded-up Houses
+  kind: object
+  locked: true
+  prompt_fragment: boarded-up houses
+- name: Shuttered Amusement Park
+  kind: object
+  locked: true
+  prompt_fragment: a shuttered amusement park
+- name: Empty Shopping Center
+  kind: object
+  locked: true
+  prompt_fragment: an empty shopping center
+- name: Green-grey And Acid Lime
+  kind: object
+  locked: true
+  prompt_fragment: green-grey and acid lime (#d4e157) on concrete
+scenes:
+- song_key: distancing
+  title: Distancing
+  theme: PREVIEW / OPENING CREDITS
+  intertitle: "[No words. The labyrinth says it.]"
+  motif: "Opening credits. Two figures at opposite ends of an empty shopping center corridor, facing away. A mail cart passes between them without stopping, and when it clears, the corridor is longer than it was. Above them, in a broken skylight, the Eye sits like a pale sun. Hold the still; let the song do the moving."
+  motif_tags:
+  - CORRIDOR
+  - MAIL CART
+  - WIDENING SPACE
+  elsewhere: "Elsewhere, a train passes between two figures in dust; a procession crosses a bridge in rain."
+  transition: cut
+  motion_note: still first
+- song_key: the-gondolier
+  title: The Gondolier
+  theme: VERDICT FIRST / CONTRACT
+  intertitle: "I've been waiting on you, my friend. A long time..."
+  motif: "A ferryman poles a flat boat across a drained fountain in an empty shopping center, contract on a boarded-up ticket booth. The deal is already signed. The Eye is pale and high over the food court skylight, like a sun nobody notices."
+  motif_tags:
+  - FERRYMAN
+  - CONTRACT
+  - FOUNTAIN
+  elsewhere: "Elsewhere, the same boat crosses a dry riverbed in dust; the same boat is read, and not boarded, in rain."
+  transition: cut
+  motion_note: still first
+- song_key: are-we-larping
+  title: Are We LARPing?
+  theme: HOLD-UP / DRINKS, NOT MONEY
+  intertitle: "Think of your families. You'd do the same if you were me."
+  motif: "From the mirror behind the bar. In a shuttered amusement park bar, a camera-headed outlaw demands drinks, not money, from a barmaid who isn't there - a vending machine in a maid's apron, dispensing glasses no one picks up. In the mirror, the barmaid is there, pouring, and the outlaw is a mannequin. In the room, it is the other way round. In the background, carousel horses drink from glasses on the bar, very politely."
+  motif_tags:
+  - MIRROR
+  - OUTLAW
+  - BARMAID
+  elsewhere: "Elsewhere, from the outlaw's shoulder in dust; from the barmaid in rain, umbrella pointed at the door."
+  transition: cut
+  motion_note: still first
+- song_key: rumination-blues
+  title: Rumination Blues
+  theme: HYPNOSIS / THE MANNEQUIN
+  intertitle: "Hypnotized by your lies, losing control of my mind."
+  motif: "Hypnosis, the routine version. A faceless mannequin in a shuttered arcade swings a gold watch over a mattress on the floor of an empty shopping center. The doubles here are other mannequins, all lying down at once. The Eye is in a broken skylight above, like a sun that doesn't care. Nobody here is awake enough to resist - that is the horror of it, it is just routine."
+  motif_tags:
+  - HYPNOTIST
+  - GOLD WATCH
+  - MANNEQUINS
+  elsewhere: "Elsewhere, in dust a faceless hypnotist puts him under; in rain, she refuses the watch in the mirror."
+  transition: cut
+  motion_note: still first
+- song_key: mood-im-in
+  title: Mood I'm In
+  theme: MORNING AFTER / THE MALL
+  intertitle: "I still get lost inside her sin."
+  motif: "Morning after on a bench in an empty shopping center, apology nailed to a shuttered storefront, escalator going down and down. A curtain moves in a shop window nobody is standing at. The Eye is a pale circle on a faded billboard outside."
+  motif_tags:
+  - BENCH
+  - SHUTTER
+  - ESCALATOR
+  elsewhere: "Elsewhere, he sits on a porch, locked out in dust; she waits beside the door she locked in rain."
+  transition: cut
+  motion_note: still first
+- song_key: suckerpunch
+  title: Suckerpunch
+  theme: FALL / HAUNTING
+  intertitle: "Because I will haunt you, babe — and you know it's true."
+  motif: "The searcher falls face down on cracked asphalt in a back alley between fences, one hand still reaching. A long shadow stands upright over them, patient as a ghost that has promised to stay."
+  motif_tags:
+  - ALLEY
+  - SHADOW
+  - FENCES
+  elsewhere: "Elsewhere, he falls face down in dust; she dips low in a second-line, and rises, in rain."
+  transition: cut
+  motion_note: still first
+- song_key: contrition
+  title: Contrition
+  theme: PENANCE / THE RING
+  intertitle: "Paint your doorway with the blood of atonement. Maybe this whole thing will pass over soon."
+  motif: "A ring hangs on chain-link fencing, a doorway painted dark red on a boarded-up house, portraits crooked - one woman, one empty. The cross carried is a fence post. The Eye is small in the corner of a cracked window, like a light fixture."
+  motif_tags:
+  - RING
+  - DOORWAY
+  - FENCE
+  elsewhere: "Elsewhere, the same ring waits on a rail in dust; the same ring is held over floodwater in rain."
+  transition: cut
+  motion_note: still first
+- song_key: the-vacuum-of-your-love
+  title: The Vacuum of Your Love
+  theme: HOLLOWING / PULL
+  intertitle: "1 in the chamber, 5 in the clip. How many times must I shoot myself?"
+  motif: "A whirlpool turns in a drained mall fountain, dragging hats, cards and a small paper ship toward the drain. At its heart an empty ring stands upright in the concrete, and everything bends toward the hole in it."
+  motif_tags:
+  - WHIRLPOOL
+  - RING
+  - FOUNTAIN
+  elsewhere: "Elsewhere, the whirlpool is made of dust; the whirlpool is made of floodwater in rain."
+  transition: cut
+  motion_note: still first
+- song_key: blind-love-atheist
+  title: Blind Love Atheist
+  theme: UNBELIEF / APPARITION
+  intertitle: "She says: all roads lead to perdition, and the streets are filled with strays."
+  motif: "Funhouse mirrors in a shuttered arcade. In one mirror she is there, in the room she is not. The mirrors are all facing each other, none facing out. Strays cross the empty mall in single file and do not look up."
+  motif_tags:
+  - MIRRORS
+  - ARCADE
+  - STRAYS
+  elsewhere: "Elsewhere, he keeps her in a reflection in dust; she keeps him in a mirror in rain."
+  transition: cut
+  motion_note: still first
+- song_key: meantime
+  title: Meantime
+  theme: THE MEANTIME / THE EMPTY LOT
+  intertitle: "[No words. The meantime.]"
+  motif: "Instrumental title track, midpoint. An empty parking lot at dusk, brutalist tower at one end, amusement park skeleton at the other. The Eye is low on the horizon, like a sun that won't set. Nobody in frame. The labyrinth, waiting."
+  motif_tags:
+  - PARKING LOT
+  - TOWER
+  - EYE
+  elsewhere: "Elsewhere, he stands alone mid-road in dust; she waits on a rain-slicked street in rain."
+  transition: cut
+  motion_note: still first
+- song_key: a-long-and-dead-end-road
+  title: A Long and Dead End Road
+  theme: ESCAPE / FENCED IN
+  intertitle: "Step on the gas. Watch for the sign. And don't forget to stay between the lines."
+  motif: "A dead-end alley, fencing on both sides, road signs pointing back the way they came. A crowned figure on a billboard watches, unmoving. Every road out is fenced, and the fence is the road."
+  motif_tags:
+  - ALLEY
+  - FENCES
+  - BILLBOARD
+  elsewhere: "Elsewhere, in dust a man cuts his strings; in rain, she stands in a paper crown on a mansion balcony."
+  transition: cut
+  motion_note: still first
+- song_key: whiskey-sour
+  title: Whiskey Sour
+  theme: MEETING / FIRST FALL
+  intertitle: "Ain't no hedging your bets when you're riding a gambler's high."
+  motif: "A boarded-up bar in a shuttered amusement park, double whiskey sour on the counter, snake in the cables, bitten apple going brown. Freeze on the wink. End abruptly. The Eye is a pale disc in the bar mirror, like a clock."
+  motif_tags:
+  - BAR
+  - SNAKE
+  - APPLE
+  elsewhere: "Elsewhere, he freezes on the same wink in dust; she sets down the same empty glass in rain."
+  transition: cut
+  motion_note: still first
+- song_key: next-moves-on-you
+  title: Next Move's On You
+  theme: ULTIMATUM / STALEMATE
+  intertitle: "Hell is just another little scare tactic."
+  motif: "A board game on an abandoned picnic table behind chain-link, pieces swept into ash, a lit fuse curling toward the remaining pieces. No way out, around, or through - the fence is the board."
+  motif_tags:
+  - BOARD
+  - FUSE
+  - FENCE
+  elsewhere: "Elsewhere, a fuse curls toward the pieces in dust; a candle burns down toward the board in rain."
+  transition: cut
+  motion_note: still first
+- song_key: diminishing-returns
+  title: Diminishing Returns
+  theme: DEPENDENCY / THE MACHINE
+  intertitle: "I don't even need to believe in God. I swear your prayers are just a burden."
+  motif: "A vending machine hums in an empty shopping center, lit acid lime, taking timecards, giving back nothing. Each drawer in the filing cabinet behind it holds a smaller version of the same mall, the same waiting."
+  motif_tags:
+  - VENDING MACHINE
+  - MALL
+  - WAITING
+  elsewhere: "Elsewhere, a star folds in over a mine in dust; a diamond sits on a sill in the rain."
+  transition: cut
+  motion_note: still first
+- song_key: eurydice
+  title: Eurydice
+  theme: MYTH / DISAPPEARANCE
+  intertitle: "She keeps a statue of Saint Anthony under her bed. Holds me hostage in her arms, aims a gun at my head."
+  motif: "A stair in a brutalist stairwell, rosary of paper clips trailing, pennies on the steps. Turn to check if she is still following - she is already a ghost at the edge of vision. The Eye is reflected in a cracked stairwell window, not looking directly at anyone."
+  motif_tags:
+  - STAIR
+  - ROSARY
+  - PENNIES
+  elsewhere: "Elsewhere, he climbs a stair and turns in dust; she climbs a crypt stair and does not turn in rain."
+  transition: cut
+  motion_note: still first
+- song_key: absolution
+  title: Absolution
+  theme: DEVOTION / BAPTISM
+  intertitle: "Baptised in her river. She put her hands on my head, held me under forever."
+  motif: "Kneeling in rainwater pooled in a drained fountain, head bowed, while a silhouette ascends a brutalist tower into a pale sky. An empty storefront watches from the edge of the lot."
+  motif_tags:
+  - FOUNTAIN
+  - TOWER
+  - ASCENSION
+  elsewhere: "Elsewhere, a man kneels in a river that should not exist in dust; a woman descends with wine in rain."
+  transition: cut
+  motion_note: still first
+- song_key: vultures
+  title: Vultures
+  theme: CIRCLING / LOCKED HEAVEN
+  intertitle: "Those that need you slowly eat you alive. And those that don't still bleed you dry."
+  motif: "Vultures perch on a brutalist roof under a white, exhausted sky. A gate stands with no fence attached, chained shut, a keyhole full of dust. The searcher looks up; the birds look down; nobody is in a hurry."
+  motif_tags:
+  - VULTURES
+  - ROOF
+  - GATE
+  elsewhere: "Elsewhere, the same gate stands in desert in dust; the same gate stands in a flooded graveyard in rain."
+  transition: cut
+  motion_note: still first
+- song_key: outlandish
+  title: Outlandish
+  theme: APOCALYPSE / COMEDY
+  intertitle: "This is outlandish."
+  motif: "A crystal ball in a shuttered arcade shows a beehive-shaped dive bar full of sad, trapped drinkers, one window already glowing. Outside, a gambler's wheel spins on its own in an empty lot. The Eye is in the smoke, barely there."
+  motif_tags:
+  - CRYSTAL BALL
+  - DIVE BAR
+  - WHEEL
+  elsewhere: "Elsewhere, the same bar is already burning in dust; the same bar is filling with water in rain."
+  transition: cut
+  motion_note: still first

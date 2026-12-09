@@ -1,0 +1,254 @@
+---
+board:
+  realm: blind_love_atheist
+  name: Blind Love Atheist
+  lane_name: Blind Love Atheist (BLA)
+  aspect: '9:16'
+  lyric_influence: 'themes'
+  key_art_path: assets/LAB/blind_love_atheist.png
+anchors:
+- name: Woman In Indigo And Veil
+  kind: figure
+  locked: true
+  prompt_fragment: the woman in indigo and veil
+- name: Closed Second-line Umbrella
+  kind: object
+  locked: true
+  prompt_fragment: the closed second-line umbrella
+- name: Gold Pocket Watch That Ticks When Unobserved
+  kind: object
+  locked: true
+  prompt_fragment: the gold pocket watch that ticks when unobserved
+- name: Rain That Never Finishes Falling
+  kind: object
+  locked: true
+  prompt_fragment: rain that never finishes falling
+- name: Indigo And Purple With Pocket-watch Gold
+  kind: object
+  locked: true
+  prompt_fragment: indigo and purple with pocket-watch gold (#ffd15c)
+- name: The Lovers Tarot
+  kind: object
+  locked: true
+  prompt_fragment: The Lovers tarot card, laid face down
+- name: Voodoo Queen's Crystal Ball
+  kind: object
+  locked: true
+  prompt_fragment: the voodoo queen's crystal ball
+scenes:
+- song_key: distancing
+  title: Distancing
+  theme: PREVIEW / OPENING CREDITS
+  intertitle: "[No words. The procession passes.]"
+  motif: "Opening credits. She stands on one bank of a black canal as a funeral procession crosses the bridge away from her, umbrellas up, brass muted by mist. When it clears, the bridge is longer and the far bank is another city."
+  motif_tags:
+  - CANAL
+  - PROCESSION
+  - WIDENING SPACE
+  elsewhere: "Elsewhere, a train passes between two figures in dust; in the labyrinth, a mail cart passes between two figures."
+  transition: cut
+  motion_note: still first
+- song_key: whiskey-sour
+  title: Whiskey Sour
+  theme: MEETING / FIRST FALL
+  intertitle: "You was the only good thing that has ever walked into mine."
+  motif: "A speakeasy bar in indigo and gold: she sets down an empty glass, no money, a bitten apple beside a snake coiled in the brass foot-rail. The stool next to her is empty, still warm, still turning. End abruptly."
+  motif_tags:
+  - BAR
+  - SNAKE
+  - APPLE
+  elsewhere: "Elsewhere, he freezes on the same wink in dust; in the labyrinth, the same bar is boarded up in an amusement park."
+  transition: cut
+  motion_note: still first
+- song_key: diminishing-returns
+  title: Diminishing Returns
+  theme: CHARLEEN, FROM INSIDE
+  intertitle: "Let me believe your mind is changing."
+  motif: "She locks the mansion door, then sets a rough diamond on the sill where the rain can reach it. Each facet holds a smaller version of the same room, the same empty side of the bed, the same waiting."
+  motif_tags:
+  - DIAMOND
+  - LOCKED DOOR
+  - RAIN
+  elsewhere: "Elsewhere, a star folds in over a mine in dust; in the labyrinth, a vending machine hums in an empty mall."
+  transition: cut
+  motion_note: still first
+- song_key: the-vacuum-of-your-love
+  title: The Vacuum of Your Love
+  theme: HOLLOWING / PULL
+  intertitle: "You're the ocean, I'm just a sailor."
+  motif: "A whirlpool turns in a flooded intersection, dragging tarot cards, a small toy ship and her veil toward a storm drain. At its centre the empty ring stands upright in black water, and everything bends toward the hole in it."
+  motif_tags:
+  - WHIRLPOOL
+  - RING
+  - SHIP
+  elsewhere: "Elsewhere, the whirlpool is made of dust; in the labyrinth, it turns in a drained mall fountain."
+  transition: cut
+  motion_note: still first
+- song_key: eurydice
+  title: Eurydice
+  theme: THE ONE WHO STOPPED FOLLOWING
+  intertitle: "But she disappeared on me."
+  motif: "She climbs the steps of a whitewashed crypt into indigo dawn, a rosary trailing from her hand, two pennies left behind on the stone. At the top she does not look back. That is the wound, and the freedom. A statue of Saint Anthony waits in the crypt, consulted like a divination that will not answer."
+  motif_tags:
+  - CRYPT
+  - ROSARY
+  - PENNIES
+  elsewhere: "Elsewhere, he turns to check she is still his in dust; in the labyrinth, she is a ghost in a brutalist stairwell."
+  transition: cut
+  motion_note: still first
+- song_key: blind-love-atheist
+  title: Blind Love Atheist
+  theme: APPARITION / UNBELIEF
+  intertitle: "To be holding on just to maintain grip."
+  motif: "In a shuttered bedroom she lays The Lovers face down beside a pocket watch that ticks only when she looks away. In the mirror, a man sits on the bed behind her. In the room, the bed is empty and neatly made. Divination that points only to an empty chair."
+  motif_tags:
+  - TAROT
+  - MIRROR
+  - POCKET WATCH
+  elsewhere: "Elsewhere, he keeps her in a reflection too in dust; in the labyrinth, she is in funhouse mirrors, and in the room she is not."
+  transition: cut
+  motion_note: still first
+- song_key: meantime
+  title: Meantime
+  theme: THE MEANTIME / THE WAITING BETWEEN
+  intertitle: "[No words. The meantime.]"
+  motif: "Instrumental title track, midpoint. Rain-slicked street, umbrella closed at her side, no procession, no one coming. Just the rain that never finishes falling, and the waiting between."
+  motif_tags:
+  - STREET
+  - UMBRELLA
+  - RAIN
+  elsewhere: "Elsewhere, he stands alone mid-road in dust; in the labyrinth, an empty parking lot at dusk, nobody in frame."
+  transition: cut
+  motion_note: still first
+- song_key: are-we-larping
+  title: Are We LARPing?
+  theme: HOLD-UP / DRINKS, NOT MONEY
+  intertitle: "Everybody stay calm. Don't get fucking stupid now."
+  motif: "From the barmaid, who is her. A masked outlaw demands drinks, not money, in a speakeasy hold-up frozen mid-gesture: brass instruments lifted like weapons, her umbrella pointed at the door. She holds a bottle out with both hands. Outside, the rain has stopped mid-fall, every drop held in the air. In the background the masks on the wall all face the same way, toward him."
+  motif_tags:
+  - SPEAKEASY
+  - OUTLAW
+  - BARMAID
+  elsewhere: "Elsewhere, from the outlaw's shoulder in dust; in the labyrinth, the mirror behind the bar tells it the other way round."
+  transition: cut
+  motion_note: still first
+- song_key: rumination-blues
+  title: Rumination Blues
+  theme: HYPNOSIS / SHE RESISTS IT
+  intertitle: "I'll do my resting when I'm dead."
+  motif: "Hypnosis, her version. She sits awake on the edge of a four-poster bed, and in the mirror a gold watch swings on its own - no hand, no hypnotist in frame, just the watch. Her pocket watch ticks only when she looks away, the same trick from the other side. Translucent doubles file in through the shutters and lie down on the empty side. She does not follow the watch."
+  motif_tags:
+  - HYPNOTIST
+  - GOLD WATCH
+  - DOUBLES
+  elsewhere: "Elsewhere, in dust he is put under by a faceless hypnotist; in the labyrinth, a mannequin swings it over a mattress in an empty mall."
+  transition: cut
+  motion_note: still first
+- song_key: mood-im-in
+  title: Mood I'm In
+  theme: MORNING AFTER / THE LOCKED DOOR
+  intertitle: "Lost you in between, the meantime and the never."
+  motif: "Grey morning in the mansion: she sits fully dressed beside the door she locked, an apology nailed to its other side, unread. Below the balcony the street runs south toward the bayou, shining like a road."
+  motif_tags:
+  - DOOR
+  - APOLOGY
+  - ROAD SOUTH
+  elsewhere: "Elsewhere, he sits on a porch, locked out in dust; in the labyrinth, he sits on a bench in an empty shopping center."
+  transition: cut
+  motion_note: still first
+- song_key: contrition
+  title: Contrition
+  theme: ORIGIN / THE RING
+  intertitle: "Devil told you to keep the change."
+  motif: "A mansion doorway painted dark red, two portraits above it - her mother turned to the wall, her father an empty frame. She holds the diamond ring over floodwater and cannot make her hand open."
+  motif_tags:
+  - RING
+  - DOORWAY
+  - PORTRAITS
+  elsewhere: "Elsewhere, the same ring waits on a rail in dust; in the labyrinth, the ring hangs on chain-link."
+  transition: cut
+  motion_note: still first
+- song_key: a-long-and-dead-end-road
+  title: A Long and Dead End Road
+  theme: THE QUEEN / THE FLOODED STREET
+  intertitle: "Into the black. Out of the blue. It's the blind leading the blind when I'm with you."
+  motif: "She stands on a dilapidated mansion balcony in a paper crown, second-line ribbons running from her wrists down into a flooded street. Every sign points toward the cemetery. The procession below moves, but never arrives."
+  motif_tags:
+  - CROWN
+  - RIBBONS
+  - FLOODED STREET
+  elsewhere: "Elsewhere, in dust a man cuts his strings; in the labyrinth, a dead-end alley fenced on both sides."
+  transition: cut
+  motion_note: still first
+- song_key: next-moves-on-you
+  title: Next Move's On You
+  theme: ULTIMATUM / STALEMATE
+  intertitle: "And there's no way out, no way around, no way through."
+  motif: "A chessboard in a shuttered speakeasy, her pieces arranged, his side empty, a candle burning down toward the board. She sits with her hand raised over a move she refuses to make for both of them."
+  motif_tags:
+  - BOARD
+  - CANDLE
+  - EMPTY CHAIR
+  elsewhere: "Elsewhere, a fuse curls toward the pieces in dust; in the labyrinth, a board game on a picnic table behind chain-link."
+  transition: cut
+  motion_note: still first
+- song_key: suckerpunch
+  title: Suckerpunch
+  theme: FALL / HAUNTING
+  intertitle: "Think I should have known by now, how you'd turn me loose."
+  motif: "Mid-second-line, she dips low over wet cobblestones, umbrella trailing, veil in the rain - a fall performed as a dance step. Her reflection in the street stays down a beat longer than she does."
+  motif_tags:
+  - SECOND-LINE
+  - REFLECTION
+  - WET STREET
+  elsewhere: "Elsewhere, he falls face down in dust; in the labyrinth, he falls on cracked asphalt between fences."
+  transition: cut
+  motion_note: still first
+- song_key: absolution
+  title: Absolution
+  theme: JUDGE AND JURY / SUNDAY
+  intertitle: "She left me here all alone."
+  motif: "She descends the mansion stairs into a flooded courtyard carrying a cup of dark wine, past a garden growing through the floorboards. A row of empty chairs faces her like a jury that has already adjourned."
+  motif_tags:
+  - WINE
+  - JURY CHAIRS
+  - GARDEN
+  elsewhere: "Elsewhere, a man kneels in a river that should not exist in dust; in the labyrinth, he kneels in rainwater in a drained fountain."
+  transition: cut
+  motion_note: still first
+- song_key: the-gondolier
+  title: The Gondolier
+  theme: VERDICT / CONTRACT
+  intertitle: "Check the fine print — I believe we're officially soulmates now."
+  motif: "A Charon-like gondolier poles a flat boat down a flooded avenue, soggy tickets heaped in the hull. He offers her a contract; she reads it standing in the water, umbrella closed, and does not board. Yet."
+  motif_tags:
+  - GONDOLIER
+  - CONTRACT
+  - TICKETS
+  elsewhere: "Elsewhere, the same boat crosses a dry riverbed in dust; in the labyrinth, the boat crosses a drained fountain in an empty mall."
+  transition: cut
+  motion_note: still first
+- song_key: vultures
+  title: Vultures
+  theme: CIRCLING / LOCKED HEAVEN
+  intertitle: "Heaven's no graveyard, darling. It's a state of mind."
+  motif: "Vultures settle on whitewashed crypts in a flooded graveyard, patient as mourners. The cemetery gate stands chained, its keyhole full of rainwater. She looks up; the birds look down; the procession is late again."
+  motif_tags:
+  - VULTURES
+  - CRYPTS
+  - GATE
+  elsewhere: "Elsewhere, the same gate stands in desert in dust; in the labyrinth, vultures perch on a brutalist roof."
+  transition: cut
+  motion_note: still first
+- song_key: outlandish
+  title: Outlandish
+  theme: PROPHECY / COMEDY
+  intertitle: "I'm sending love and ruin."
+  motif: "The voodoo queen's crystal ball shows a beehive-shaped dive bar filling with water instead of flame, sad drinkers raising their glasses as it rises. Outside, a gambler's wheel turns slowly in the rain, unassisted."
+  motif_tags:
+  - CRYSTAL BALL
+  - DIVE BAR
+  - WHEEL
+  elsewhere: "Elsewhere, the same bar is already burning in dust; in the labyrinth, a crystal ball in a shuttered arcade shows the same bar, then flame."
+  transition: cut
+  motion_note: still first
