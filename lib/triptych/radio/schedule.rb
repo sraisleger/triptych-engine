@@ -108,7 +108,7 @@ module Triptych
       end
 
       def item_slot(item, idx, song_key)
-        snapshot = item.snapshot
+        snapshot = item.effective_snapshot
         {
           kind: "item",
           id: item.id,
@@ -116,10 +116,14 @@ module Triptych
           stream_url: item.stream_url,
           duration_sec: snapshot["duration_sec"] || snapshot["duration"],
           bpm: snapshot["bpm"],
+          time_signature: snapshot["time_signature"],
           key: snapshot["key"],
           genres: snapshot["genres"],
           energy: snapshot["energy"],
           moods: snapshot["moods"],
+          vocal_gender: snapshot["vocal_gender"],
+          vocal_register: snapshot["vocal_register"],
+          vocal_character: snapshot["vocal_character"],
           score: snapshot["almanac_score"] || snapshot["divination_score"],
           reason: snapshot["almanac_reason"] || snapshot["divination_reason"],
           seq: idx,

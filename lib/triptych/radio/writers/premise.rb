@@ -80,7 +80,7 @@ module Triptych
             lore = quiet_lore(item)
             return quiet_premise(lane, item, phase, lore) if Triptych::Radio::SongLore.present?(lore)
 
-            snap = item.snapshot.to_h
+            snap = item.effective_snapshot.to_h
             title = snap["title"].presence || item.name.presence || "the song"
             moods = Array(snap["moods"]).presence
             genres = Array(snap["genres"]).presence
@@ -104,7 +104,7 @@ module Triptych
           end
 
           def quiet_premise(lane, item, phase, lore)
-            snap = item.snapshot.to_h
+            snap = item.effective_snapshot.to_h
             title = snap["title"].presence || item.name.presence || "the song"
             handwritten = Triptych::Radio::SongLore.prompt_lines(lore).join(" ")
             text = [

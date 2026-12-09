@@ -280,15 +280,15 @@ module Triptych
       end
 
       def render_cue_tracks(card)
-        tracks = lane_items.select { |item| item.snapshot["tarot_phase"] == card.phase && item.snapshot["tarot_card"] == card.card_name }
+        tracks = lane_items.select { |item| item.effective_snapshot["tarot_phase"] == card.phase && item.effective_snapshot["tarot_card"] == card.card_name }
         div(class: "cue-tracks") do
           span(class: "micro") { "governs #{tracks.size} #{tracks.size == 1 ? 'track' : 'tracks'}" }
           if tracks.any?
             ol do
               tracks.each do |item|
                 li do
-                  span { item.snapshot["title"].presence || item.name }
-                  tag = item.snapshot["overlay"]
+                  span { item.effective_snapshot["title"].presence || item.name }
+                  tag = item.effective_snapshot["overlay"]
                   small(class: class_names("tag", lock: tag.to_s.include?("lock"))) { tag } if tag.present?
                 end
               end
@@ -332,7 +332,7 @@ module Triptych
           ol(class: "ro-list") do
             current = nil
             lane_items.each_with_index do |item, idx|
-              snap = item.snapshot
+              snap = item.effective_snapshot
               cue_key = [snap["tarot_phase"], snap["tarot_card"]]
               if snap["tarot_card"].present? && cue_key != current
                 current = cue_key
@@ -359,7 +359,7 @@ module Triptych
           div(class: "deal-head") do
             h2(id: "deal-heading", class: "cue-label") { "The deal" }
             last = lane_items.last
-            span(class: "data") { "next move from #{last&.snapshot&.dig('title') || 'the last track'}" }
+            span(class: "data") { "next move from #{last&.effective_snapshot&.dig('title') || 'the last track'}" }
           end
           div(class: "houselights") do
             @deal.each do |candidate|

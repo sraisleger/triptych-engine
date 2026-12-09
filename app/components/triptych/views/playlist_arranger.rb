@@ -6,7 +6,7 @@ module Triptych
     # move, within-lane to reorder. Night Cyclorama tokens at view level;
     # interaction lives in playlist_arranger_controller.js (Stimulus).
     class PlaylistArranger < Triptych::ApplicationComponent
-      def initialize(lanes:, pool:, facets:, filters:, token:, notice: nil, vocabulary: [], assignments: {})
+      def initialize(lanes:, pool:, facets:, filters:, token:, notice: nil, vocabulary: [], assignments: {}, feed_status: {})
         @lanes = lanes
         @pool = pool
         @facets = facets
@@ -15,6 +15,7 @@ module Triptych
         @notice = notice
         @vocabulary = vocabulary
         @assignments = assignments
+        @feed_status = feed_status || {}
       end
 
       def view_template
@@ -128,7 +129,17 @@ module Triptych
           if @pool.empty?
             div(class: "pool-empty") do
               plain "No profiled tracks match these filters. "
-              a(href: "/audio_profiles") { "Profile more of the catalog →" }
+              a(href: "/audio_profiles") { "Open AudioProfiler scan status →" }
+              p(class: "feed-hint") do
+                if @feed_status[:autoscan_enabled]
+                  plain "Feed autoscan is on here in low-memory mode: opening this page requests one scan at most every 2 minutes. New drops appear after intake plus free acoustic analysis."
+                else
+                  plain "Feed autoscan is off here, or Solid Queue recurring scans are already handling intake. New drops appear after intake plus free acoustic analysis; use AudioProfiler for scan status or a manual scan."
+                end
+              end
+              if @feed_status[:last_scan_finished_at]
+                p(class: "feed-hint dim") { "Last feed scan: #{@feed_status[:last_scan_finished_at].utc.strftime('%Y-%m-%d %H:%M UTC')}" }
+              end
             end
           end
           div(class: "pool-list") do
@@ -229,14 +240,10 @@ module Triptych
       end
 
       def render_lane_card(item)
-        snap = item.snapshot
-        # Live profiler truth wins; the frozen snapshot is fallback only.
-        live = item.live_profile
-        sem = live ? live.semantic_data.to_h : {}
-        ac = live ? live.acoustic_data.to_h : {}
-        genres = sem["primary_genres"].presence || snap["genres"]
-        moods = sem["moods"].presence || snap["moods"]
-        gender = sem.dig("vocal_profile", "gender").presence || snap["vocal_gender"]
+        snap = item.effective_snapshot
+        genres = snap["genres"]
+        moods = snap["moods"]
+        gender = snap["vocal_gender"]
         tag_style = Triptych::TagColors.card_style(
           genres: genres, moods: moods, vocabulary: @vocabulary
         )
@@ -257,7 +264,7 @@ module Triptych
             div(class: "card-id") do
               div(class: "card-title") { snap["title"].to_s }
               div(class: "card-sub") do
-                "#{(ac.dig('rhythm', 'bpm') || ac['bpm'] || snap['bpm']).to_f.round} bpm · #{(ac['key'] || snap['key']).to_s.sub(' minor', 'm').sub(' major', '')} · #{fmt_duration(snap['duration_sec'].to_f)}"
+                "#{snap['bpm'].to_f.round} bpm · #{snap['key'].to_s.sub(' minor', 'm').sub(' major', '')} · #{fmt_duration(snap['duration_sec'].to_f)}"
               end
             end
             button(class: "remove-btn", type: "button", title: "remove",
@@ -382,6 +389,8 @@ module Triptych
           .pool-list::-webkit-scrollbar { width: 0; height: 0; display: none; }
           .pool-empty { padding: 24px 14px; color: var(--cyc-white-dim); }
           .pool-empty a { color: var(--amber); }
+          .feed-hint { margin-top: 12px; font-size: 0.625rem; line-height: 1.5; color: var(--cyc-white-dim); }
+          .feed-hint.dim { opacity: 0.7; }
 
           /* cards */
           .card { border: 1px solid rgba(232,244,255,0.16); background: rgba(16,26,60,0.35); padding: 8px 10px; cursor: grab; transition: border-color 200ms, background 200ms, opacity 200ms; }

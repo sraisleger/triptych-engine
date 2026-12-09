@@ -17,11 +17,16 @@ module Triptych
         next unless prof
         sem = prof.semantic_data.to_h
         ac = prof.acoustic_data.to_h
+        vocal = sem["vocal_profile"].is_a?(Hash) ? sem["vocal_profile"] : {}
+        bpm = ac.key?("bpm") ? ac["bpm"] : ac.dig("rhythm", "bpm")
         item.write_data("snapshot", item.snapshot.merge(
           "genres" => sem["primary_genres"],
           "moods" => sem["moods"],
-          "vocal_gender" => sem.dig("vocal_profile", "gender"),
-          "bpm" => ac.dig("rhythm", "bpm") || ac["bpm"],
+          "vocal_gender" => vocal["gender"],
+          "vocal_register" => vocal["register"],
+          "vocal_character" => vocal["character"],
+          "bpm" => bpm,
+          "time_signature" => ac["time_signature"],
           "key" => ac["key"]
         ).compact)
         item.write_data("audio_profile_id", prof.id)

@@ -113,7 +113,7 @@ module Triptych
         return "the music" unless @item
 
         key = SongKey.for(@item)
-        key.present? ? @item.snapshot["title"].to_s.sub(Triptych::Radio::SongKey::VARIANT_SUFFIX, "").strip.presence || "the music" : "the music"
+        key.present? ? @item.effective_snapshot["title"].to_s.sub(Triptych::Radio::SongKey::VARIANT_SUFFIX, "").strip.presence || "the music" : "the music"
       end
 
       def song_key
@@ -127,9 +127,9 @@ module Triptych
       end
 
       def song_facts
-        return "none available" unless @item&.snapshot
+        return "none available" unless @item&.effective_snapshot
 
-        snap = @item.snapshot
+        snap = @item.effective_snapshot
         parts = []
         parts << "moods: #{Array(snap['moods']).join(', ')}" if snap["moods"].present?
         parts << "genres: #{Array(snap['genres']).join(', ')}" if snap["genres"].present?

@@ -224,7 +224,7 @@ module Triptych
           if @generated_lane
             ol(class: "track-list") do
               @generated_lane.items.each do |item|
-                snapshot = item.snapshot
+                snapshot = item.effective_snapshot
                 li do
                   div(class: "track-title") do
                     strong { snapshot["title"].presence || item.name }

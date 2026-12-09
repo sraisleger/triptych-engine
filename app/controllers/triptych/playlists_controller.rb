@@ -8,6 +8,7 @@ module Triptych
 
     # GET /trip/playlists
     def index
+      AudioProfiler::FeedAutoscan.maybe_enqueue
       render html: Triptych::Views::PlaylistArranger.new(
         lanes: lanes_with_items,
         pool: filtered_pool,
@@ -16,7 +17,8 @@ module Triptych
         token: form_authenticity_token,
         notice: flash[:notice],
         vocabulary: pool_vocabulary,
-        assignments: lane_assignments
+        assignments: lane_assignments,
+        feed_status: feed_status
       ).render_in(view_context), layout: false
     end
 
@@ -99,6 +101,19 @@ module Triptych
 
     private
 
+    def feed_status
+      report = AudioProfiler::FeedScanner.last_report
+      finished_at = begin
+        Time.iso8601(report["finished_at"].to_s) if report&.dig("finished_at").present?
+      rescue ArgumentError
+        nil
+      end
+      {
+        autoscan_enabled: AudioProfiler::FeedAutoscan.enabled?,
+        last_scan_finished_at: finished_at
+      }
+    end
+
     def exclusive?
       params[:exclusive].to_s != "false"
     end
@@ -163,11 +178,14 @@ module Triptych
         "title" => profile.title,
         "duration_sec" => ac["duration_sec"],
         "bpm" => ac["bpm"],
+        "time_signature" => ac["time_signature"],
         "key" => ac["key"],
         "energy" => ac["energy"],
         "genres" => Array(sem["primary_genres"]).first(3),
         "moods" => Array(sem["moods"]).first(4),
-        "vocal_gender" => sem.dig("vocal_profile", "gender")
+        "vocal_gender" => sem.dig("vocal_profile", "gender"),
+        "vocal_register" => sem.dig("vocal_profile", "register"),
+        "vocal_character" => sem.dig("vocal_profile", "character")
       }
     end
 
