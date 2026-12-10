@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "open-uri"
+require "base64"
 
 module Triptych
   module Storyboard
@@ -102,17 +103,35 @@ module Triptych
 
       def download_output_to_tmp(prediction, plate)
         urls = output_urls(prediction)
-        url = urls.find { |u| u.match?(/\.(png|jpe?g|webp)(\?|$)/i) } || urls.first
+        url = urls.find { |u| u.match?(/\.(png|jpe?g|webp)(\?|$)/i) } ||
+              urls.find { |u| u.start_with?("data:image") } || urls.first
         return nil unless url
 
         tmp = Rails.root.join("tmp", "plate-#{plate.id}-download")
-        URI.open(url, open_timeout: 15, read_timeout: 60) do |io|
-          File.binwrite(tmp, io.read)
+        if url.start_with?("data:")
+          return nil unless write_data_uri(url, tmp)
+        else
+          URI.open(url, open_timeout: 15, read_timeout: 60) do |io|
+            File.binwrite(tmp, io.read)
+          end
         end
         tmp.to_s
       rescue OpenURI::HTTPError, SocketError, Net::OpenTimeout => e
         Rails.logger.warn("[Storyboard::PlateJob] output download failed: #{e.message}")
         nil
+      end
+
+      # OpenRouter image models return inline data URIs rather than URLs —
+      # decode the base64 payload straight to disk.
+      def write_data_uri(uri, tmp)
+        match = uri.match(/\Adata:([^;,]+)?(;base64)?,(.+)\z/m)
+        return false unless match
+
+        data = match[2] ? Base64.decode64(match[3]) : URI.decode_www_form_component(match[3])
+        return false if data.empty?
+
+        File.binwrite(tmp, data)
+        true
       end
 
       def output_urls(prediction)
@@ -121,7 +140,7 @@ module Triptych
         when Array then out.flatten.compact
         when Hash then out.values.flatten.compact
         else Array(out).compact
-        end.select { |u| u.is_a?(String) && u.start_with?("http") }
+        end.select { |u| u.is_a?(String) && (u.start_with?("http") || u.start_with?("data:image")) }
       end
     end
   end
