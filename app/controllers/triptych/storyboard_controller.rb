@@ -6,6 +6,7 @@ module Triptych
     def show
       board = find_board
       scene = board.scene_for(params[:song_key]) if params[:song_key].present?
+      resume_stalled_plates(scene) if scene
       item = scene && board.lane&.items&.detect { |i| Triptych::Radio::SongKey.for(i) == scene.song_key }
       timing = scene && Triptych::Storyboard::TimingSource.for_item(item)
       waveform_url = item&.live_profile ? "/trip/playlists/waveforms/#{item.live_profile.id}" : nil
@@ -192,6 +193,26 @@ end
           scene_present: scene.present?
         }
       }
+    end
+
+    private
+
+    # Async jobs die with the server process, so a plate left "pending"
+    # across a restart never finishes polling and the editor auto-reloads
+    # forever. Kick a fresh poll for plates that have a prediction but
+    # haven't been touched recently; plates with no prediction are failed
+    # by PlateJob itself. Throttled by updated_at so the 5s auto-reload
+    # doesn't multiply jobs.
+    def resume_stalled_plates(scene)
+      scene.frames.includes(:plates).flat_map(&:plates).select { |pl| pl.status == "pending" }.each do |plate|
+        next unless plate.prediction_id.present?
+        next if plate.updated_at > 30.seconds.ago
+
+        Triptych::Storyboard::PlateJob.perform_later(plate.id, poll_count: 0)
+        plate.touch
+      end
+    rescue StandardError => e
+      Rails.logger.warn("[Storyboard] resume_stalled_plates: #{e.message}")
     end
 
     private

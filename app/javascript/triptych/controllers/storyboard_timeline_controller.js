@@ -35,7 +35,18 @@ export default class extends Controller {
     this.growAll()
 
     if (this.pendingValue) {
-      this.reloadTimer = setTimeout(() => window.location.reload(), 5000)
+      // Safety cap: server-side polling makes "pending" finite, but never
+      // trust it absolutely — stop auto-reloading after ~3 minutes so a
+      // wedged plate can never loop the UI indefinitely. Persisted across
+      // reloads since each reload is a fresh page.
+      const key = `sb-reloads:${window.location.pathname}`
+      const count = parseInt(sessionStorage.getItem(key) || "0", 10)
+      if (count < 36) {
+        sessionStorage.setItem(key, String(count + 1))
+        this.reloadTimer = setTimeout(() => window.location.reload(), 5000)
+      }
+    } else {
+      sessionStorage.removeItem(`sb-reloads:${window.location.pathname}`)
     }
   }
 

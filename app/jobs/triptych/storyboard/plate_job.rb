@@ -20,8 +20,14 @@ module Triptych
         return unless plate
 
         unless plate.prediction_id.present?
-          launch(plate)
-          self.class.set(wait: POLL_INTERVAL).perform_later(plate.id, poll_count: 0)
+          # A plate without a prediction means the launch crashed or the
+          # process died mid-generation. GeneratePlateJob only enqueues
+          # polling after a successful launch, so there is no legitimate
+          # pending-and-predictionless state — fail visibly rather than
+          # polling forever (the editor auto-reloads while pending, so a
+          # stuck-pending plate loops the UI indefinitely). Regenerating
+          # from the editor is one click and keeps spend explicit.
+          plate.update!(status: "failed", generation_meta: plate.generation_meta.merge("error" => "generation never launched — interrupted before the provider accepted it; generate again"))
           return
         end
 
@@ -44,17 +50,6 @@ module Triptych
       end
 
       private
-
-      def launch(plate)
-        generator = PlateGenerator.allocate
-        # Plate rows already carry prompt/model/seed provenance from
-        # PlateGenerator; when enqueued directly from the controller the
-        # generator runs the full compose+launch flow instead.
-        frame = plate.frame
-        result = PlateGenerator.new(frame:).call if plate.prompt.blank?
-        plate = result if result.is_a?(Triptych::Storyboard::Plate)
-        plate
-      end
 
       def prediction_status(plate)
         if defined?(::Darkroom::Prediction)
