@@ -21,7 +21,7 @@ module Triptych
         ["x-ai/grok-imagine-image-2.0", "Grok Imagine 2.0"],
         ["google/gemini-2.5-flash-image", "Nano Banana (Gemini 2.5 Flash)"],
         ["google/gemini-3-pro-image", "Nano Banana Pro (Gemini 3 Pro)"],
-        ["openai/gpt-image-1", "GPT Image 1"],
+        ["openai/gpt-image-2", "GPT Image 2"],
         ["recraft/recraft-v4", "Recraft V4"]
       ].freeze
 

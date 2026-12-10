@@ -1082,12 +1082,13 @@ module Triptych
             .pp-text.muted{opacity:.7;font-size:.66rem}
 
             /* Full-size Plate Modal */
-            .plate-modal{border:1px solid var(--cobalt,#6e351a);border-radius:8px;background:var(--cyc-black-2,#1f140e);color:var(--cyc-white,#f4e8d1);padding:0;max-width:860px;width:92vw;box-shadow:0 24px 64px rgba(0,0,0,.75)}
+            .plate-modal{border:1px solid var(--cobalt,#6e351a);border-radius:8px;background:var(--cyc-black-2,#1f140e);color:var(--cyc-white,#f4e8d1);padding:0;max-width:1100px;width:94vw;max-height:92vh;box-shadow:0 24px 64px rgba(0,0,0,.75)}
             .plate-modal::backdrop{background:rgba(6,4,3,.82);backdrop-filter:blur(4px)}
-            .pm-shell{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:0}
-            .pm-media{background:var(--cyc-black,#140d09);padding:16px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--cobalt-deep,#3d1e10)}
-            .pm-media img{width:100%;max-height:74vh;object-fit:contain;border-radius:4px}
-            .pm-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+            .pm-shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;max-height:92vh}
+            .pm-media{background:var(--cyc-black,#140d09);padding:14px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--cobalt-deep,#3d1e10);min-height:0}
+            .pm-media img{max-width:100%;max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:4px}
+            .pm-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;scrollbar-width:none}
+            .pm-body::-webkit-scrollbar{display:none}
             .pm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
             .pm-head strong{text-transform:uppercase;font-size:.76rem;letter-spacing:.1em;color:var(--amber,#ffb45e)}
             .pm-meta{margin:0;font-size:.68rem;opacity:.75;line-height:1.4}
