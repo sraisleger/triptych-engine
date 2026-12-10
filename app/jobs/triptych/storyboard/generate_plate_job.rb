@@ -8,12 +8,14 @@ module Triptych
     class GeneratePlateJob < ApplicationJob
       queue_as :default
 
-      def perform(frame_id, model_slug: nil, seed: nil)
+      def perform(frame_id, model_slug: nil, seed: nil, prompt_override: nil, derived_from_plate_id: nil)
         frame = Triptych::Storyboard::Frame.active.find(frame_id)
         plate = PlateGenerator.new(
           frame:,
           model_slug: model_slug.presence || PlateGenerator::DEFAULT_MODEL,
-          seed: seed
+          seed: seed,
+          prompt_override: prompt_override,
+          derived_from_plate_id: derived_from_plate_id
         ).call
         PlateJob.set(wait: 5.seconds).perform_later(plate.id, poll_count: 0)
         plate

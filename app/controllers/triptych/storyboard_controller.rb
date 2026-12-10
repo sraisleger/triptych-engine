@@ -86,8 +86,8 @@ module Triptych
       when "snap_in_line", "snap_in_section", "snap_out_line", "snap_out_section"
         apply_snap(frame, params[:commit])
       else
-        frame.in_ms = params[:in_ms].to_i if params.key?(:in_ms)
-        frame.out_ms = params[:out_ms].to_i if params.key?(:out_ms)
+        frame.in_ms = parse_timecode_ms(params[:in_ms]) if params.key?(:in_ms)
+        frame.out_ms = parse_timecode_ms(params[:out_ms]) if params.key?(:out_ms)
         if params[:snap_json].present?
           begin
             frame.snap = JSON.parse(params[:snap_json])
@@ -105,7 +105,12 @@ module Triptych
 
 def generate_plate
   frame = Triptych::Storyboard::Frame.active.find(params[:frame_id])
-  Triptych::Storyboard::GeneratePlateJob.perform_later(frame.id)
+  Triptych::Storyboard::GeneratePlateJob.perform_later(
+    frame.id,
+    model_slug: params[:model_slug].presence,
+    prompt_override: params[:prompt_override].presence,
+    derived_from_plate_id: params[:derived_from_plate_id].presence
+  )
   redirect_to scene_path_for(frame.scene), notice: "plate generation queued"
 rescue => e
   redirect_to scene_path_for(frame.scene), notice: "generation failed: #{e.message}"
@@ -211,6 +216,22 @@ end
 
     def scene_path_for(scene)
       "/trip/storyboard/#{scene.board.realm}/#{scene.song_key}"
+    end
+
+    # Accepts "1:02.003", "1:02", "62.5s", or integer milliseconds "62003".
+    def parse_timecode_ms(raw)
+      str = raw.to_s.strip
+      return nil if str.blank?
+      if str =~ /\A(\d+):(\d{1,2})(?:\.(\d{1,3}))?\z/
+        mins = Regexp.last_match(1).to_i
+        secs = Regexp.last_match(2).to_i
+        ms = Regexp.last_match(3).to_s.ljust(3, "0").to_i
+        ((mins * 60) + secs) * 1000 + ms
+      elsif str =~ /\A(\d+(?:\.\d+)?)s\z/i
+        (Regexp.last_match(1).to_f * 1000).round
+      else
+        str.to_i
+      end
     end
 
     def find_board
