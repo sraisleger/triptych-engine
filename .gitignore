@@ -41,10 +41,11 @@ media/
 
 # --- Project workspaces / prototypes (kept locally in .archive/prj)
 /prj/
-
+/assets/images/
+/media/
 # --- Generated / build artifacts
 /coverage/
-/doc/
+/docs/
 /pkg/
 /tmp/
 /test/reports/

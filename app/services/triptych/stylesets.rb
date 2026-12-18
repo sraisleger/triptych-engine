@@ -13,7 +13,7 @@ module Triptych
     Entry = Struct.new(:key, :name, :thesis, :fonts_url, :root_css, :component_css, keyword_init: true)
 
     FONTS_NIGHT = "https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-    FONTS_MEANTIME = "https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
+    FONTS_MEANTIME = "https://fonts.googleapis.com/css2?family=Rye&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
     FONTS_ENTROPY = "https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Share+Tech+Mono&display=swap"
     FONTS_BLIND_LOVE = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
 
@@ -206,7 +206,7 @@ module Triptych
         --cyc-dawn:     linear-gradient(to top, #3d1e10 0%, #6e351a 50%, #a6572e 100%);
         --cyc-day:      linear-gradient(to top, #a6572e 0%, #d9a05b 55%, #f4e8d1 100%);
         --cyc-blackout: linear-gradient(to top, #0d0805 0%, #140d09 100%);
-        --font-display: 'Cinzel Decorative', Georgia, serif;
+        --font-display: 'Rye', 'Courier Prime', Georgia, serif;
         --font-mono: 'Courier Prime', ui-monospace, monospace;
         --text-display: clamp(1.75rem, 5vw, 2.125rem);
         --text-cue: 0.75rem;

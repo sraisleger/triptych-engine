@@ -66,6 +66,7 @@ module Triptych
         acoustic_overrides = prof.manual_overrides.to_h.fetch("acoustic", {})
         semantic_overrides = prof.manual_overrides.to_h.fetch("semantic", {})
 
+        snap["title"] = prof.title.presence || snap["title"]
         live_bpm = ac.key?("bpm") ? ac["bpm"] : ac.dig("rhythm", "bpm")
         snap["bpm"] = effective_value(live_bpm, snap["bpm"], acoustic_overrides.key?("bpm"))
         snap["time_signature"] = effective_value(ac["time_signature"], snap["time_signature"], acoustic_overrides.key?("time_signature"))

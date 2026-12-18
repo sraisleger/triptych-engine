@@ -1,0 +1,1020 @@
+# Realm-specific track art — image prompts (canonical source of truth)
+# Model: meta/muse-image, $0.01/image, POST https://openrouter.ai/api/v1/images
+# Runner: realm-art-openrouter-bulk.rb (loads this file). 54 prompts: 18 songs x 3 realms, wide 16:9, no text.
+# Batches: meantime 18 ($0.18), blind-love-atheist 18 ($0.18), entropy-and-atrophy 18 ($0.18), all 54 ($0.54).
+# Source: each prompt translates that realm's seed motif in triptych-seed-<realm>.yaml; lyrics are atmosphere, not plot.
+# Style clusters (4 per lane, palette locked per lane does the consistency work):
+#   Meantime palette: sepia, ochre, amber orange (#ff6b2b), bone, dark brown.
+#     M1 Golden Age western illustration (Wyeth/Dunn/Remington/Russell, oil)
+#     M2 Surrealist desert landscape (Dali/Tanguy/Kay Sage influence, deadpan, one impossible thing)
+#     M3 Spaghetti-western painted poster (Renato Casaro style, pulp gouache, no text)
+#     M4 Goya etching / Spanish Baroque chiaroscuro (Caravaggio/Ribera, aquatint)
+#   Blind Love Atheist palette: indigo, purple, pocket-watch gold (#ffd15c), rain-slicked New Orleans night.
+#     B1 Symbolism (Moreau/Redon, Pre-Raphaelite Waterhouse/Rossetti)
+#     B2 Art Nouveau (Mucha/Toulouse-Lautrec, lithograph, no text)
+#     B3 Vaudeville / jazz-age showbill (Erte Art Deco theatre poster lithograph, no text)
+#     B4 Shin-hanga rainy night woodblock (Kawase Hasui style)
+#   Entropy and atrophy palette: verdigris, oxidized green-grey, acid lime (#d4e157), liminal labyrinth.
+#     E1 Metaphysical surrealism (de Chirico/Beksinski/Kay Sage)
+#     E2 Cubism (Picasso/Braque fragmented planes)
+#     E3 Bauhaus abstraction (Kandinsky/Moholy-Nagy geometry)
+#     E4 Dore engraving (fine cross-hatched etching, green-grey wash)
+# Rules: no text/words/lettering/signage text in any image; that rejected tape motif nowhere; ticket/ring/pocket watch only
+# where the seed motif or lyric earns it; in every E&A prompt the Eye is small/pale/background like a
+# distant sun, explicitly not focal. Rumination Blues trio (M1/B1/E1) was generated in chat 2026-12-16
+# and is filed as PNGs in realm-art-openrouter/ under its slugs, so bulk runs skip those three.
+model: meta/muse-image
+price_per_image: 0.01
+endpoint: https://openrouter.ai/api/v1/images
+source_note: 'Canonical realm-specific track-art prompt set, 54 prompts (18 songs x 3 realms), wide 16:9, no text, built 2026-12-16
+  from the triptych seed YAML motifs. Four style clusters per lane with palette locked per lane. Runner: realm-art-openrouter-bulk.rb;
+  it sends only prompt. Batches meantime/blind-love-atheist/entropy-and-atrophy 18 each ($0.18), all 54 ($0.54).'
+batches:
+  meantime:
+  - meantime-distancing
+  - meantime-are-we-larping
+  - meantime-rumination-blues
+  - meantime-mood-im-in
+  - meantime-suckerpunch
+  - meantime-contrition
+  - meantime-the-vacuum-of-your-love
+  - meantime-blind-love-atheist
+  - meantime-meantime
+  - meantime-eurydice
+  - meantime-a-long-and-dead-end-road
+  - meantime-whiskey-sour
+  - meantime-next-moves-on-you
+  - meantime-diminishing-returns
+  - meantime-absolution
+  - meantime-the-gondolier
+  - meantime-vultures
+  - meantime-outlandish
+  blind-love-atheist:
+  - blind-love-atheist-distancing
+  - blind-love-atheist-are-we-larping
+  - blind-love-atheist-rumination-blues
+  - blind-love-atheist-mood-im-in
+  - blind-love-atheist-suckerpunch
+  - blind-love-atheist-contrition
+  - blind-love-atheist-the-vacuum-of-your-love
+  - blind-love-atheist-blind-love-atheist
+  - blind-love-atheist-meantime
+  - blind-love-atheist-eurydice
+  - blind-love-atheist-a-long-and-dead-end-road
+  - blind-love-atheist-whiskey-sour
+  - blind-love-atheist-next-moves-on-you
+  - blind-love-atheist-diminishing-returns
+  - blind-love-atheist-absolution
+  - blind-love-atheist-the-gondolier
+  - blind-love-atheist-vultures
+  - blind-love-atheist-outlandish
+  entropy-and-atrophy:
+  - entropy-and-atrophy-distancing
+  - entropy-and-atrophy-are-we-larping
+  - entropy-and-atrophy-rumination-blues
+  - entropy-and-atrophy-mood-im-in
+  - entropy-and-atrophy-suckerpunch
+  - entropy-and-atrophy-contrition
+  - entropy-and-atrophy-the-vacuum-of-your-love
+  - entropy-and-atrophy-blind-love-atheist
+  - entropy-and-atrophy-meantime
+  - entropy-and-atrophy-eurydice
+  - entropy-and-atrophy-a-long-and-dead-end-road
+  - entropy-and-atrophy-whiskey-sour
+  - entropy-and-atrophy-next-moves-on-you
+  - entropy-and-atrophy-diminishing-returns
+  - entropy-and-atrophy-absolution
+  - entropy-and-atrophy-the-gondolier
+  - entropy-and-atrophy-vultures
+  - entropy-and-atrophy-outlandish
+  all:
+  - meantime-distancing
+  - meantime-are-we-larping
+  - meantime-rumination-blues
+  - meantime-mood-im-in
+  - meantime-suckerpunch
+  - meantime-contrition
+  - meantime-the-vacuum-of-your-love
+  - meantime-blind-love-atheist
+  - meantime-meantime
+  - meantime-eurydice
+  - meantime-a-long-and-dead-end-road
+  - meantime-whiskey-sour
+  - meantime-next-moves-on-you
+  - meantime-diminishing-returns
+  - meantime-absolution
+  - meantime-the-gondolier
+  - meantime-vultures
+  - meantime-outlandish
+  - blind-love-atheist-distancing
+  - blind-love-atheist-are-we-larping
+  - blind-love-atheist-rumination-blues
+  - blind-love-atheist-mood-im-in
+  - blind-love-atheist-suckerpunch
+  - blind-love-atheist-contrition
+  - blind-love-atheist-the-vacuum-of-your-love
+  - blind-love-atheist-blind-love-atheist
+  - blind-love-atheist-meantime
+  - blind-love-atheist-eurydice
+  - blind-love-atheist-a-long-and-dead-end-road
+  - blind-love-atheist-whiskey-sour
+  - blind-love-atheist-next-moves-on-you
+  - blind-love-atheist-diminishing-returns
+  - blind-love-atheist-absolution
+  - blind-love-atheist-the-gondolier
+  - blind-love-atheist-vultures
+  - blind-love-atheist-outlandish
+  - entropy-and-atrophy-distancing
+  - entropy-and-atrophy-are-we-larping
+  - entropy-and-atrophy-rumination-blues
+  - entropy-and-atrophy-mood-im-in
+  - entropy-and-atrophy-suckerpunch
+  - entropy-and-atrophy-contrition
+  - entropy-and-atrophy-the-vacuum-of-your-love
+  - entropy-and-atrophy-blind-love-atheist
+  - entropy-and-atrophy-meantime
+  - entropy-and-atrophy-eurydice
+  - entropy-and-atrophy-a-long-and-dead-end-road
+  - entropy-and-atrophy-whiskey-sour
+  - entropy-and-atrophy-next-moves-on-you
+  - entropy-and-atrophy-diminishing-returns
+  - entropy-and-atrophy-absolution
+  - entropy-and-atrophy-the-gondolier
+  - entropy-and-atrophy-vultures
+  - entropy-and-atrophy-outlandish
+prompts:
+- slug: meantime-distancing
+  label: "Meantime \u2014 Distancing \u2014 M2 Surrealist desert landscape"
+  realm: meantime
+  song_key: distancing
+  cluster: M2
+  style: deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy and Kay Sage, oil on canvas, one impossible
+    thing in the background, restrained and not a Dali pastiche
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Distancing". In the style of deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy and
+    Kay Sage, oil on canvas, one impossible thing in the background, restrained and not a Dali pastiche. Palette locked to
+    sepia, ochre, amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never
+    finishes setting. Scene: Two figures at opposite ends of a desert railway platform, facing away from each other, as a
+    steam train passes between them without stopping; when the steam clears the platform is impossibly longer than it was,
+    canyon mesas beyond. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike
+    and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-are-we-larping
+  label: "Meantime \u2014 Are We LARPing? \u2014 M3 Spaghetti-western painted poster"
+  realm: meantime
+  song_key: are-we-larping
+  cluster: M3
+  style: Renato Casaro style Italian spaghetti-western painted movie poster, pulp western gouache poster painting with dramatic
+    figure staging
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Are We LARPing?". In the style of Renato Casaro style Italian spaghetti-western painted movie poster, pulp
+    western gouache poster painting with dramatic figure staging. Palette locked to sepia, ochre, amber orange (#ff6b2b),
+    bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: From the outlaw''s
+    shoulder in a frozen saloon hold-up: he demands drinks, not money, from the barmaid, hands raised and smiles held too
+    long, a brass automaton teller with palms up, she frozen with a bottle raised like a hostage, glasses on the bar slowly
+    refilling themselves in the background. Authentic artwork feel with visible medium and hand-made marks, cinematic wide
+    composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-rumination-blues
+  label: "Meantime \u2014 Rumination Blues \u2014 M1 Golden Age western illustration"
+  realm: meantime
+  song_key: rumination-blues
+  cluster: M1
+  style: N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden Age western illustration, oil on canvas
+    with visible brushwork and flat painted shapes
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Rumination Blues". In the style of N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden
+    Age western illustration, oil on canvas with visible brushwork and flat painted shapes. Palette locked to sepia, ochre,
+    amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting.
+    Scene: Inside a dusty western saloon at dusk, a faceless hypnotist in a black coat and wide-brim hat, no face at all,
+    swings a gold pocket watch on a chain; the drifter sits in a chair following it with his eyes, trying not to sleep, translucent
+    doubles of the same man creeping in behind him and lying down beside a woman who is not there, a saloon clock and a self-playing
+    piano in the background, canyon sunset through the windows. Authentic artwork feel with visible medium and hand-made marks,
+    cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-mood-im-in
+  label: "Meantime \u2014 Mood I'm In \u2014 M1 Golden Age western illustration"
+  realm: meantime
+  song_key: mood-im-in
+  cluster: M1
+  style: N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden Age western illustration, oil on canvas
+    with visible brushwork and flat painted shapes
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Mood I''m In". In the style of N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden
+    Age western illustration, oil on canvas with visible brushwork and flat painted shapes. Palette locked to sepia, ochre,
+    amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting.
+    Scene: At dawn the drifter sits on a motel porch with his hat over his face and boots in the dust, a blank apology note
+    nailed to the door behind him, the road south shimmering away, a curtain moving in a window nobody is standing at. Authentic
+    artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism,
+    no CGI render look.'
+- slug: meantime-suckerpunch
+  label: "Meantime \u2014 Suckerpunch \u2014 M4 Goya etching / Spanish Baroque"
+  realm: meantime
+  song_key: suckerpunch
+  cluster: M4
+  style: Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio and Ribera, dark candlelit oil
+    and etched cross-hatching
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Suckerpunch". In the style of Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio
+    and Ribera, dark candlelit oil and etched cross-hatching. Palette locked to sepia, ochre, amber orange (#ff6b2b), bone
+    and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: The drifter lies
+    face down in the dust of the main street at sunset, hat beside him, one hand still reaching, while his own long shadow
+    stands upright over him, patient as a ghost that has promised to stay. Authentic artwork feel with visible medium and
+    hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-contrition
+  label: "Meantime \u2014 Contrition \u2014 M4 Goya etching / Spanish Baroque"
+  realm: meantime
+  song_key: contrition
+  cluster: M4
+  style: Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio and Ribera, dark candlelit oil
+    and etched cross-hatching
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Contrition". In the style of Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio
+    and Ribera, dark candlelit oil and etched cross-hatching. Palette locked to sepia, ochre, amber orange (#ff6b2b), bone
+    and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: A diamond ring rests
+    on a train rail throwing a hard white spark in sepia dust, behind it a doorway painted dark red and two crooked portrait
+    frames, one woman and one empty, a blank unsigned pawn ticket fluttering nearby. Authentic artwork feel with visible medium
+    and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-the-vacuum-of-your-love
+  label: "Meantime \u2014 The Vacuum of Your Love \u2014 M2 Surrealist desert landscape"
+  realm: meantime
+  song_key: the-vacuum-of-your-love
+  cluster: M2
+  style: deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy and Kay Sage, oil on canvas, one impossible
+    thing in the background, restrained and not a Dali pastiche
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "The Vacuum of Your Love". In the style of deadpan Surrealist desert landscape in the influence of Dali, Yves
+    Tanguy and Kay Sage, oil on canvas, one impossible thing in the background, restrained and not a Dali pastiche. Palette
+    locked to sepia, ochre, amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun
+    that never finishes setting. Scene: A dust whirlpool turns slowly in the middle of a desert street, dragging hats, playing
+    cards and a small desert ship toward its centre, at its heart an empty ring standing upright in the sand with everything
+    bending toward the hole in it. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-blind-love-atheist
+  label: "Meantime \u2014 Blind Love Atheist \u2014 M2 Surrealist desert landscape"
+  realm: meantime
+  song_key: blind-love-atheist
+  cluster: M2
+  style: deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy and Kay Sage, oil on canvas, one impossible
+    thing in the background, restrained and not a Dali pastiche
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Blind Love Atheist". In the style of deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy
+    and Kay Sage, oil on canvas, one impossible thing in the background, restrained and not a Dali pastiche. Palette locked
+    to sepia, ochre, amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never
+    finishes setting. Scene: Two chairs at a bare table in a sun-bleached room, one empty yet the window glass reflects a
+    woman sitting in it looking away, outside stray dogs crossing the street in single file without looking up. Authentic
+    artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism,
+    no CGI render look.'
+- slug: meantime-meantime
+  label: "Meantime \u2014 Meantime \u2014 M2 Surrealist desert landscape"
+  realm: meantime
+  song_key: meantime
+  cluster: M2
+  style: deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy and Kay Sage, oil on canvas, one impossible
+    thing in the background, restrained and not a Dali pastiche
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Meantime". In the style of deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy and
+    Kay Sage, oil on canvas, one impossible thing in the background, restrained and not a Dali pastiche. Palette locked to
+    sepia, ochre, amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never
+    finishes setting. Scene: The drifter alone mid-road under the sun that never finishes setting, a punched brass ticket
+    in one hand and a backwards pocket watch in the other, his shadow stretching both ways, no destination anywhere in frame,
+    the road itself the meantime. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-eurydice
+  label: "Meantime \u2014 Eurydice \u2014 M1 Golden Age western illustration"
+  realm: meantime
+  song_key: eurydice
+  cluster: M1
+  style: N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden Age western illustration, oil on canvas
+    with visible brushwork and flat painted shapes
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Eurydice". In the style of N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden Age
+    western illustration, oil on canvas with visible brushwork and flat painted shapes. Palette locked to sepia, ochre, amber
+    orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting.
+    Scene: The drifter climbs a canyon stair out of shadow, a woman''s translucent figure three paces behind him with rosary
+    beads trailing from her hand into the dust, two pennies glinting on a flat stone, he mid-turn and she already fading.
+    Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no
+    photorealism, no CGI render look.'
+- slug: meantime-a-long-and-dead-end-road
+  label: "Meantime \u2014 A Long and Dead End Road \u2014 M3 Spaghetti-western painted poster"
+  realm: meantime
+  song_key: a-long-and-dead-end-road
+  cluster: M3
+  style: Renato Casaro style Italian spaghetti-western painted movie poster, pulp western gouache poster painting with dramatic
+    figure staging
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "A Long and Dead End Road". In the style of Renato Casaro style Italian spaghetti-western painted movie poster,
+    pulp western gouache poster painting with dramatic figure staging. Palette locked to sepia, ochre, amber orange (#ff6b2b),
+    bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: The drifter
+    stands in a dusty intersection with thin marionette strings running from his wrists up to a backwards clock tower, a crowned
+    woman''s shadow filling a saloon window, blank road signs all pointing back into town. Authentic artwork feel with visible
+    medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-whiskey-sour
+  label: "Meantime \u2014 Whiskey Sour \u2014 M3 Spaghetti-western painted poster"
+  realm: meantime
+  song_key: whiskey-sour
+  cluster: M3
+  style: Renato Casaro style Italian spaghetti-western painted movie poster, pulp western gouache poster painting with dramatic
+    figure staging
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Whiskey Sour". In the style of Renato Casaro style Italian spaghetti-western painted movie poster, pulp western
+    gouache poster painting with dramatic figure staging. Palette locked to sepia, ochre, amber orange (#ff6b2b), bone and
+    dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: A saloon bar in amber
+    light with a double whiskey sour, a woman''s gloved hand setting down no money at all, a snake coiled in the brass foot-rail
+    and a bitten apple on the counter, the wink frozen, everything about to end abruptly. Authentic artwork feel with visible
+    medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-next-moves-on-you
+  label: "Meantime \u2014 Next Move's On You \u2014 M3 Spaghetti-western painted poster"
+  realm: meantime
+  song_key: next-moves-on-you
+  cluster: M3
+  style: Renato Casaro style Italian spaghetti-western painted movie poster, pulp western gouache poster painting with dramatic
+    figure staging
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Next Move''s On You". In the style of Renato Casaro style Italian spaghetti-western painted movie poster,
+    pulp western gouache poster painting with dramatic figure staging. Palette locked to sepia, ochre, amber orange (#ff6b2b),
+    bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: A checkers
+    board on a saloon table with one side swept into ash and a lit fuse curling toward the remaining pieces, across the table
+    a figure frozen with hand hovering, the drifter''s chair empty and still rocking. Authentic artwork feel with visible
+    medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-diminishing-returns
+  label: "Meantime \u2014 Diminishing Returns \u2014 M2 Surrealist desert landscape"
+  realm: meantime
+  song_key: diminishing-returns
+  cluster: M2
+  style: deadpan Surrealist desert landscape in the influence of Dali, Yves Tanguy and Kay Sage, oil on canvas, one impossible
+    thing in the background, restrained and not a Dali pastiche
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Diminishing Returns". In the style of deadpan Surrealist desert landscape in the influence of Dali, Yves
+    Tanguy and Kay Sage, oil on canvas, one impossible thing in the background, restrained and not a Dali pastiche. Palette
+    locked to sepia, ochre, amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun
+    that never finishes setting. Scene: A collapsing star hangs low over a mine headframe folding inward, below it the drifter
+    holds a rough diamond up to the light, each facet showing the same woman smaller every time, a row of bottles on a sill
+    full, half, empty, gone. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike
+    and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-absolution
+  label: "Meantime \u2014 Absolution \u2014 M4 Goya etching / Spanish Baroque"
+  realm: meantime
+  song_key: absolution
+  cluster: M4
+  style: Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio and Ribera, dark candlelit oil
+    and etched cross-hatching
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Absolution". In the style of Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio
+    and Ribera, dark candlelit oil and etched cross-hatching. Palette locked to sepia, ochre, amber orange (#ff6b2b), bone
+    and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: A narrow irrigation
+    channel cuts through cracked desert like a river that should not be there, the drifter kneeling in it with head bowed
+    under unseen hands, an empty house watching from the bank and a woman''s silhouette ascending into the melting sun. Authentic
+    artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism,
+    no CGI render look.'
+- slug: meantime-the-gondolier
+  label: "Meantime \u2014 The Gondolier \u2014 M1 Golden Age western illustration"
+  realm: meantime
+  song_key: the-gondolier
+  cluster: M1
+  style: N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden Age western illustration, oil on canvas
+    with visible brushwork and flat painted shapes
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "The Gondolier". In the style of N.C. Wyeth, Harvey Dunn, Frederic Remington and Charles M. Russell, Golden
+    Age western illustration, oil on canvas with visible brushwork and flat painted shapes. Palette locked to sepia, ochre,
+    amber orange (#ff6b2b), bone and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting.
+    Scene: A ferryman poles a flat boat across a dry riverbed, coins and punched tickets heaped in the hull, holding out a
+    contract whose fine print is drawn as a map of the town, the drifter''s signature already on it. Authentic artwork feel
+    with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render
+    look.'
+- slug: meantime-vultures
+  label: "Meantime \u2014 Vultures \u2014 M4 Goya etching / Spanish Baroque"
+  realm: meantime
+  song_key: vultures
+  cluster: M4
+  style: Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio and Ribera, dark candlelit oil
+    and etched cross-hatching
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Vultures". In the style of Goya aquatint etching and Spanish Baroque chiaroscuro in the influence of Caravaggio
+    and Ribera, dark candlelit oil and etched cross-hatching. Palette locked to sepia, ochre, amber orange (#ff6b2b), bone
+    and dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: Vultures circle
+    a dry well under a white exhausted sky, a gate standing in the desert with no fence attached, chained shut with a keyhole
+    full of sand, the drifter looking up and the birds looking down, nobody in a hurry. Authentic artwork feel with visible
+    medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: meantime-outlandish
+  label: "Meantime \u2014 Outlandish \u2014 M3 Spaghetti-western painted poster"
+  realm: meantime
+  song_key: outlandish
+  cluster: M3
+  style: Renato Casaro style Italian spaghetti-western painted movie poster, pulp western gouache poster painting with dramatic
+    figure staging
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Meantime realm version
+    of the song "Outlandish". In the style of Renato Casaro style Italian spaghetti-western painted movie poster, pulp western
+    gouache poster painting with dramatic figure staging. Palette locked to sepia, ochre, amber orange (#ff6b2b), bone and
+    dark brown; spaghetti-western purgatory, the drifter, the sun that never finishes setting. Scene: Inside a fortune-teller''s
+    tent a crystal ball shows a beehive-shaped dive bar full of sad trapped drinkers with one window already glowing, outside
+    the tent flap a gambler''s wheel spinning on its own and a butcher sharpening a knife, weeping politely. Authentic artwork
+    feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI
+    render look.'
+- slug: blind-love-atheist-distancing
+  label: "Blind Love Atheist \u2014 Distancing \u2014 B4 Shin-hanga rainy night woodblock"
+  realm: blind-love-atheist
+  song_key: distancing
+  cluster: B4
+  style: Kawase Hasui style shin-hanga rainy-night woodblock print, wet streets, umbrellas and lantern reflections in carved
+    colour blocks
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Distancing". In the style of Kawase Hasui style shin-hanga rainy-night woodblock print, wet
+    streets, umbrellas and lantern reflections in carved colour blocks. Palette locked to indigo, purple and pocket-watch
+    gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the
+    scene earns it. Scene: She stands on one bank of a black canal as a funeral procession crosses the bridge away from her,
+    umbrellas up and brass muted by mist, the bridge impossibly longer when it clears and the far bank another city. Authentic
+    artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism,
+    no CGI render look.'
+- slug: blind-love-atheist-are-we-larping
+  label: "Blind Love Atheist \u2014 Are We LARPing? \u2014 B3 Vaudeville / jazz-age showbill"
+  realm: blind-love-atheist
+  song_key: are-we-larping
+  cluster: B3
+  style: Erte Art Deco vaudeville and jazz-age showbill, vintage theatre poster lithograph with bold flat shapes and gold
+    accents
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Are We LARPing?". In the style of Erte Art Deco vaudeville and jazz-age showbill, vintage theatre
+    poster lithograph with bold flat shapes and gold accents. Palette locked to indigo, purple and antique gold (#ffd15c);
+    rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the scene earns it.
+    Scene: From the barmaid, who is her: a masked outlaw demands drinks, not money, in a speakeasy hold-up frozen mid-gesture,
+    brass instruments lifted like weapons, her closed umbrella pointed at the door, a bottle held out with both hands, rain
+    stopped mid-fall outside and masks on the wall all facing toward him. Authentic artwork feel with visible medium and hand-made
+    marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-rumination-blues
+  label: "Blind Love Atheist \u2014 Rumination Blues \u2014 B1 Symbolism"
+  realm: blind-love-atheist
+  song_key: rumination-blues
+  cluster: B1
+  style: Gustave Moreau and Odilon Redon French Symbolist painting with Pre-Raphaelite influence of Waterhouse and Rossetti,
+    jewelled ornamental dream-vision oil painting with gilded detail
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Rumination Blues". In the style of Gustave Moreau and Odilon Redon French Symbolist painting
+    with Pre-Raphaelite influence of Waterhouse and Rossetti, jewelled ornamental dream-vision oil painting with gilded detail.
+    Palette locked to indigo, purple and antique gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo
+    and veil, second-line and divination only where the scene earns it. Scene: A woman in indigo veil sits awake on the edge
+    of a four-poster bed in a dilapidated mansion, refusing hypnosis, in a tall ornate mirror a gold pocket watch swinging
+    on its own with no hand holding it, translucent doubles of her filing in through rain-streaked shutters and lying down
+    on the empty side, candlelight, second-line brass musicians small in the rainy street outside. Authentic artwork feel
+    with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render
+    look.'
+- slug: blind-love-atheist-mood-im-in
+  label: "Blind Love Atheist \u2014 Mood I'm In \u2014 B4 Shin-hanga rainy night woodblock"
+  realm: blind-love-atheist
+  song_key: mood-im-in
+  cluster: B4
+  style: Kawase Hasui style shin-hanga rainy-night woodblock print, wet streets, umbrellas and lantern reflections in carved
+    colour blocks
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Mood I''m In". In the style of Kawase Hasui style shin-hanga rainy-night woodblock print, wet
+    streets, umbrellas and lantern reflections in carved colour blocks. Palette locked to indigo, purple and pocket-watch
+    gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the
+    scene earns it. Scene: Grey morning in the mansion: she sits fully dressed beside the door she locked, a blank apology
+    note nailed to its other side unread, below the balcony the wet street running south toward the bayou shining like a road.
+    Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no
+    photorealism, no CGI render look.'
+- slug: blind-love-atheist-suckerpunch
+  label: "Blind Love Atheist \u2014 Suckerpunch \u2014 B2 Art Nouveau"
+  realm: blind-love-atheist
+  song_key: suckerpunch
+  cluster: B2
+  style: Alphonse Mucha and Toulouse-Lautrec Art Nouveau, flowing decorative line, colour lithograph poster painting with
+    ornamental borders
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Suckerpunch". In the style of Alphonse Mucha and Toulouse-Lautrec Art Nouveau, flowing decorative
+    line, colour lithograph poster painting with ornamental borders. Palette locked to indigo, purple and pocket-watch gold
+    (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the scene
+    earns it. Scene: Mid-second-line she dips low over wet cobblestones, umbrella trailing and veil in the rain, a fall performed
+    as a dance step, her reflection in the street staying down a beat longer than she does. Authentic artwork feel with visible
+    medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-contrition
+  label: "Blind Love Atheist \u2014 Contrition \u2014 B1 Symbolism"
+  realm: blind-love-atheist
+  song_key: contrition
+  cluster: B1
+  style: Gustave Moreau and Odilon Redon French Symbolist painting with Pre-Raphaelite influence of Waterhouse and Rossetti,
+    jewelled ornamental dream-vision oil painting with gilded detail
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Contrition". In the style of Gustave Moreau and Odilon Redon French Symbolist painting with
+    Pre-Raphaelite influence of Waterhouse and Rossetti, jewelled ornamental dream-vision oil painting with gilded detail.
+    Palette locked to indigo, purple and antique gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo
+    and veil, second-line and divination only where the scene earns it. Scene: A mansion doorway painted dark red with two
+    portraits above it, her mother turned to the wall and her father an empty frame, she holding a diamond ring over floodwater
+    and unable to make her hand open. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-the-vacuum-of-your-love
+  label: "Blind Love Atheist \u2014 The Vacuum of Your Love \u2014 B2 Art Nouveau"
+  realm: blind-love-atheist
+  song_key: the-vacuum-of-your-love
+  cluster: B2
+  style: Alphonse Mucha and Toulouse-Lautrec Art Nouveau, flowing decorative line, colour lithograph poster painting with
+    ornamental borders
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "The Vacuum of Your Love". In the style of Alphonse Mucha and Toulouse-Lautrec Art Nouveau,
+    flowing decorative line, colour lithograph poster painting with ornamental borders. Palette locked to indigo, purple and
+    pocket-watch gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination
+    only where the scene earns it. Scene: A whirlpool turns in a flooded intersection dragging tarot cards, a small toy ship
+    and her veil toward a storm drain, at its centre an empty ring standing upright in black water with everything bending
+    toward the hole in it. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike
+    and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-blind-love-atheist
+  label: "Blind Love Atheist \u2014 Blind Love Atheist \u2014 B1 Symbolism"
+  realm: blind-love-atheist
+  song_key: blind-love-atheist
+  cluster: B1
+  style: Gustave Moreau and Odilon Redon French Symbolist painting with Pre-Raphaelite influence of Waterhouse and Rossetti,
+    jewelled ornamental dream-vision oil painting with gilded detail
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Blind Love Atheist". In the style of Gustave Moreau and Odilon Redon French Symbolist painting
+    with Pre-Raphaelite influence of Waterhouse and Rossetti, jewelled ornamental dream-vision oil painting with gilded detail.
+    Palette locked to indigo, purple and antique gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo
+    and veil, second-line and divination only where the scene earns it. Scene: In a shuttered bedroom she lays The Lovers
+    tarot card face down beside a pocket watch that ticks only when she looks away, in the mirror a man sitting on the bed
+    behind her while in the room the bed is empty and neatly made, divination pointing only to an empty chair. Authentic artwork
+    feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI
+    render look.'
+- slug: blind-love-atheist-meantime
+  label: "Blind Love Atheist \u2014 Meantime \u2014 B4 Shin-hanga rainy night woodblock"
+  realm: blind-love-atheist
+  song_key: meantime
+  cluster: B4
+  style: Kawase Hasui style shin-hanga rainy-night woodblock print, wet streets, umbrellas and lantern reflections in carved
+    colour blocks
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Meantime". In the style of Kawase Hasui style shin-hanga rainy-night woodblock print, wet streets,
+    umbrellas and lantern reflections in carved colour blocks. Palette locked to indigo, purple and antique gold (#ffd15c);
+    rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the scene earns it.
+    Scene: A rain-slicked street, her closed umbrella at her side, no procession and no one coming, just rain that never finishes
+    falling and the waiting between. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-eurydice
+  label: "Blind Love Atheist \u2014 Eurydice \u2014 B1 Symbolism"
+  realm: blind-love-atheist
+  song_key: eurydice
+  cluster: B1
+  style: Gustave Moreau and Odilon Redon French Symbolist painting with Pre-Raphaelite influence of Waterhouse and Rossetti,
+    jewelled ornamental dream-vision oil painting with gilded detail
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Eurydice". In the style of Gustave Moreau and Odilon Redon French Symbolist painting with Pre-Raphaelite
+    influence of Waterhouse and Rossetti, jewelled ornamental dream-vision oil painting with gilded detail. Palette locked
+    to indigo, purple and antique gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line
+    and divination only where the scene earns it. Scene: She climbs the steps of a whitewashed crypt into indigo dawn, a rosary
+    trailing from her hand and two pennies left behind on the stone, at the top not looking back, a statue of Saint Anthony
+    waiting in the crypt like a divination that will not answer. Authentic artwork feel with visible medium and hand-made
+    marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-a-long-and-dead-end-road
+  label: "Blind Love Atheist \u2014 A Long and Dead End Road \u2014 B2 Art Nouveau"
+  realm: blind-love-atheist
+  song_key: a-long-and-dead-end-road
+  cluster: B2
+  style: Alphonse Mucha and Toulouse-Lautrec Art Nouveau, flowing decorative line, colour lithograph poster painting with
+    ornamental borders
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "A Long and Dead End Road". In the style of Alphonse Mucha and Toulouse-Lautrec Art Nouveau,
+    flowing decorative line, colour lithograph poster painting with ornamental borders. Palette locked to indigo, purple and
+    pocket-watch gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination
+    only where the scene earns it. Scene: She stands on a dilapidated mansion balcony in a paper crown, second-line ribbons
+    running from her wrists down into a flooded street, blank signs pointing toward the cemetery, the procession below moving
+    but never arriving. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike
+    and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-whiskey-sour
+  label: "Blind Love Atheist \u2014 Whiskey Sour \u2014 B3 Vaudeville / jazz-age showbill"
+  realm: blind-love-atheist
+  song_key: whiskey-sour
+  cluster: B3
+  style: Erte Art Deco vaudeville and jazz-age showbill, vintage theatre poster lithograph with bold flat shapes and gold
+    accents
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Whiskey Sour". In the style of Erte Art Deco vaudeville and jazz-age showbill, vintage theatre
+    poster lithograph with bold flat shapes and gold accents. Palette locked to indigo, purple and antique gold (#ffd15c);
+    rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the scene earns it.
+    Scene: A speakeasy bar in indigo and gold where she sets down an empty glass and no money, a bitten apple beside a snake
+    coiled in the brass foot-rail, the stool next to her empty, still warm and still turning. Authentic artwork feel with
+    visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render
+    look.'
+- slug: blind-love-atheist-next-moves-on-you
+  label: "Blind Love Atheist \u2014 Next Move's On You \u2014 B3 Vaudeville / jazz-age showbill"
+  realm: blind-love-atheist
+  song_key: next-moves-on-you
+  cluster: B3
+  style: Erte Art Deco vaudeville and jazz-age showbill, vintage theatre poster lithograph with bold flat shapes and gold
+    accents
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Next Move''s On You". In the style of Erte Art Deco vaudeville and jazz-age showbill, vintage
+    theatre poster lithograph with bold flat shapes and gold accents. Palette locked to indigo, purple and pocket-watch gold
+    (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the scene
+    earns it. Scene: A chessboard in a shuttered speakeasy, her pieces arranged and his side empty, a candle burning down
+    toward the board, she sitting with hand raised over a move she refuses to make for both of them. Authentic artwork feel
+    with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render
+    look.'
+- slug: blind-love-atheist-diminishing-returns
+  label: "Blind Love Atheist \u2014 Diminishing Returns \u2014 B2 Art Nouveau"
+  realm: blind-love-atheist
+  song_key: diminishing-returns
+  cluster: B2
+  style: Alphonse Mucha and Toulouse-Lautrec Art Nouveau, flowing decorative line, colour lithograph poster painting with
+    ornamental borders
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Diminishing Returns". In the style of Alphonse Mucha and Toulouse-Lautrec Art Nouveau, flowing
+    decorative line, colour lithograph poster painting with ornamental borders. Palette locked to indigo, purple and pocket-watch
+    gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the
+    scene earns it. Scene: She locks the mansion door then sets a rough diamond on the sill where the rain can reach it, each
+    facet holding a smaller version of the same room, the same empty side of the bed, the same waiting. Authentic artwork
+    feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI
+    render look.'
+- slug: blind-love-atheist-absolution
+  label: "Blind Love Atheist \u2014 Absolution \u2014 B1 Symbolism"
+  realm: blind-love-atheist
+  song_key: absolution
+  cluster: B1
+  style: Gustave Moreau and Odilon Redon French Symbolist painting with Pre-Raphaelite influence of Waterhouse and Rossetti,
+    jewelled ornamental dream-vision oil painting with gilded detail
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Absolution". In the style of Gustave Moreau and Odilon Redon French Symbolist painting with
+    Pre-Raphaelite influence of Waterhouse and Rossetti, jewelled ornamental dream-vision oil painting with gilded detail.
+    Palette locked to indigo, purple and antique gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo
+    and veil, second-line and divination only where the scene earns it. Scene: She descends the mansion stairs into a flooded
+    courtyard carrying a cup of dark wine, past a garden growing through the floorboards, a row of empty chairs facing her
+    like a jury that has already adjourned. Authentic artwork feel with visible medium and hand-made marks, cinematic wide
+    composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: blind-love-atheist-the-gondolier
+  label: "Blind Love Atheist \u2014 The Gondolier \u2014 B4 Shin-hanga rainy night woodblock"
+  realm: blind-love-atheist
+  song_key: the-gondolier
+  cluster: B4
+  style: Kawase Hasui style shin-hanga rainy-night woodblock print, wet streets, umbrellas and lantern reflections in carved
+    colour blocks
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "The Gondolier". In the style of Kawase Hasui style shin-hanga rainy-night woodblock print,
+    wet streets, umbrellas and lantern reflections in carved colour blocks. Palette locked to indigo, purple and pocket-watch
+    gold (#ffd15c); rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the
+    scene earns it. Scene: A Charon-like gondolier poles a flat boat down a flooded avenue, soggy tickets heaped in the hull,
+    offering her a contract while she reads it standing in the water, umbrella closed, and does not board, yet. Authentic
+    artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism,
+    no CGI render look.'
+- slug: blind-love-atheist-vultures
+  label: "Blind Love Atheist \u2014 Vultures \u2014 B4 Shin-hanga rainy night woodblock"
+  realm: blind-love-atheist
+  song_key: vultures
+  cluster: B4
+  style: Kawase Hasui style shin-hanga rainy-night woodblock print, wet streets, umbrellas and lantern reflections in carved
+    colour blocks
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Vultures". In the style of Kawase Hasui style shin-hanga rainy-night woodblock print, wet streets,
+    umbrellas and lantern reflections in carved colour blocks. Palette locked to indigo, purple and antique gold (#ffd15c);
+    rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the scene earns it.
+    Scene: Vultures settle on whitewashed crypts in a flooded graveyard patient as mourners, the cemetery gate chained with
+    its keyhole full of rainwater, she looking up and the birds looking down, the procession late again. Authentic artwork
+    feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI
+    render look.'
+- slug: blind-love-atheist-outlandish
+  label: "Blind Love Atheist \u2014 Outlandish \u2014 B3 Vaudeville / jazz-age showbill"
+  realm: blind-love-atheist
+  song_key: outlandish
+  cluster: B3
+  style: Erte Art Deco vaudeville and jazz-age showbill, vintage theatre poster lithograph with bold flat shapes and gold
+    accents
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Blind Love Atheist
+    realm version of the song "Outlandish". In the style of Erte Art Deco vaudeville and jazz-age showbill, vintage theatre
+    poster lithograph with bold flat shapes and gold accents. Palette locked to indigo, purple and antique gold (#ffd15c);
+    rain-slicked New Orleans night, the woman in indigo and veil, second-line and divination only where the scene earns it.
+    Scene: The voodoo queen''s crystal ball shows a beehive-shaped dive bar filling with water instead of flame, sad drinkers
+    raising their glasses as it rises, outside a gambler''s wheel turning slowly in the rain unassisted. Authentic artwork
+    feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI
+    render look.'
+- slug: entropy-and-atrophy-distancing
+  label: "Entropy and Atrophy \u2014 Distancing \u2014 E1 Metaphysical surrealism"
+  realm: entropy-and-atrophy
+  song_key: distancing
+  cluster: E1
+  style: Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski and Kay Sage, corroded surrealist oil painting,
+    empty arcades and long raking shadows
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Distancing". In the style of Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski
+    and Kay Sage, corroded surrealist oil painting, empty arcades and long raking shadows. Palette locked to verdigris, oxidized
+    green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded
+    houses and chain-link fencing, the Searcher and mannequins. Scene: Two figures at opposite ends of an empty shopping center
+    corridor facing away, a mail cart passing between them without stopping, the corridor impossibly longer when it clears.
+    The Eye sits in a broken skylight above, small, pale and in the background like a distant sun, explicitly not the focal
+    point, unnoticed by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide
+    composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-are-we-larping
+  label: "Entropy and Atrophy \u2014 Are We LARPing? \u2014 E2 Cubism"
+  realm: entropy-and-atrophy
+  song_key: are-we-larping
+  cluster: E2
+  style: Picasso and Braque Cubism, fragmented architecture and figure in muted green-grey painted planes, oil on canvas
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Are We LARPing?". In the style of Picasso and Braque Cubism, fragmented architecture and figure
+    in muted green-grey painted planes, oil on canvas. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157);
+    post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the
+    Searcher and mannequins. Scene: Seen in the mirror behind the bar of a shuttered amusement park: a camera-headed outlaw
+    demands drinks, not money, from a barmaid who is not there, a vending machine in a maid''s apron dispensing glasses no
+    one picks up, in the mirror the barmaid pouring and the outlaw a mannequin, carousel horses drinking politely from glasses
+    on the bar. The Eye sits in the bar mirror''s far corner, small, pale and in the background like a distant sun, explicitly
+    not the focal point, unnoticed by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks,
+    cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-rumination-blues
+  label: "Entropy and Atrophy \u2014 Rumination Blues \u2014 E1 Metaphysical surrealism"
+  realm: entropy-and-atrophy
+  song_key: rumination-blues
+  cluster: E1
+  style: Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski and Kay Sage, corroded surrealist oil painting,
+    empty arcades and long raking shadows
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Rumination Blues". In the style of Giorgio de Chirico metaphysical painting meets Zdzislaw
+    Beksinski and Kay Sage, corroded surrealist oil painting, empty arcades and long raking shadows. Palette locked to verdigris,
+    oxidized green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks,
+    boarded houses and chain-link fencing, the Searcher and mannequins. Scene: Inside a shuttered empty shopping center, a
+    faceless mannequin swings a gold pocket watch over a bare mattress on cracked tiles, a row of other mannequins lying down
+    all at once in routine hypnosis nobody resists, a drained fountain and chain-link fencing. The Eye sits high in the broken
+    skylight, small, pale and in the background like a distant sun, explicitly not the focal point, unnoticed by everyone
+    in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and
+    deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-mood-im-in
+  label: "Entropy and Atrophy \u2014 Mood I'm In \u2014 E1 Metaphysical surrealism"
+  realm: entropy-and-atrophy
+  song_key: mood-im-in
+  cluster: E1
+  style: Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski and Kay Sage, corroded surrealist oil painting,
+    empty arcades and long raking shadows
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Mood I''m In". In the style of Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski
+    and Kay Sage, corroded surrealist oil painting, empty arcades and long raking shadows. Palette locked to verdigris, oxidized
+    green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded
+    houses and chain-link fencing, the Searcher and mannequins. Scene: Morning after on a bench in an empty shopping center,
+    a blank apology note nailed to a shuttered storefront, an escalator going down and down, a curtain moving in a shop window
+    nobody is standing at. The Eye sits as a pale circle on a faded blank billboard outside, small, pale and in the background
+    like a distant sun, explicitly not the focal point, unnoticed by everyone in the scene. Authentic artwork feel with visible
+    medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-suckerpunch
+  label: "Entropy and Atrophy \u2014 Suckerpunch \u2014 E4 Dore engraving"
+  realm: entropy-and-atrophy
+  song_key: suckerpunch
+  cluster: E4
+  style: Gustave Dore style engraving of ruined architecture, fine cross-hatched etching with a green-grey wash
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Suckerpunch". In the style of Gustave Dore style engraving of ruined architecture, fine cross-hatched
+    etching with a green-grey wash. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic
+    liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the Searcher and mannequins.
+    Scene: The Searcher falls face down on cracked asphalt in a back alley between fences, one hand still reaching, a long
+    shadow standing upright over them patient as a ghost that has promised to stay. The Eye sits small over the alley rooftops,
+    small, pale and in the background like a distant sun, explicitly not the focal point, unnoticed by everyone in the scene.
+    Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no
+    photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-contrition
+  label: "Entropy and Atrophy \u2014 Contrition \u2014 E4 Dore engraving"
+  realm: entropy-and-atrophy
+  song_key: contrition
+  cluster: E4
+  style: Gustave Dore style engraving of ruined architecture, fine cross-hatched etching with a green-grey wash
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Contrition". In the style of Gustave Dore style engraving of ruined architecture, fine cross-hatched
+    etching with a green-grey wash. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic
+    liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the Searcher and mannequins.
+    Scene: A ring hangs on chain-link fencing before a doorway painted dark red on a boarded-up house, crooked portraits one
+    woman and one empty, the cross carried is a fence post. The Eye sits small in the corner of a cracked window, like a light
+    fixture, small, pale and in the background like a distant sun, explicitly not the focal point, unnoticed by everyone in
+    the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan,
+    no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-the-vacuum-of-your-love
+  label: "Entropy and Atrophy \u2014 The Vacuum of Your Love \u2014 E3 Bauhaus abstraction"
+  realm: entropy-and-atrophy
+  song_key: the-vacuum-of-your-love
+  cluster: E3
+  style: Bauhaus abstraction in the influence of Kandinsky and Moholy-Nagy, painted geometry of circles, grids and diagonal
+    lines over a recognisable liminal place
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "The Vacuum of Your Love". In the style of Bauhaus abstraction in the influence of Kandinsky
+    and Moholy-Nagy, painted geometry of circles, grids and diagonal lines over a recognisable liminal place. Palette locked
+    to verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered
+    amusement parks, boarded houses and chain-link fencing, the Searcher and mannequins. Scene: A whirlpool turns in a drained
+    mall fountain dragging hats, cards and a small paper ship toward the drain, at its heart an empty ring standing upright
+    in the concrete with everything bending toward the hole in it, the spiral echoed in painted circles and grid lines. The
+    Eye sits reflected faintly in the fountain concrete, small, pale and in the background like a distant sun, explicitly
+    not the focal point, unnoticed by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks,
+    cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-blind-love-atheist
+  label: "Entropy and Atrophy \u2014 Blind Love Atheist \u2014 E2 Cubism"
+  realm: entropy-and-atrophy
+  song_key: blind-love-atheist
+  cluster: E2
+  style: Picasso and Braque Cubism, fragmented architecture and figure in muted green-grey painted planes, oil on canvas
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Blind Love Atheist". In the style of Picasso and Braque Cubism, fragmented architecture and
+    figure in muted green-grey painted planes, oil on canvas. Palette locked to verdigris, oxidized green-grey and acid lime
+    (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link
+    fencing, the Searcher and mannequins. Scene: Funhouse mirrors in a shuttered arcade all facing each other and none facing
+    out, in one mirror she is there and in the room she is not, stray dogs crossing the empty mall in single file without
+    looking up. The Eye sits in one far mirror among many, small, pale and in the background like a distant sun, explicitly
+    not the focal point, unnoticed by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks,
+    cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-meantime
+  label: "Entropy and Atrophy \u2014 Meantime \u2014 E1 Metaphysical surrealism"
+  realm: entropy-and-atrophy
+  song_key: meantime
+  cluster: E1
+  style: Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski and Kay Sage, corroded surrealist oil painting,
+    empty arcades and long raking shadows
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Meantime". In the style of Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski
+    and Kay Sage, corroded surrealist oil painting, empty arcades and long raking shadows. Palette locked to verdigris, oxidized
+    green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded
+    houses and chain-link fencing, the Searcher and mannequins. Scene: An empty parking lot at dusk, a brutalist tower at
+    one end and an amusement park skeleton at the other, nobody in frame, the labyrinth waiting. The Eye sits low on the horizon
+    like a sun that will not set, small, pale and in the background like a distant sun, explicitly not the focal point, unnoticed
+    by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-eurydice
+  label: "Entropy and Atrophy \u2014 Eurydice \u2014 E4 Dore engraving"
+  realm: entropy-and-atrophy
+  song_key: eurydice
+  cluster: E4
+  style: Gustave Dore style engraving of ruined architecture, fine cross-hatched etching with a green-grey wash
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Eurydice". In the style of Gustave Dore style engraving of ruined architecture, fine cross-hatched
+    etching with a green-grey wash. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic
+    liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the Searcher and mannequins.
+    Scene: A stair in a brutalist stairwell with a rosary of paper clips trailing and pennies on the steps, turning to check
+    if she is still following and she already a ghost at the edge of vision. The Eye sits reflected in a cracked stairwell
+    window, not looking directly at anyone, small, pale and in the background like a distant sun, explicitly not the focal
+    point, unnoticed by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide
+    composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-a-long-and-dead-end-road
+  label: "Entropy and Atrophy \u2014 A Long and Dead End Road \u2014 E3 Bauhaus abstraction"
+  realm: entropy-and-atrophy
+  song_key: a-long-and-dead-end-road
+  cluster: E3
+  style: Bauhaus abstraction in the influence of Kandinsky and Moholy-Nagy, painted geometry of circles, grids and diagonal
+    lines over a recognisable liminal place
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "A Long and Dead End Road". In the style of Bauhaus abstraction in the influence of Kandinsky
+    and Moholy-Nagy, painted geometry of circles, grids and diagonal lines over a recognisable liminal place. Palette locked
+    to verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered
+    amusement parks, boarded houses and chain-link fencing, the Searcher and mannequins. Scene: A dead-end alley fenced on
+    both sides, blank road signs pointing back the way they came, a crowned figure on a blank billboard watching unmoving,
+    every road out fenced and the fence itself the road, fencing drawn as abstract diagonal lines. The Eye sits small above
+    the billboard, small, pale and in the background like a distant sun, explicitly not the focal point, unnoticed by everyone
+    in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and
+    deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-whiskey-sour
+  label: "Entropy and Atrophy \u2014 Whiskey Sour \u2014 E2 Cubism"
+  realm: entropy-and-atrophy
+  song_key: whiskey-sour
+  cluster: E2
+  style: Picasso and Braque Cubism, fragmented architecture and figure in muted green-grey painted planes, oil on canvas
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Whiskey Sour". In the style of Picasso and Braque Cubism, fragmented architecture and figure
+    in muted green-grey painted planes, oil on canvas. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157);
+    post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the
+    Searcher and mannequins. Scene: A boarded-up bar in a shuttered amusement park, a double whiskey sour on the counter,
+    a snake in the cables and a bitten apple going brown, the wink frozen and about to end abruptly. The Eye sits as a pale
+    disc in the bar mirror, like a clock, small, pale and in the background like a distant sun, explicitly not the focal point,
+    unnoticed by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-next-moves-on-you
+  label: "Entropy and Atrophy \u2014 Next Move's On You \u2014 E3 Bauhaus abstraction"
+  realm: entropy-and-atrophy
+  song_key: next-moves-on-you
+  cluster: E3
+  style: Bauhaus abstraction in the influence of Kandinsky and Moholy-Nagy, painted geometry of circles, grids and diagonal
+    lines over a recognisable liminal place
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Next Move''s On You". In the style of Bauhaus abstraction in the influence of Kandinsky and
+    Moholy-Nagy, painted geometry of circles, grids and diagonal lines over a recognisable liminal place. Palette locked to
+    verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement
+    parks, boarded houses and chain-link fencing, the Searcher and mannequins. Scene: A board game on an abandoned picnic
+    table behind chain-link, pieces swept into ash and a lit fuse curling toward the remaining pieces, no way out around or
+    through, the fence itself the board, the grid echoed in painted geometry. The Eye sits small beyond the fencing, small,
+    pale and in the background like a distant sun, explicitly not the focal point, unnoticed by everyone in the scene. Authentic
+    artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism,
+    no CGI render look.'
+- slug: entropy-and-atrophy-diminishing-returns
+  label: "Entropy and Atrophy \u2014 Diminishing Returns \u2014 E3 Bauhaus abstraction"
+  realm: entropy-and-atrophy
+  song_key: diminishing-returns
+  cluster: E3
+  style: Bauhaus abstraction in the influence of Kandinsky and Moholy-Nagy, painted geometry of circles, grids and diagonal
+    lines over a recognisable liminal place
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Diminishing Returns". In the style of Bauhaus abstraction in the influence of Kandinsky and
+    Moholy-Nagy, painted geometry of circles, grids and diagonal lines over a recognisable liminal place. Palette locked to
+    verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement
+    parks, boarded houses and chain-link fencing, the Searcher and mannequins. Scene: A vending machine hums in an empty shopping
+    center lit acid lime, taking timecards and giving back nothing, each drawer of the filing cabinet behind it holding a
+    smaller version of the same mall and the same waiting. The Eye sits as a pale disc on the far mall wall, small, pale and
+    in the background like a distant sun, explicitly not the focal point, unnoticed by everyone in the scene. Authentic artwork
+    feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI
+    render look.'
+- slug: entropy-and-atrophy-absolution
+  label: "Entropy and Atrophy \u2014 Absolution \u2014 E1 Metaphysical surrealism"
+  realm: entropy-and-atrophy
+  song_key: absolution
+  cluster: E1
+  style: Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski and Kay Sage, corroded surrealist oil painting,
+    empty arcades and long raking shadows
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Absolution". In the style of Giorgio de Chirico metaphysical painting meets Zdzislaw Beksinski
+    and Kay Sage, corroded surrealist oil painting, empty arcades and long raking shadows. Palette locked to verdigris, oxidized
+    green-grey and acid lime (#d4e157); post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded
+    houses and chain-link fencing, the Searcher and mannequins. Scene: Kneeling in rainwater pooled in a drained fountain
+    with head bowed, a silhouette ascending a brutalist tower into a pale sky, an empty storefront watching from the edge
+    of the lot. The Eye sits pale in the sky above the tower, small, pale and in the background like a distant sun, explicitly
+    not the focal point, unnoticed by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks,
+    cinematic wide composition, dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-the-gondolier
+  label: "Entropy and Atrophy \u2014 The Gondolier \u2014 E4 Dore engraving"
+  realm: entropy-and-atrophy
+  song_key: the-gondolier
+  cluster: E4
+  style: Gustave Dore style engraving of ruined architecture, fine cross-hatched etching with a green-grey wash
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "The Gondolier". In the style of Gustave Dore style engraving of ruined architecture, fine cross-hatched
+    etching with a green-grey wash. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic
+    liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the Searcher and mannequins.
+    Scene: A ferryman poles a flat boat across a drained fountain in an empty shopping center, a signed contract resting on
+    a boarded-up ticket booth, the deal already done. The Eye sits pale and high over the food court skylight, small, pale
+    and in the background like a distant sun, explicitly not the focal point, unnoticed by everyone in the scene. Authentic
+    artwork feel with visible medium and hand-made marks, cinematic wide composition, dreamlike and deadpan, no photorealism,
+    no CGI render look.'
+- slug: entropy-and-atrophy-vultures
+  label: "Entropy and Atrophy \u2014 Vultures \u2014 E4 Dore engraving"
+  realm: entropy-and-atrophy
+  song_key: vultures
+  cluster: E4
+  style: Gustave Dore style engraving of ruined architecture, fine cross-hatched etching with a green-grey wash
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Vultures". In the style of Gustave Dore style engraving of ruined architecture, fine cross-hatched
+    etching with a green-grey wash. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157); post-apocalyptic
+    liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the Searcher and mannequins.
+    Scene: Vultures perch on a brutalist roof under a white exhausted sky, a gate standing with no fence attached chained
+    shut with a keyhole full of dust, the Searcher looking up and the birds looking down, nobody in a hurry. The Eye sits
+    small in the exhausted sky, small, pale and in the background like a distant sun, explicitly not the focal point, unnoticed
+    by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'
+- slug: entropy-and-atrophy-outlandish
+  label: "Entropy and Atrophy \u2014 Outlandish \u2014 E2 Cubism"
+  realm: entropy-and-atrophy
+  song_key: outlandish
+  cluster: E2
+  style: Picasso and Braque Cubism, fragmented architecture and figure in muted green-grey painted planes, oil on canvas
+  aspect_ratio: '16:9'
+  prompt: 'Wide 16:9 landscape track artwork, no text, no words, no lettering, no signage text anywhere. Entropy and Atrophy
+    realm version of the song "Outlandish". In the style of Picasso and Braque Cubism, fragmented architecture and figure
+    in muted green-grey painted planes, oil on canvas. Palette locked to verdigris, oxidized green-grey and acid lime (#d4e157);
+    post-apocalyptic liminal labyrinth of empty malls, shuttered amusement parks, boarded houses and chain-link fencing, the
+    Searcher and mannequins. Scene: A crystal ball in a shuttered arcade shows a beehive-shaped dive bar full of sad trapped
+    drinkers with one window already glowing, outside a gambler''s wheel spinning on its own in an empty lot. The Eye sits
+    in the smoke, barely there, small, pale and in the background like a distant sun, explicitly not the focal point, unnoticed
+    by everyone in the scene. Authentic artwork feel with visible medium and hand-made marks, cinematic wide composition,
+    dreamlike and deadpan, no photorealism, no CGI render look.'

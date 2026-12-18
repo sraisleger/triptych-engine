@@ -148,9 +148,30 @@ module Triptych
       post  "storyboard/scenes/:scene_id/export",   to: "storyboard#export_animatic", as: :storyboard_export
       get   "storyboard/scenes/:scene_id/export_status", to: "storyboard#export_status", as: :storyboard_export_status
 
+      # Non-destructive audio editor — cut / stitch / split via ffmpeg jobs
+      get    "audio_editor",                          to: "audio_editor#index",          as: :audio_editor
+      get    "audio_editor/state",                    to: "audio_editor#state"
+      get    "audio_editor/library",                  to: "audio_editor#library"
+      post   "audio_editor/sources",                  to: "audio_editor#create_source"
+      patch  "audio_editor/sources/:id",              to: "audio_editor#update_source"
+      delete "audio_editor/sources/:id",              to: "audio_editor#destroy_source"
+      get    "audio_editor/sources/:id/audio",        to: "audio_editor#audio"
+      post   "audio_editor/sources/:id/split",        to: "audio_editor#split_source"
+      get    "audio_editor/assets",                   to: "audio_editor#assets"
+      post   "audio_editor/sources/:id/send_to",      to: "audio_editor#send_to"
+      post   "audio_editor/clips",                    to: "audio_editor#create_clip"
+      patch  "audio_editor/clips/:id",                to: "audio_editor#update_clip"
+      delete "audio_editor/clips/:id",                to: "audio_editor#destroy_clip"
+      post   "audio_editor/sequences",                to: "audio_editor#create_sequence"
+      patch  "audio_editor/sequences/:id",            to: "audio_editor#update_sequence"
+      delete "audio_editor/sequences/:id",            to: "audio_editor#destroy_sequence"
+      post   "audio_editor/renders",                  to: "audio_editor#create_render"
+      get    "audio_editor/renders/:id",              to: "audio_editor#show_render"
+
       get "catalog", to: "catalog#index", as: :catalog
       get "readings", to: "readings#index", as: :readings
       get "lab",     to: "lab#index",     as: :lab
+      get "stage",   to: "trip_stage#show", as: :trip_stage
 
       # Prompt Composition Studio
       get  "prompts",          to: "prompts#index",          as: :prompts

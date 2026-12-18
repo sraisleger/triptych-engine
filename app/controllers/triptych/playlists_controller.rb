@@ -18,7 +18,8 @@ module Triptych
         notice: flash[:notice],
         vocabulary: pool_vocabulary,
         assignments: lane_assignments,
-        feed_status: feed_status
+        feed_status: feed_status,
+        highlight_profile_id: params[:highlight_profile_id].presence&.to_i
       ).render_in(view_context), layout: false
     end
 

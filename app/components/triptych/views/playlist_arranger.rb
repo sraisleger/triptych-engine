@@ -6,7 +6,7 @@ module Triptych
     # move, within-lane to reorder. Night Cyclorama tokens at view level;
     # interaction lives in playlist_arranger_controller.js (Stimulus).
     class PlaylistArranger < Triptych::ApplicationComponent
-      def initialize(lanes:, pool:, facets:, filters:, token:, notice: nil, vocabulary: [], assignments: {}, feed_status: {})
+      def initialize(lanes:, pool:, facets:, filters:, token:, notice: nil, vocabulary: [], assignments: {}, feed_status: {}, highlight_profile_id: nil)
         @lanes = lanes
         @pool = pool
         @facets = facets
@@ -16,6 +16,7 @@ module Triptych
         @vocabulary = vocabulary
         @assignments = assignments
         @feed_status = feed_status || {}
+        @highlight_profile_id = highlight_profile_id ? highlight_profile_id.to_i : 0
       end
 
       def view_template
@@ -160,7 +161,9 @@ module Triptych
         )
         assigned_lanes = @assignments[profile.id] || []
 
-        div(class: "card pool-card#{gender_class(gender)}#{assigned_lanes.any? ? ' in-lane' : ''}", draggable: "true",
+        highlighted = @highlight_profile_id.positive? && @highlight_profile_id == profile.id
+        div(id: "pool-profile-#{profile.id}",
+            class: "card pool-card#{gender_class(gender)}#{assigned_lanes.any? ? ' in-lane' : ''}#{highlighted ? ' linked-highlight' : ''}", draggable: "true",
             style: tag_style,
             data_action: "dragstart->playlist-arranger#poolDragStart click->playlist-arranger#selectPoolCard",
             data_tag_style: tag_style,
@@ -182,11 +185,18 @@ module Triptych
               div(class: "card-title") { profile.title.to_s }
               div(class: "card-sub") { File.basename(profile.file_path.to_s) }
             end
+            a(href: "/audio_profiles/#{profile.id}", class: "profile-link", draggable: "false",
+              title: "Open in AudioProfiler", aria_label: "Open #{profile.title} in AudioProfiler") do
+              raw(Phlex::SGML::SafeValue.new(icon_audio_profile))
+            end
           end
           div(class: "chips") do
             span(class: "chip amber") { "#{ac['bpm'].to_f.round} bpm" } if ac["bpm"]
             span(class: "chip") { ac["key"].to_s.sub(" minor", "m").sub(" major", "") } if ac["key"]
-            span(class: "chip") { "e#{ac['energy'].to_f.round(2)}" } if ac["energy"]
+            if ac["energy"]
+              energy_percent = (ac["energy"].to_f * 100).round
+              span(class: "chip", title: "energy", aria_label: "energy #{energy_percent} percent") { "#{energy_percent}%" }
+            end
             span(class: "chip violet") { gender } if gender.present? && gender != "unknown"
           end
           div(class: "card-tags") { [genres, moods].reject(&:empty?).join(" — ") }
@@ -310,6 +320,10 @@ module Triptych
 
       # ----- helpers -----
 
+      def icon_audio_profile
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 9v6"/><path d="M16 4v16"/><path d="M20 10v4"/></svg>'
+      end
+
       # Left-edge stripe as a gender at-a-glance signal: rose for female,
       # sky for male, violet for mixed/androgynous, nothing for unknown.
       def gender_class(gender)
@@ -413,6 +427,8 @@ module Triptych
           .play-btn { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--amber-dim); background: transparent; color: var(--amber); font-size: 0.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding-left: 2px; transition: all 200ms; }
           .play-btn:hover { background: var(--amber); color: #04040a; }
           .play-btn.playing { background: var(--amber); color: #04040a; }
+          .profile-link { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid transparent; color: var(--cyc-white-dim); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 200ms; }
+          .profile-link:hover, .profile-link:focus-visible { color: var(--amber); border-color: var(--amber-dim); background: rgba(255,180,94,0.08); outline: none; }
           .remove-btn { flex-shrink: 0; border: none; background: transparent; color: var(--cyc-white-dim); font-size: 0.875rem; cursor: pointer; padding: 0 2px; }
           .remove-btn:hover { color: var(--rose-light); }
           .lane-pos { flex-shrink: 0; color: var(--amber-dim); font-size: 0.625rem; width: 16px; text-align: right; }

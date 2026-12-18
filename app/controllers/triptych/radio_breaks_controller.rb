@@ -15,6 +15,7 @@ module Triptych
         song_keys: song_keys,
         items_by_lane: items_by_lane,
         generator_model: Triptych::LLM::DEFAULT_MODEL,
+        render_sources: render_sources,
         token: form_authenticity_token,
         notice: flash[:notice]
       ).render_in(view_context), layout: false
@@ -24,7 +25,7 @@ module Triptych
     def create
       brk = Triptych::Radio::Break.new(break_params)
       brk.status = "draft" # everything starts as a draft — rule 6
-      attach_audio(brk) if params[:audio].present?
+      attach_audio(brk) if params[:audio].present? || params[:audio_source_id].present?
 
       if brk.save
         redirect_to "/trip/radio/breaks", notice: "break drafted: #{brk.name}"
@@ -86,7 +87,7 @@ module Triptych
           )
         end
         brk.assign_attributes(attrs)
-        attach_audio(brk) if params[:audio].present?
+        attach_audio(brk) if params[:audio].present? || params[:audio_source_id].present?
       end
 
       brk.save!
@@ -116,8 +117,26 @@ module Triptych
       }
     end
 
+    # Point asset_path at an Audio Editor render — the file is referenced in
+    # place (renders are durable, never overwritten). Same outcome as upload.
+    def attach_rendered(brk)
+      source = Triptych::AudioEditor::Source.active.find_by(id: params[:audio_source_id])
+      raise ActiveRecord::RecordNotFound unless source&.file_present?
+
+      data = brk.data_hash.merge("asset_path" => source.file_path, "voice_stale" => false,
+                                 "duration_sec" => source.duration_sec, "source" => "audio_editor")
+      data.delete("stale_asset_path")
+      brk[:data] = data
+    end
+
+    def render_sources
+      Triptych::AudioEditor::Source.active.where("json_extract(data, '$.origin') = ?", "render").ordered.to_a
+    end
+
     # Store the upload under public/audio/breaks/ and point asset_path at it.
     def attach_audio(brk)
+      return attach_rendered(brk) if params[:audio_source_id].present?
+
       upload = params[:audio]
       dir = Rails.root.join(ASSET_DIR)
       FileUtils.mkdir_p(dir)

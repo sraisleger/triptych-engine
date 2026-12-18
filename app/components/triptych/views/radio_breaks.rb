@@ -10,13 +10,14 @@ module Triptych
       KINDS = Triptych::Radio::Break::KINDS
       PLACEMENTS = Triptych::Radio::Break::PLACEMENTS
 
-      def initialize(breaks:, lanes:, song_keys:, items_by_lane:, generator_model:, token:, notice: nil)
+      def initialize(breaks:, lanes:, song_keys:, items_by_lane:, render_sources: [], generator_model:, token:, notice: nil)
         @breaks = breaks
         @lanes = lanes
         @song_keys = song_keys
         @notice = notice
         @token = token
         @items_by_lane = items_by_lane
+        @render_sources = render_sources
         @generator_model = generator_model
       end
 
@@ -187,6 +188,17 @@ module Triptych
             end
             div(class: "file-row") do
               input(type: "file", name: "audio", accept: "audio/*")
+              if @render_sources.any?
+                label(class: "field") do
+                  span { "…or an Audio Editor render" }
+                  select(name: "audio_source_id") do
+                    option(value: "") { "— pick a rendered track —" }
+                    @render_sources.each do |src|
+                      option(value: src.id) { "#{src.name} (#{src.duration_sec.to_f.round(1)}s #{src.frmt})" }
+                    end
+                  end
+                end
+              end
               button(type: "submit", class: "save") { "Draft break" }
             end
           end
@@ -292,6 +304,17 @@ module Triptych
               div(class: "edit-row") do
                 button(type: "submit", class: "act save-script") { "Save script" }
                 span(class: "prov") { provenance(brk) }
+                unless brk.voiced? || @render_sources.empty?
+                  label(class: "field attach-render") do
+                    span { "Attach render" }
+                    select(name: "audio_source_id") do
+                      option(value: "") { "—" }
+                      @render_sources.each do |src|
+                        option(value: src.id) { "#{src.name} (#{src.duration_sec.to_f.round(1)}s)" }
+                      end
+                    end
+                  end
+                end
               end
             end
             if brk.stream_url
